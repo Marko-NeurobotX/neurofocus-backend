@@ -33,6 +33,8 @@ Copy `.env.production.example` to `.env` on the server and fill it in.
 | `NEUROFOCUS_FRONTEND_URL` | `https://example.org` | Base of password-reset links. |
 | `DJANGO_EMAIL_*`, `DJANGO_DEFAULT_FROM_EMAIL` | an SMTP provider | Password-reset emails. In development they go to `var/emails/` instead. |
 | `DJANGO_PASSWORD_RESET_TIMEOUT` | `3600` | How long a reset link is valid, in seconds. Links are also single-use. |
+| `THROTTLE_AUTH` | `10/min` | Logins and registrations per client IP. Behind one NAT (a computer lab), a whole class shares one IP: for an in-class session set e.g. `60/min`, then lower it again. nginx passes the real client address in `X-Forwarded-For`. |
+| `THROTTLE_SUBMIT`, `THROTTLE_PASSWORD_RESET`, `THROTTLE_PASSWORD_RESET_CONFIRM` | `120/hour`, `5/hour`, `10/hour` | Result submissions per user; reset requests and confirmations per client IP. |
 
 Fixed regardless of environment:
 - **Session cookie:** `HttpOnly`, `SameSite=Lax`, 14 days.

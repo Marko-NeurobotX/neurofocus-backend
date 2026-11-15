@@ -10,9 +10,7 @@ aggregates it. It produces no composite "brain score", no diagnosis and no
 improvement percentages, and it compares results only within one
 `configKey` + `taskVersion`.
 
-**Milestone 1 status:**
-- Stroop, Flanker, Go/No-Go, Task Switching, Sustained Attention, Visual Search and N-back are verified end to end: submission, validation, server re-scoring and analytics.
-- The other 5 exercises are stored and returned with `validation.status = "unverified"`.
+**Status:** all 12 exercises (task version 1) are verified end to end: submission, validation, server re-scoring and analytics, golden-tested against the frontend's own scoring and run in a real browser against this API. A result is `unverified` only for a future task version that has no server port yet.
 
 ## Stack
 
@@ -72,7 +70,7 @@ Migrating also seeds the 12 exercises and task version 1, and creates the staff 
 The tests use PostgreSQL. pytest-django creates `test_neurofocus`, so the database user needs the `CREATEDB` privilege.
 
 ```bash
-.venv/bin/pytest            # 434 tests
+.venv/bin/pytest            # 939 tests
 .venv/bin/pytest --create-db  # after changing migrations
 ```
 
@@ -236,8 +234,8 @@ Validation happens in layers:
    - `accuracy` equals correct ÷ scored trials
    - primary metric present
    - `source` must be `"user"`, because demo fixtures never become stored data
-2. **Exercise semantics.** Only for exercises with a ported scorer, currently Stroop v1, Flanker v1, Go/No-Go v1, Task Switching v1, Sustained Attention v1, Visual Search v1 and N-back v1:
-   - params must match the level, and the trial count must be right
+2. **Exercise semantics.** For every exercise with a ported scorer (all 12, version 1):
+   - params must match the level, variant and options, and the trial count must be right. `tests/test_configurations.py` checks every configuration the training screen can submit (117, exported by the frontend, defaults and the pattern-tones preference included)
    - every trial: `correct`, `outcome`, `rtMs` and `anticipation` must agree with the response, which must be a real response key (`scoring/common.py`, for both `choice` and `detection` trials). The frontend flags an anticipation from the raw RT and stores the RT rounded, so at exactly 150 ms either flag is accepted.
    - Stroop: `expected` is the ink colour, and the condition follows from word and ink
    - Flanker: `expected` is the target direction, and the condition, flanker count and spacing match the level. On the adaptive level, each 15-trial block's spacing step must follow the step rule (≥ 90 % → closer, < 75 % → wider), so a client cannot claim a harder spacing than it earned.
@@ -265,6 +263,25 @@ Validation happens in layers:
      - a target repeats the item from *n* back; a non-target never matches *n* back nor repeats the previous item
      - items stay within the variant's range (`position` 0–8, `symbol` 0–7)
      - on the adaptive level, *n* follows the rule after every block (≤ 2 errors on scored trials → n + 1, ≥ 6 → n − 1, minimum 1), and so do block lengths and the total trial count
+   - Memory Grid and Sequence Recall (span tasks):
+     - each trial's length follows the procedure: Kessels (two trials per length; stop after a pair with no correct trial or past the maximum length) or, on the adaptive level, the 1-up/1-down staircase of 14 trials (lengths 2 to the maximum)
+     - the session must be complete: no trial after the procedure ended, none missing
+     - items are within the grid or symbol pool, never the same twice in a row, and distinct where the length allows; `expected` is the items forward, reversed (`reverse` variant) or in any order (`pattern` variant)
+     - the response is exactly *length* taps, never the same cell twice in the pattern variant; `correct` follows
+     - Memory Grid timing follows the `speed` option, with JavaScript rounding
+   - Symbol Matching:
+     - each "different" pair differs in exactly one way: one glyph's shape, one glyph's tone, or two unequal glyphs swapped; the kind must be allowed at the level (and `shapeOnly` excludes tone)
+     - on the adaptive level the string length follows the rule per 10-trial block (≥ 90 % → +1, < 80 % → −1, 1–4)
+     - every trial has a response (there is no response window), and the response times plus intervals must fit within the 60 s session
+   - Rule Shift:
+     - the rule is replayed from the earlier answers: every card's rule, previous rule, `expected`, condition and block must match it
+     - colour, shape and count point to three different reference cards
+     - the session ends exactly after `maxTrials` cards or `maxCategories` completed rules
+   - Pattern Recognition:
+     - the number of rules per item is the level's, or on the adaptive level follows the rule (two correct in a row → +1, an error → −1, 1–3); rules use different attributes
+     - the answer index is within the options, and a missing response is a timeout (60 s window)
+     - the matrix cells are not stored, so the drawing itself is not re-checked
+   - Results migrated from schema v2 are accepted and verified for all of them; their structured data is read from the label as the device's own migration left it (`tests/test_migrated_v2.py`).
    - Contradictions return **400**.
 3. **Re-scoring.** The server recomputes every metric with an exact port of the frontend scoring (JavaScript `Math.round` semantics) and records `validation.status`:
 
@@ -289,8 +306,13 @@ One file per ported exercise in `tests/fixtures/`, produced by the frontend's ow
 | `visual-search_golden.json` | 21: 4 levels × 3 seeds, plus 9 adaptive skilled / fading / late-fading runs; all three primary-metric branches (`slopeFeature`, `slopeConjunction`, `rtPresent`) occur |
 | `n-back_golden.json` | 33: 2 variants × 4 levels × 3 seeds, plus 9 adaptive skilled / fading / late-fading runs (n rises to 4 and also falls back) |
 | `task-switching_golden.json` | 21: 4 levels × 3 seeds, plus 9 adaptive runs (skilled, fading, and a "late-fading" profile so the cue interval also lengthens again) |
+| `memory-grid_golden.json` | 69: 3 variants × 4 levels, the slow and fast speeds at every level, adaptive skilled / fading runs (the staircase moves both ways and stops at the maximum) and "poor" runs that end after the first pair |
+| `sequence-recall_golden.json` | 33: 4 levels × colours / patterns, plus adaptive skilled / fading and "poor" runs |
+| `symbol-matching_golden.json` | 45: 4 levels × (default, shape only, patterns), plus adaptive skilled / fading / late-fading runs; all kinds of difference, the session cut at 60 s like the runner |
+| `rule-shift_golden.json` | 27: 3 levels × colours / patterns, plus runs that complete every rule, perseverate, or never complete one |
+| `pattern-recognition_golden.json` | 33: 4 levels × colours / patterns, plus adaptive skilled / fading / late-fading runs; timeouts and every rule count |
 
-All of them include anticipations, missing responses and errors. Sums run left to right (`js_sum`), because Python's `sum()` uses compensated summation since 3.12 and could differ from JavaScript in the last bit, for example in `sdGoRt`. The backend must reproduce every metric exactly, and `tests/test_scoring.py` fails if a registered scorer has no fixture file (or the reverse). To regenerate, run this from the frontend repository:
+Every file includes errors. All timed tasks include anticipations and missing responses; the span tasks have neither (a whole sequence is one answer), and untimed tasks always record a response. `*_from_v2.json` hold one result per configuration of the five newest scorers as migrated from schema v2 by the frontend, and `configurations.json` every configuration the training screen can submit. Sums run left to right (`js_sum`), because Python's `sum()` uses compensated summation since 3.12 and could differ from JavaScript in the last bit, for example in `sdGoRt`. The backend must reproduce every metric exactly, and `tests/test_scoring.py` fails if a registered scorer has no fixture file (or the reverse). To regenerate, run this from the frontend repository:
 
 ```bash
 EXPORT_GOLDEN=../neurofocus-backend/tests/fixtures npx vitest run tests/export-golden-fixtures.test.ts
@@ -351,15 +373,12 @@ Sensitive data is gated separately:
 - **`accounts.view_sensitive_notes`** is granted per person. It reveals profile `staff_note`, distraction notes and free-text focus goals.
 - **Trial details** (the inline and the request context) need `view_trial_details`.
 
-## Remaining integration tasks
+## Remaining tasks
 
-The frontend is wired up: HTTP repository, account screen, opt-in upload of local records, and the `/api` rewrite. See the frontend README, "Accounts and sync".
+The frontend is wired up: HTTP repository, account screen, opt-in upload of local records, offline outbox, light start via `me/state/`, server analytics on Insights and verification on result screens. See the frontend README, "Accounts and sync".
 
-1. **Frontend follow-ups.**
-   - paginated history instead of loading `me/export/` on every start
-   - use `analytics/*` on the Insights page
-   - show `validation.status` on result screens
-2. **Port the remaining 5 scorers, one at a time.** For each exercise:
+1. **Results from phase 1.** Results recorded before trial-level storage (frontend config key `<id>|legacy|v1|-`, no trials) are rejected by the configuration check and stay on the device. They predate accounts, so no pilot user has them.
+2. **New task versions.** All 12 version-1 scorers are ported. When an exercise's generation or scoring changes, it gets a new `taskVersion`; until its scorer is ported, its results are stored as `unverified`. For each new version:
    - add it to `SPECS` in the frontend fixture exporter (plus adaptive profiles if its adaptive rule needs them)
    - add a scoring module with `LEVEL_PARAMS`, `check_params`, `check_trials` and `score`
    - register it in `apps/exercises/scoring/__init__.py`
@@ -367,8 +386,6 @@ The frontend is wired up: HTTP repository, account screen, opt-in upload of loca
    - make its golden tests pass
    - then submit one real session from the UI: simulated fixtures use whole-millisecond RTs, real runs do not
 3. **Production.**
-   - gunicorn behind the reverse proxy
-   - `collectstatic` (or WhiteNoise) for admin assets
    - Prepared, not deployed: settings, gunicorn, nginx, systemd units and `scripts/backup.sh` (see docs/DEPLOYMENT.md). Still to choose: host, domain, SMTP provider, and off-site backup storage.
 4. **Research governance.**
    - Versioned consent and consent-gated pseudonymised exports are done. The consent text should be reviewed by whoever is responsible for the research (ethics approval, data controller).
