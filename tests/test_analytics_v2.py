@@ -59,7 +59,8 @@ class TestUserAnalytics:
     def test_overview_and_activity(self, auth, user, stroop_payload):
         auth.post("/api/v1/exercise-results/", stroop_payload(0), format="json")
         auth.post("/api/v1/exercise-results/", stroop_payload(1), format="json")
-        focus(user)
+        # Started now, not 30 minutes ago: just after midnight on a Monday that would be last week's bucket.
+        focus(user, minutes_ago=0)
         DistractionEvent.objects.create(id=uuid.uuid4(), user=user, at=timezone.now(), trigger="noise", kind="urge", outcome="resisted")
         o = auth.get("/api/v1/analytics/overview/", {"tz": "Europe/Podgorica"}).json()
         assert o["summary"]["exerciseResults"] == 2
