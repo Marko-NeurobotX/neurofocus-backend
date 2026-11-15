@@ -205,5 +205,5 @@ def test_js_round_half_up():
 
 
 def test_unknown_exercise_is_never_claimed_verified():
-    v = verify("rule-shift", 1, {"trials": [], "metrics": {}})
+    v = verify("stroop", 99, {"trials": [], "metrics": {}})  # a task version without a server port
     assert v.status == "unverified" and v.server_metrics is None
