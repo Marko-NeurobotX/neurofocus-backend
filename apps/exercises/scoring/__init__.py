@@ -10,7 +10,7 @@ import inspect
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import flanker, go_no_go, n_back, recall, stroop, sustained_attention, task_switching, visual_search
+from . import flanker, go_no_go, n_back, recall, stroop, sustained_attention, symbol_matching, task_switching, visual_search
 from .common import trial_accuracy
 
 
@@ -42,6 +42,7 @@ SCORERS: dict[tuple[str, int], Scorer] = {
     ("visual-search", 1): _from(visual_search),
     ("memory-grid", 1): Scorer(recall.check_memory_grid_params, recall.check_trials, recall.score, recall.LEVELS),
     ("sequence-recall", 1): Scorer(recall.check_sequence_recall_params, recall.check_trials, recall.score, recall.LEVELS),
+    ("symbol-matching", 1): _from(symbol_matching),
 }
 
 FLOAT_TOLERANCE = 1e-9
