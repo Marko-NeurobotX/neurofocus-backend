@@ -1,0 +1,15 @@
+# systemd unit for the Next.js app (`npm run build` first). nginx sends /api to Django directly.
+[Unit]
+Description=NeuroFocus Next.js
+After=network.target
+
+[Service]
+User=neurofocus
+WorkingDirectory=/srv/neurofocus
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/npm run start -- --port 3000 --hostname 127.0.0.1
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

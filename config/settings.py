@@ -4,6 +4,7 @@ from environment variables (see .env.example). Defaults are safe for local
 development only.
 """
 
+import os
 from pathlib import Path
 
 from django.urls import reverse_lazy
@@ -11,7 +12,8 @@ from django.urls import reverse_lazy
 from .env import env, env_bool, env_list, load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+if not os.environ.get("NEUROFOCUS_SKIP_DOTENV"):  # tests of production settings must not see the dev .env
+    load_dotenv(BASE_DIR / ".env")
 
 DEBUG = env_bool("DJANGO_DEBUG", False)
 SECRET_KEY = env("DJANGO_SECRET_KEY", "dev-only-insecure-key" if DEBUG else None)
@@ -75,8 +77,10 @@ DATABASES = {
         "PASSWORD": env("POSTGRES_PASSWORD", ""),
         "HOST": env("POSTGRES_HOST", ""),
         "PORT": env("POSTGRES_PORT", "5432"),
-        "CONN_MAX_AGE": 60,
+        "CONN_MAX_AGE": int(env("POSTGRES_CONN_MAX_AGE", "60")),
         "ATOMIC_REQUESTS": False,
+        # e.g. "require" when the database is on another host.
+        "OPTIONS": {"sslmode": env("POSTGRES_SSLMODE", "prefer")},
     }
 }
 
@@ -112,12 +116,36 @@ CSRF_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", not DEBUG)
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS", "http://localhost:3000")
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
+SECURE_REFERRER_POLICY = "same-origin"
+SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
 if not DEBUG:
+    # TLS ends at the reverse proxy (nginx), which sets X-Forwarded-Proto. Only trust it
+    # behind a proxy that overwrites the header (see deploy/nginx.conf.example).
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-    SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30
+    SECURE_SSL_REDIRECT = env_bool("DJANGO_SSL_REDIRECT", True)
+    SECURE_HSTS_SECONDS = int(env("DJANGO_HSTS_SECONDS", str(60 * 60 * 24 * 30)))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("DJANGO_HSTS_INCLUDE_SUBDOMAINS", False)
+    SECURE_HSTS_PRELOAD = env_bool("DJANGO_HSTS_PRELOAD", False)
+    # Including all subdomains and joining browser preload lists are decisions about the whole
+    # domain, made at deployment (see docs/DEPLOYMENT.md), not defaults of this app.
+    SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
+    # Refuse to start with weak secrets or an open host list in production.
+    from django.core.exceptions import ImproperlyConfigured
 
-# Throttling uses the default local-memory cache: no Redis needed.
-CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+    if len(SECRET_KEY) < 50 or SECRET_KEY.startswith("dev-") or "change-me" in SECRET_KEY:
+        raise ImproperlyConfigured("DJANGO_SECRET_KEY must be a long random value in production (50+ characters).")
+    if "*" in ALLOWED_HOSTS:
+        raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS must list the real host names in production, not '*'.")
+    if not SESSION_COOKIE_SECURE or not CSRF_COOKIE_SECURE:
+        raise ImproperlyConfigured("Secure cookies are required in production (DJANGO_SECURE_COOKIES=true, the default).")
+
+# Throttling and the password-reset caps use the cache. One process (development): local
+# memory. Several gunicorn workers: the shared database cache, so limits hold across
+# workers without Redis. Create its table once with `manage.py createcachetable`.
+if env("DJANGO_CACHE", "locmem") == "db":
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "neurofocus_cache"}}
+else:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
 # --- Email and password reset ---------------------------------------------
 # Development: messages are written to files in var/emails/ (gitignored), never to the

@@ -1,0 +1,16 @@
+# systemd unit for Django (gunicorn). Copy to /etc/systemd/system/ and adjust paths/user.
+[Unit]
+Description=NeuroFocus Django (gunicorn)
+After=network.target postgresql.service
+
+[Service]
+User=neurofocus
+WorkingDirectory=/srv/neurofocus-backend
+EnvironmentFile=/srv/neurofocus-backend/.env
+ExecStart=/srv/neurofocus-backend/.venv/bin/gunicorn -c deploy/gunicorn.conf.py config.wsgi
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
