@@ -7,7 +7,9 @@ A "different" pair differs in exactly one way: one glyph's shape, one glyph's
 tone, or two unequal glyphs swapped (order). The adaptive level changes the
 string length (1–4) after every 10 trials. There is no response window, so
 every recorded trial has a response; a trial still on screen when the time
-runs out is not recorded.
+runs out is not recorded. Results migrated from schema 2 have the strings
+only in the label ("circle.0+star.2 | circle.0+star.1") and the kind of
+difference only in the condition; both are read from there.
 """
 
 from .common import accuracy, check_choice_response, count, js_round, median_rt, step_rule
@@ -93,6 +95,29 @@ def _diff_problem(left: list, right: list, diff: str) -> str | None:
     return f"a {diff} difference changes only the {diff}"
 
 
+def stimulus_parts(t: dict) -> tuple:
+    """(left, right, diff, length) from stimulusData, or for results migrated from schema 2 from the label and condition."""
+    data = t.get("stimulusData") or {}
+    if "left" in data:
+        return data.get("left"), data.get("right"), data.get("diff"), data.get("length")
+    sides = t["stimulus"].split(" | ")
+    if len(sides) != 2:
+        return None, None, None, None
+
+    def glyphs(side: str) -> list[dict] | None:
+        out = []
+        for g in side.split("+"):
+            shape, _, tone = g.partition(".")
+            if not tone.isdigit():
+                return None
+            out.append({"shape": shape, "tone": int(tone)})
+        return out
+
+    left, right = glyphs(sides[0]), glyphs(sides[1])
+    diff = "none" if t["condition"] == "same" else t["condition"].removeprefix("diff-")
+    return left, right, diff, len(left) if left else None
+
+
 def _label(glyphs: list) -> str:
     return "+".join(f"{shape}.{tone}" for shape, tone in glyphs)
 
@@ -112,9 +137,9 @@ def check_trials(trials: list[dict], params: dict) -> list[str]:
             p.append(f"{at}.block: expected {i // BLOCK}")
         if t.get("level") != length:
             p.append(f"{at}.level: the string length here is {length}")
-        data = t.get("stimulusData") or {}
-        left, right, diff = _glyphs(data.get("left"), length), _glyphs(data.get("right"), length), data.get("diff")
-        if left is None or right is None or data.get("length") != length:
+        raw_left, raw_right, diff, data_length = stimulus_parts(t)
+        left, right = _glyphs(raw_left, length), _glyphs(raw_right, length)
+        if left is None or right is None or data_length != length:
             p.append(f"{at}.stimulusData: left and right must be {length} glyphs (shape, tone 0–{TONES - 1})")
             continue
         if diff not in ("none", *DIFFS):

@@ -1,0 +1,1896 @@
+{
+ "generatedBy": "tests/export-golden-fixtures.test.ts",
+ "exercise": "pattern-recognition",
+ "results": [
+  {
+   "id": "c33eb7c5-2c90-4244-bf69-6aeea618c2a1",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "pattern-recognition",
+   "sessionId": "23992720-160e-4e6d-b4bf-c571e612ee57",
+   "difficulty": {
+    "level": "beginner",
+    "params": {
+     "rules": 1,
+     "options": 4,
+     "items": 8,
+     "adaptive": false
+    },
+    "options": {}
+   },
+   "configKey": "pattern-recognition|default|beginner|-",
+   "seed": 90210,
+   "startedAt": "2027-01-03T00:30:00.000Z",
+   "completedAt": "2027-01-03T00:30:08.800Z",
+   "durationMs": 8800,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=0;rules=tone:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 601,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 0,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=1;rules=shape:column",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 508,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 1,
+      "rules": "shape:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=2;rules=shape:distribution",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 661,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 2,
+      "rules": "shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=3;rules=tone:column",
+     "expected": "3",
+     "response": "2",
+     "correct": false,
+     "rtMs": 702,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 3,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=4;rules=count:row",
+     "expected": "1",
+     "response": "1",
+     "correct": true,
+     "rtMs": 508,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 4,
+      "rules": "count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=5;rules=tone:column",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 65,
+     "anticipation": true,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 5,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=6;rules=shape:row",
+     "expected": "2",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 1,
+     "stimulusData": {
+      "item": 6,
+      "rules": "shape:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=7;rules=tone:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 383,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 7,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    }
+   ],
+   "metrics": {
+    "accuracy": 0.75,
+    "itemsCorrect": 6,
+    "medianSolveMs": 508,
+    "timeouts": 1,
+    "acc1": 0.75
+   },
+   "primaryMetric": "accuracy",
+   "accuracy": 0.75,
+   "medianRtMs": 508,
+   "taskVersion": 1
+  },
+  {
+   "id": "d274be27-3764-49a5-a422-9a64b866d9d4",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "pattern-recognition",
+   "sessionId": "46a9021b-95bd-4d60-8451-4999c9b8aefd",
+   "difficulty": {
+    "level": "beginner",
+    "params": {
+     "rules": 1,
+     "options": 4,
+     "items": 8,
+     "adaptive": false
+    },
+    "options": {
+     "tones": "pattern"
+    }
+   },
+   "configKey": "pattern-recognition|default|beginner|tones=pattern",
+   "seed": 90210,
+   "startedAt": "2027-01-03T00:30:00.000Z",
+   "completedAt": "2027-01-03T00:30:08.800Z",
+   "durationMs": 8800,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=0;rules=tone:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 601,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 0,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=1;rules=shape:column",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 508,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 1,
+      "rules": "shape:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=2;rules=shape:distribution",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 661,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 2,
+      "rules": "shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=3;rules=tone:column",
+     "expected": "3",
+     "response": "2",
+     "correct": false,
+     "rtMs": 702,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 3,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=4;rules=count:row",
+     "expected": "1",
+     "response": "1",
+     "correct": true,
+     "rtMs": 508,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 4,
+      "rules": "count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=5;rules=tone:column",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 65,
+     "anticipation": true,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 5,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=6;rules=shape:row",
+     "expected": "2",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 1,
+     "stimulusData": {
+      "item": 6,
+      "rules": "shape:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=7;rules=tone:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 383,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 7,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    }
+   ],
+   "metrics": {
+    "accuracy": 0.75,
+    "itemsCorrect": 6,
+    "medianSolveMs": 508,
+    "timeouts": 1,
+    "acc1": 0.75
+   },
+   "primaryMetric": "accuracy",
+   "accuracy": 0.75,
+   "medianRtMs": 508,
+   "taskVersion": 1
+  },
+  {
+   "id": "2e341cc9-c411-46f8-9b90-ec673f34269b",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "pattern-recognition",
+   "sessionId": "d8efc8d5-1f73-44d2-803c-b66e2d9232b4",
+   "difficulty": {
+    "level": "intermediate",
+    "params": {
+     "rules": 2,
+     "options": 6,
+     "items": 10,
+     "adaptive": false
+    },
+    "options": {}
+   },
+   "configKey": "pattern-recognition|default|intermediate|-",
+   "seed": 90210,
+   "startedAt": "2027-01-03T00:30:00.000Z",
+   "completedAt": "2027-01-03T00:30:11.000Z",
+   "durationMs": 11000,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=0;rules=tone:column,count:row",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 601,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 0,
+      "rules": "tone:column,count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=1;rules=shape:column,count:distribution",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 508,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 1,
+      "rules": "shape:column,count:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=2;rules=shape:distribution,tone:column",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 661,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 2,
+      "rules": "shape:distribution,tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=3;rules=tone:column,shape:distribution",
+     "expected": "4",
+     "response": "3",
+     "correct": false,
+     "rtMs": 702,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 3,
+      "rules": "tone:column,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=4;rules=count:row,shape:row",
+     "expected": "1",
+     "response": "1",
+     "correct": true,
+     "rtMs": 508,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 4,
+      "rules": "count:row,shape:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=5;rules=tone:column,count:row",
+     "expected": "1",
+     "response": "1",
+     "correct": true,
+     "rtMs": 65,
+     "anticipation": true,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 5,
+      "rules": "tone:column,count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=6;rules=shape:row,tone:distribution",
+     "expected": "2",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 2,
+     "stimulusData": {
+      "item": 6,
+      "rules": "shape:row,tone:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=7;rules=tone:column,count:distribution",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 383,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 7,
+      "rules": "tone:column,count:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=8;rules=count:column,tone:row",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 496,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 8,
+      "rules": "count:column,tone:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=9;rules=shape:column,tone:row",
+     "expected": "2",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 2,
+     "stimulusData": {
+      "item": 9,
+      "rules": "shape:column,tone:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    }
+   ],
+   "metrics": {
+    "accuracy": 0.7,
+    "itemsCorrect": 7,
+    "medianSolveMs": 508,
+    "timeouts": 2,
+    "acc2": 0.7
+   },
+   "primaryMetric": "accuracy",
+   "accuracy": 0.7,
+   "medianRtMs": 508,
+   "taskVersion": 1
+  },
+  {
+   "id": "f6ddb189-81cc-413e-afc1-8c52c06f9521",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "pattern-recognition",
+   "sessionId": "b02dc91d-e649-40fd-aa76-ff5ee200a2e0",
+   "difficulty": {
+    "level": "intermediate",
+    "params": {
+     "rules": 2,
+     "options": 6,
+     "items": 10,
+     "adaptive": false
+    },
+    "options": {
+     "tones": "pattern"
+    }
+   },
+   "configKey": "pattern-recognition|default|intermediate|tones=pattern",
+   "seed": 90210,
+   "startedAt": "2027-01-03T00:30:00.000Z",
+   "completedAt": "2027-01-03T00:30:11.000Z",
+   "durationMs": 11000,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=0;rules=tone:column,count:row",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 601,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 0,
+      "rules": "tone:column,count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=1;rules=shape:column,count:distribution",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 508,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 1,
+      "rules": "shape:column,count:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=2;rules=shape:distribution,tone:column",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 661,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 2,
+      "rules": "shape:distribution,tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=3;rules=tone:column,shape:distribution",
+     "expected": "4",
+     "response": "3",
+     "correct": false,
+     "rtMs": 702,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 3,
+      "rules": "tone:column,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=4;rules=count:row,shape:row",
+     "expected": "1",
+     "response": "1",
+     "correct": true,
+     "rtMs": 508,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 4,
+      "rules": "count:row,shape:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=5;rules=tone:column,count:row",
+     "expected": "1",
+     "response": "1",
+     "correct": true,
+     "rtMs": 65,
+     "anticipation": true,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 5,
+      "rules": "tone:column,count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=6;rules=shape:row,tone:distribution",
+     "expected": "2",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 2,
+     "stimulusData": {
+      "item": 6,
+      "rules": "shape:row,tone:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=7;rules=tone:column,count:distribution",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 383,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 7,
+      "rules": "tone:column,count:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=8;rules=count:column,tone:row",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 496,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 8,
+      "rules": "count:column,tone:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=9;rules=shape:column,tone:row",
+     "expected": "2",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 2,
+     "stimulusData": {
+      "item": 9,
+      "rules": "shape:column,tone:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    }
+   ],
+   "metrics": {
+    "accuracy": 0.7,
+    "itemsCorrect": 7,
+    "medianSolveMs": 508,
+    "timeouts": 2,
+    "acc2": 0.7
+   },
+   "primaryMetric": "accuracy",
+   "accuracy": 0.7,
+   "medianRtMs": 508,
+   "taskVersion": 1
+  },
+  {
+   "id": "c33eb7c5-2c90-4244-bf69-6aeea618c2a1",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "pattern-recognition",
+   "sessionId": "23992720-160e-4e6d-b4bf-c571e612ee57",
+   "difficulty": {
+    "level": "advanced",
+    "params": {
+     "rules": 3,
+     "options": 6,
+     "items": 12,
+     "adaptive": false
+    },
+    "options": {}
+   },
+   "configKey": "pattern-recognition|default|advanced|-",
+   "seed": 90210,
+   "startedAt": "2027-01-03T00:30:00.000Z",
+   "completedAt": "2027-01-03T00:30:13.200Z",
+   "durationMs": 13200,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=0;rules=tone:column,count:row,shape:column",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 601,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 0,
+      "rules": "tone:column,count:row,shape:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=1;rules=shape:column,count:distribution,tone:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 508,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 1,
+      "rules": "shape:column,count:distribution,tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=2;rules=shape:distribution,tone:column,count:column",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 661,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 2,
+      "rules": "shape:distribution,tone:column,count:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=3;rules=tone:column,shape:distribution,count:distribution",
+     "expected": "3",
+     "response": "4",
+     "correct": false,
+     "rtMs": 702,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 3,
+      "rules": "tone:column,shape:distribution,count:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=4;rules=count:row,shape:row,tone:distribution",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 508,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 4,
+      "rules": "count:row,shape:row,tone:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=5;rules=tone:column,count:row,shape:column",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 65,
+     "anticipation": true,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 5,
+      "rules": "tone:column,count:row,shape:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=6;rules=shape:row,tone:distribution,count:row",
+     "expected": "1",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 3,
+     "stimulusData": {
+      "item": 6,
+      "rules": "shape:row,tone:distribution,count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=7;rules=tone:column,count:distribution,shape:distribution",
+     "expected": "5",
+     "response": "5",
+     "correct": true,
+     "rtMs": 383,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 7,
+      "rules": "tone:column,count:distribution,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=8;rules=count:column,tone:row,shape:distribution",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 496,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 8,
+      "rules": "count:column,tone:row,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=9;rules=shape:column,tone:row,count:distribution",
+     "expected": "1",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 3,
+     "stimulusData": {
+      "item": 9,
+      "rules": "shape:column,tone:row,count:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 10,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=10;rules=tone:column,count:distribution,shape:row",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 635,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 10,
+      "rules": "tone:column,count:distribution,shape:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 11,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=11;rules=tone:column,count:row,shape:distribution",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 793,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 11,
+      "rules": "tone:column,count:row,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    }
+   ],
+   "metrics": {
+    "accuracy": 0.75,
+    "itemsCorrect": 9,
+    "medianSolveMs": 555,
+    "timeouts": 2,
+    "acc3": 0.75
+   },
+   "primaryMetric": "accuracy",
+   "accuracy": 0.75,
+   "medianRtMs": 555,
+   "taskVersion": 1
+  },
+  {
+   "id": "d274be27-3764-49a5-a422-9a64b866d9d4",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "pattern-recognition",
+   "sessionId": "46a9021b-95bd-4d60-8451-4999c9b8aefd",
+   "difficulty": {
+    "level": "advanced",
+    "params": {
+     "rules": 3,
+     "options": 6,
+     "items": 12,
+     "adaptive": false
+    },
+    "options": {
+     "tones": "pattern"
+    }
+   },
+   "configKey": "pattern-recognition|default|advanced|tones=pattern",
+   "seed": 90210,
+   "startedAt": "2027-01-03T00:30:00.000Z",
+   "completedAt": "2027-01-03T00:30:13.200Z",
+   "durationMs": 13200,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=0;rules=tone:column,count:row,shape:column",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 601,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 0,
+      "rules": "tone:column,count:row,shape:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=1;rules=shape:column,count:distribution,tone:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 508,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 1,
+      "rules": "shape:column,count:distribution,tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=2;rules=shape:distribution,tone:column,count:column",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 661,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 2,
+      "rules": "shape:distribution,tone:column,count:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=3;rules=tone:column,shape:distribution,count:distribution",
+     "expected": "3",
+     "response": "4",
+     "correct": false,
+     "rtMs": 702,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 3,
+      "rules": "tone:column,shape:distribution,count:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=4;rules=count:row,shape:row,tone:distribution",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 508,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 4,
+      "rules": "count:row,shape:row,tone:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=5;rules=tone:column,count:row,shape:column",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 65,
+     "anticipation": true,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 5,
+      "rules": "tone:column,count:row,shape:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=6;rules=shape:row,tone:distribution,count:row",
+     "expected": "1",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 3,
+     "stimulusData": {
+      "item": 6,
+      "rules": "shape:row,tone:distribution,count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=7;rules=tone:column,count:distribution,shape:distribution",
+     "expected": "5",
+     "response": "5",
+     "correct": true,
+     "rtMs": 383,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 7,
+      "rules": "tone:column,count:distribution,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=8;rules=count:column,tone:row,shape:distribution",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 496,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 8,
+      "rules": "count:column,tone:row,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=9;rules=shape:column,tone:row,count:distribution",
+     "expected": "1",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 3,
+     "stimulusData": {
+      "item": 9,
+      "rules": "shape:column,tone:row,count:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 10,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=10;rules=tone:column,count:distribution,shape:row",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 635,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 10,
+      "rules": "tone:column,count:distribution,shape:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 11,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=11;rules=tone:column,count:row,shape:distribution",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 793,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 11,
+      "rules": "tone:column,count:row,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    }
+   ],
+   "metrics": {
+    "accuracy": 0.75,
+    "itemsCorrect": 9,
+    "medianSolveMs": 555,
+    "timeouts": 2,
+    "acc3": 0.75
+   },
+   "primaryMetric": "accuracy",
+   "accuracy": 0.75,
+   "medianRtMs": 555,
+   "taskVersion": 1
+  },
+  {
+   "id": "f0007633-2eae-4999-a6bc-6d9d4086a650",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "pattern-recognition",
+   "sessionId": "53e7f183-15b1-4730-bad3-6470355d6f86",
+   "difficulty": {
+    "level": "adaptive",
+    "params": {
+     "rules": 1,
+     "options": 6,
+     "items": 12,
+     "adaptive": true
+    },
+    "options": {}
+   },
+   "configKey": "pattern-recognition|default|adaptive|-",
+   "seed": 90210,
+   "startedAt": "2027-01-03T00:30:00.000Z",
+   "completedAt": "2027-01-03T00:30:13.200Z",
+   "durationMs": 13200,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=0;rules=tone:column",
+     "expected": "5",
+     "response": "5",
+     "correct": true,
+     "rtMs": 601,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 0,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=1;rules=shape:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 508,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 1,
+      "rules": "shape:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=2;rules=shape:distribution,tone:column",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 661,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 2,
+      "rules": "shape:distribution,tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=3;rules=tone:column,shape:distribution",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 702,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 3,
+      "rules": "tone:column,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=4;rules=count:row,shape:row,tone:distribution",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 508,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 4,
+      "rules": "count:row,shape:row,tone:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=5;rules=tone:column,count:row,shape:column",
+     "expected": "0",
+     "response": "0",
+     "correct": true,
+     "rtMs": 65,
+     "anticipation": true,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 5,
+      "rules": "tone:column,count:row,shape:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=6;rules=shape:row,tone:distribution,count:row",
+     "expected": "1",
+     "response": "1",
+     "correct": true,
+     "rtMs": 598,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 6,
+      "rules": "shape:row,tone:distribution,count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "rules-3",
+     "stimulus": "item=7;rules=tone:column,count:distribution,shape:distribution",
+     "expected": "5",
+     "response": "3",
+     "correct": false,
+     "rtMs": 652,
+     "level": 3,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 7,
+      "rules": "tone:column,count:distribution,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=8;rules=count:column,tone:row",
+     "expected": "2",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 2,
+     "stimulusData": {
+      "item": 8,
+      "rules": "count:column,tone:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=9;rules=shape:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 777,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 9,
+      "rules": "shape:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 10,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=10;rules=tone:column",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 726,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 10,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 11,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=11;rules=tone:column,count:row",
+     "expected": "5",
+     "response": "5",
+     "correct": true,
+     "rtMs": 481,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 11,
+      "rules": "tone:column,count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    }
+   ],
+   "metrics": {
+    "accuracy": 0.8333333333333334,
+    "itemsCorrect": 10,
+    "medianSolveMs": 601,
+    "timeouts": 1,
+    "acc1": 1,
+    "acc2": 0.75,
+    "acc3": 0.75
+   },
+   "primaryMetric": "accuracy",
+   "accuracy": 0.8333333333333334,
+   "medianRtMs": 601,
+   "taskVersion": 1
+  },
+  {
+   "id": "d274be27-3764-49a5-a422-9a64b866d9d4",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "pattern-recognition",
+   "sessionId": "46a9021b-95bd-4d60-8451-4999c9b8aefd",
+   "difficulty": {
+    "level": "adaptive",
+    "params": {
+     "rules": 1,
+     "options": 6,
+     "items": 12,
+     "adaptive": true
+    },
+    "options": {
+     "tones": "pattern"
+    }
+   },
+   "configKey": "pattern-recognition|default|adaptive|tones=pattern",
+   "seed": 90210,
+   "startedAt": "2027-01-03T00:30:00.000Z",
+   "completedAt": "2027-01-03T00:30:13.200Z",
+   "durationMs": 13200,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=0;rules=tone:column",
+     "expected": "5",
+     "response": "5",
+     "correct": true,
+     "rtMs": 601,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 0,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=1;rules=shape:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 508,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 1,
+      "rules": "shape:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=2;rules=shape:distribution,tone:column",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 661,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 2,
+      "rules": "shape:distribution,tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=3;rules=tone:column,shape:distribution",
+     "expected": "4",
+     "response": "3",
+     "correct": false,
+     "rtMs": 702,
+     "level": 2,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 3,
+      "rules": "tone:column,shape:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=4;rules=count:row",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 508,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 4,
+      "rules": "count:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=5;rules=tone:column",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 65,
+     "anticipation": true,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 5,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=6;rules=shape:row,tone:distribution",
+     "expected": "2",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 2,
+     "stimulusData": {
+      "item": 6,
+      "rules": "shape:row,tone:distribution"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=7;rules=tone:column",
+     "expected": "2",
+     "response": "2",
+     "correct": true,
+     "rtMs": 383,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 7,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=8;rules=count:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 496,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 8,
+      "rules": "count:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "rules-2",
+     "stimulus": "item=9;rules=shape:column,tone:row",
+     "expected": "2",
+     "response": null,
+     "correct": false,
+     "rtMs": null,
+     "level": 2,
+     "stimulusData": {
+      "item": 9,
+      "rules": "shape:column,tone:row"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "timeout"
+    },
+    {
+     "index": 10,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=10;rules=tone:column",
+     "expected": "4",
+     "response": "4",
+     "correct": true,
+     "rtMs": 635,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 10,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 11,
+     "block": 0,
+     "condition": "rules-1",
+     "stimulus": "item=11;rules=tone:column",
+     "expected": "3",
+     "response": "3",
+     "correct": true,
+     "rtMs": 793,
+     "level": 1,
+     "input": "keyboard",
+     "stimulusData": {
+      "item": 11,
+      "rules": "tone:column"
+     },
+     "responseMode": "choice",
+     "scored": true,
+     "outcome": "correct"
+    }
+   ],
+   "metrics": {
+    "accuracy": 0.75,
+    "itemsCorrect": 9,
+    "medianSolveMs": 555,
+    "timeouts": 2,
+    "acc1": 1,
+    "acc2": 0.25
+   },
+   "primaryMetric": "accuracy",
+   "accuracy": 0.75,
+   "medianRtMs": 555,
+   "taskVersion": 1
+  }
+ ]
+}

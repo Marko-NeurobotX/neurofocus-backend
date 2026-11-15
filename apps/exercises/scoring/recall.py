@@ -9,7 +9,7 @@ while at least one of the pair is correct. The adaptive level is a 1-up /
 A trial records the presented items, the expected answer (reversed for the
 reverse variant, any order for the pattern variant) and the user's taps in
 order. The UI submits exactly `length` taps, and never the same cell twice
-in the pattern variant.
+in the pattern variant. Results migrated from schema 2 store only the items.
 """
 
 from .common import js_round, mean, trial_accuracy
@@ -174,7 +174,9 @@ def check_trials(trials: list[dict], params: dict) -> list[str]:
         if not isinstance(items, list) or len(items) != want_len or not all(isinstance(x, int) and not isinstance(x, bool) for x in items):
             p.append(f"{at}.stimulusData.items: expected {want_len} integers")
             continue
-        if data.get("order") != order or data.get("presentation") != params["presentation"] or data.get("length") != want_len:
+        # Results migrated from schema 2 carry only the items (parsed from the label).
+        described = {"order": order, "presentation": params["presentation"], "length": want_len}
+        if any(k in data and data[k] != v for k, v in described.items()):
             p.append(f"{at}.stimulusData: order, presentation and length must match the level")
         if any(not 0 <= x < pool for x in items):
             p.append(f"{at}.stimulusData.items: must be 0–{pool - 1}")

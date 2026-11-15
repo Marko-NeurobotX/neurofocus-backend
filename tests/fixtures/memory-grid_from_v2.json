@@ -1,0 +1,5987 @@
+{
+ "generatedBy": "tests/export-golden-fixtures.test.ts",
+ "exercise": "memory-grid",
+ "results": [
+  {
+   "id": "65ee5eb8-3e96-42c6-baca-8e33113514a1",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "b8ed8010-91b9-4fe0-9b38-8633a7f7232e",
+   "difficulty": {
+    "level": "beginner",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 9,
+     "gridSize": 3,
+     "startLength": 2,
+     "maxLength": 8,
+     "itemMs": 1000,
+     "gapMs": 250,
+     "procedure": "kessels"
+    },
+    "options": {}
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|beginner|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:30:10.613Z",
+   "durationMs": 10613,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-2",
+     "stimulus": "1-8",
+     "expected": "1-8",
+     "response": "8-1",
+     "correct": false,
+     "rtMs": 1697,
+     "level": 2,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       8
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-2",
+     "stimulus": "7-2",
+     "expected": "7-2",
+     "response": "2-7",
+     "correct": false,
+     "rtMs": 1517,
+     "level": 2,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       7,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 0,
+    "totalScore": 0,
+    "correctTrials": 0,
+    "trials": 2,
+    "itemAccuracy": 0,
+    "orderErrors": 4,
+    "itemErrors": 0,
+    "pos1": 0,
+    "pos2": 0
+   },
+   "primaryMetric": "span",
+   "accuracy": 0,
+   "taskVersion": 1
+  },
+  {
+   "id": "c80bd729-6481-4619-8283-73fb7e17d32b",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "c31f6c5a-624c-4752-aea1-d59ef7905cc2",
+   "difficulty": {
+    "level": "intermediate",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 16,
+     "gridSize": 4,
+     "startLength": 3,
+     "maxLength": 10,
+     "itemMs": 800,
+     "gapMs": 200,
+     "procedure": "kessels"
+    },
+    "options": {}
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|intermediate|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:38.374Z",
+   "durationMs": 98374,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "2-14-10",
+     "expected": "2-14-10",
+     "response": "2-14-10",
+     "correct": true,
+     "rtMs": 2438,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       2,
+       14,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "12-3-11",
+     "expected": "12-3-11",
+     "response": "12-3-11",
+     "correct": true,
+     "rtMs": 2346,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       3,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-13-11-2",
+     "expected": "5-13-11-2",
+     "response": "5-13-11-2",
+     "correct": true,
+     "rtMs": 2846,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       13,
+       11,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-1-15-13",
+     "expected": "5-1-15-13",
+     "response": "5-1-15-13",
+     "correct": true,
+     "rtMs": 3267,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       1,
+       15,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "15-1-5-7-12",
+     "expected": "15-1-5-7-12",
+     "response": "15-5-1-7-12",
+     "correct": false,
+     "rtMs": 4017,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       15,
+       1,
+       5,
+       7,
+       12
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "3-15-4-6-10",
+     "expected": "3-15-4-6-10",
+     "response": "3-15-4-6-10",
+     "correct": true,
+     "rtMs": 3545,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       15,
+       4,
+       6,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "8-12-9-13-1-6",
+     "expected": "8-12-9-13-1-6",
+     "response": "8-12-9-13-1-6",
+     "correct": true,
+     "rtMs": 4180,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       8,
+       12,
+       9,
+       13,
+       1,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-15-1-12-3-13",
+     "expected": "0-15-1-12-3-13",
+     "response": "0-15-1-12-3-13",
+     "correct": true,
+     "rtMs": 4109,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       15,
+       1,
+       12,
+       3,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "1-7-4-6-14-2-11",
+     "expected": "1-7-4-6-14-2-11",
+     "response": "1-7-4-6-14-11-2",
+     "correct": false,
+     "rtMs": 4955,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       7,
+       4,
+       6,
+       14,
+       2,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "9-12-4-14-3-10-6",
+     "expected": "9-12-4-14-3-10-6",
+     "response": "9-14-4-14-3-10-6",
+     "correct": false,
+     "rtMs": 4678,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       9,
+       12,
+       4,
+       14,
+       3,
+       10,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 6,
+    "totalScore": 42,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.9,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.8,
+    "pos3": 0.9,
+    "pos4": 1,
+    "pos5": 1,
+    "pos6": 0.75,
+    "pos7": 0.5
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "ceec0e47-4a5d-417b-a3bd-a4d30a679c36",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "18072e29-7652-45d1-9794-51af7571d8c8",
+   "difficulty": {
+    "level": "advanced",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 25,
+     "gridSize": 5,
+     "startLength": 4,
+     "maxLength": 10,
+     "itemMs": 600,
+     "gapMs": 200,
+     "procedure": "kessels"
+    },
+    "options": {}
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|advanced|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:42.874Z",
+   "durationMs": 102874,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "4-23-15-2",
+     "expected": "4-23-15-2",
+     "response": "4-23-15-2",
+     "correct": true,
+     "rtMs": 3088,
+     "level": 4,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       23,
+       15,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "19-5-18-7",
+     "expected": "19-5-18-7",
+     "response": "19-5-18-7",
+     "correct": true,
+     "rtMs": 2996,
+     "level": 4,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       19,
+       5,
+       18,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "9-21-18-4-6",
+     "expected": "9-21-18-4-6",
+     "response": "9-21-18-4-6",
+     "correct": true,
+     "rtMs": 3496,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       21,
+       18,
+       4,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "9-1-24-20-10",
+     "expected": "9-1-24-20-10",
+     "response": "9-1-24-20-10",
+     "correct": true,
+     "rtMs": 3917,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       1,
+       24,
+       20,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "24-2-8-12-19-14",
+     "expected": "24-2-8-12-19-14",
+     "response": "24-8-2-12-19-14",
+     "correct": false,
+     "rtMs": 4667,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       24,
+       2,
+       8,
+       12,
+       19,
+       14
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "6-24-10-5-16-4",
+     "expected": "6-24-10-5-16-4",
+     "response": "6-24-10-5-16-4",
+     "correct": true,
+     "rtMs": 4195,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       6,
+       24,
+       10,
+       5,
+       16,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "12-19-14-20-1-9-10",
+     "expected": "12-19-14-20-1-9-10",
+     "response": "12-19-14-20-1-9-10",
+     "correct": true,
+     "rtMs": 4830,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       19,
+       14,
+       20,
+       1,
+       9,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "0-24-2-19-6-21-3",
+     "expected": "0-24-2-19-6-21-3",
+     "response": "0-24-2-19-6-21-3",
+     "correct": true,
+     "rtMs": 4759,
+     "level": 7,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       24,
+       2,
+       19,
+       6,
+       21,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "1-11-6-9-22-3-12-10",
+     "expected": "1-11-6-9-22-3-12-10",
+     "response": "1-11-6-9-22-12-3-10",
+     "correct": false,
+     "rtMs": 5605,
+     "level": 8,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       11,
+       6,
+       9,
+       22,
+       3,
+       12,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "14-18-7-15-22-5-16-19",
+     "expected": "14-18-7-15-22-5-16-19",
+     "response": "14-18-22-15-22-5-16-19",
+     "correct": false,
+     "rtMs": 5328,
+     "level": 8,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       14,
+       18,
+       7,
+       15,
+       22,
+       5,
+       16,
+       19
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 7,
+    "totalScore": 49,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.9166666666666666,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.9,
+    "pos3": 0.8,
+    "pos4": 1,
+    "pos5": 1,
+    "pos6": 0.8333333333333334,
+    "pos7": 0.75,
+    "pos8": 1
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "a70d058c-bea6-4b04-a5fa-bcffad4f8ef9",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "3aa214dd-c6c4-43ca-8a92-079107c12051",
+   "difficulty": {
+    "level": "adaptive",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 16,
+     "gridSize": 4,
+     "startLength": 3,
+     "maxLength": 10,
+     "itemMs": 800,
+     "gapMs": 200,
+     "procedure": "staircase"
+    },
+    "options": {}
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|adaptive|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:33:09.783Z",
+   "durationMs": 189783,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "2-14-10",
+     "expected": "2-14-10",
+     "response": "2-14-10",
+     "correct": true,
+     "rtMs": 2844,
+     "level": 3,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       2,
+       14,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "12-3-11-4",
+     "expected": "12-3-11-4",
+     "response": "12-3-11-4",
+     "correct": true,
+     "rtMs": 3406,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       12,
+       3,
+       11,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "5-13-11-2-4",
+     "expected": "5-13-11-2-4",
+     "response": "5-13-11-2-4",
+     "correct": true,
+     "rtMs": 3349,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       13,
+       11,
+       2,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "5-1-15-13-6-2",
+     "expected": "5-1-15-13-6-2",
+     "response": "5-1-15-13-6-2",
+     "correct": true,
+     "rtMs": 4100,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       1,
+       15,
+       13,
+       6,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "15-1-5-7-12-9-13",
+     "expected": "15-1-5-7-12-9-13",
+     "response": "15-1-5-7-12-9-13",
+     "correct": true,
+     "rtMs": 5117,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       15,
+       1,
+       5,
+       7,
+       12,
+       9,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "3-15-4-6-10-2-14-13",
+     "expected": "3-15-4-6-10-2-14-13",
+     "response": "3-15-4-6-10-2-14-13",
+     "correct": true,
+     "rtMs": 5883,
+     "level": 8,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       3,
+       15,
+       4,
+       6,
+       10,
+       2,
+       14,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-9",
+     "stimulus": "8-12-9-13-1-6-0-5-7",
+     "expected": "8-12-9-13-1-6-0-5-7",
+     "response": "8-12-9-13-1-6-0-5-7",
+     "correct": true,
+     "rtMs": 6662,
+     "level": 9,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       8,
+       12,
+       9,
+       13,
+       1,
+       6,
+       0,
+       5,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-10",
+     "stimulus": "0-15-1-12-3-13-2-6-11-5",
+     "expected": "0-15-1-12-3-13-2-6-11-5",
+     "response": "0-15-1-12-3-13-2-6-11-7",
+     "correct": false,
+     "rtMs": 6946,
+     "level": 10,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       0,
+       15,
+       1,
+       12,
+       3,
+       13,
+       2,
+       6,
+       11,
+       5
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-9",
+     "stimulus": "1-7-4-6-14-2-11-8-10",
+     "expected": "1-7-4-6-14-2-11-8-10",
+     "response": "1-7-8-6-14-2-11-8-10",
+     "correct": false,
+     "rtMs": 6062,
+     "level": 9,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       7,
+       4,
+       6,
+       14,
+       2,
+       11,
+       8,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "9-12-4-14-3-10-6-7",
+     "expected": "9-12-4-14-3-10-6-7",
+     "response": "9-12-4-14-3-10-6-7",
+     "correct": true,
+     "rtMs": 5872,
+     "level": 8,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       9,
+       12,
+       4,
+       14,
+       3,
+       10,
+       6,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 10,
+     "block": 0,
+     "condition": "length-9",
+     "stimulus": "3-9-0-11-10-6-5-4-12",
+     "expected": "3-9-0-11-10-6-5-4-12",
+     "response": "3-0-9-11-10-6-5-4-12",
+     "correct": false,
+     "rtMs": 6713,
+     "level": 9,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       3,
+       9,
+       0,
+       11,
+       10,
+       6,
+       5,
+       4,
+       12
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 11,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "3-8-5-13-14-7-11-15",
+     "expected": "3-8-5-13-14-7-11-15",
+     "response": "3-8-13-5-14-7-11-15",
+     "correct": false,
+     "rtMs": 5224,
+     "level": 8,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       8,
+       5,
+       13,
+       14,
+       7,
+       11,
+       15
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 12,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "12-14-0-5-15-10-9",
+     "expected": "12-14-0-5-15-10-9",
+     "response": "12-14-0-5-15-10-9",
+     "correct": true,
+     "rtMs": 4593,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       14,
+       0,
+       5,
+       15,
+       10,
+       9
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 13,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "4-10-11-1-15-5-2-3",
+     "expected": "4-10-11-1-15-5-2-3",
+     "response": "4-10-11-1-15-5-2-3",
+     "correct": true,
+     "rtMs": 5219,
+     "level": 8,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       4,
+       10,
+       11,
+       1,
+       15,
+       5,
+       2,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    }
+   ],
+   "metrics": {
+    "span": 9,
+    "totalScore": 90,
+    "correctTrials": 10,
+    "trials": 14,
+    "itemAccuracy": 0.9405940594059405,
+    "orderErrors": 4,
+    "itemErrors": 2,
+    "threshold": 8.5,
+    "pos1": 1,
+    "pos2": 0.9285714285714286,
+    "pos3": 0.7857142857142857,
+    "pos4": 0.9230769230769231,
+    "pos5": 1,
+    "pos6": 1,
+    "pos7": 1,
+    "pos8": 1,
+    "pos9": 1
+   },
+   "primaryMetric": "threshold",
+   "accuracy": 0.7142857142857143,
+   "taskVersion": 1
+  },
+  {
+   "id": "e69b9ea7-5e03-4ff4-907f-9b5717b89db0",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "db3cd6fd-3908-44f4-9b53-80f6b16e66df",
+   "difficulty": {
+    "level": "beginner",
+    "params": {
+     "order": "reverse",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 9,
+     "gridSize": 3,
+     "startLength": 2,
+     "maxLength": 8,
+     "itemMs": 1000,
+     "gapMs": 250,
+     "procedure": "kessels"
+    },
+    "options": {}
+   },
+   "variant": "reverse",
+   "configKey": "memory-grid|reverse|beginner|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:31.874Z",
+   "durationMs": 91874,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-2",
+     "stimulus": "1-8",
+     "expected": "8-1",
+     "response": "8-1",
+     "correct": true,
+     "rtMs": 1788,
+     "level": 2,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       8
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-2",
+     "stimulus": "7-2",
+     "expected": "2-7",
+     "response": "2-7",
+     "correct": true,
+     "rtMs": 1696,
+     "level": 2,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       7,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "3-7-6",
+     "expected": "6-7-3",
+     "response": "6-7-3",
+     "correct": true,
+     "rtMs": 2196,
+     "level": 3,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       7,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "3-0-8",
+     "expected": "8-0-3",
+     "response": "8-0-3",
+     "correct": true,
+     "rtMs": 2617,
+     "level": 3,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       0,
+       8
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "8-0-3-4",
+     "expected": "4-3-0-8",
+     "response": "4-0-3-8",
+     "correct": false,
+     "rtMs": 3367,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       8,
+       0,
+       3,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "2-8-3-1",
+     "expected": "1-3-8-2",
+     "response": "1-3-8-2",
+     "correct": true,
+     "rtMs": 2895,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       2,
+       8,
+       3,
+       1
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "4-7-5-0-3",
+     "expected": "3-0-5-7-4",
+     "response": "3-0-5-7-4",
+     "correct": true,
+     "rtMs": 3530,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       7,
+       5,
+       0,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "0-8-1-7-6",
+     "expected": "6-7-1-8-0",
+     "response": "6-7-1-8-0",
+     "correct": true,
+     "rtMs": 3459,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       8,
+       1,
+       7,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-4-2-3-7-1",
+     "expected": "1-7-3-2-4-0",
+     "response": "1-7-3-2-0-4",
+     "correct": false,
+     "rtMs": 4305,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       0,
+       4,
+       2,
+       3,
+       7,
+       1
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "5-6-2-8-7-3",
+     "expected": "3-7-8-2-6-5",
+     "response": "3-8-8-2-6-5",
+     "correct": false,
+     "rtMs": 4028,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       5,
+       6,
+       2,
+       8,
+       7,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 5,
+    "totalScore": 35,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.875,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.8,
+    "pos3": 0.875,
+    "pos4": 1,
+    "pos5": 0.75,
+    "pos6": 0.5
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "77de8bd1-fe00-43d8-adf7-b723ca0fb06c",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "64823ccc-6fa0-4d79-b6ca-dc262f2cba38",
+   "difficulty": {
+    "level": "intermediate",
+    "params": {
+     "order": "reverse",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 16,
+     "gridSize": 4,
+     "startLength": 3,
+     "maxLength": 10,
+     "itemMs": 800,
+     "gapMs": 200,
+     "procedure": "kessels"
+    },
+    "options": {}
+   },
+   "variant": "reverse",
+   "configKey": "memory-grid|reverse|intermediate|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:38.374Z",
+   "durationMs": 98374,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "2-14-10",
+     "expected": "10-14-2",
+     "response": "10-14-2",
+     "correct": true,
+     "rtMs": 2438,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       2,
+       14,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "12-3-11",
+     "expected": "11-3-12",
+     "response": "11-3-12",
+     "correct": true,
+     "rtMs": 2346,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       3,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-13-11-2",
+     "expected": "2-11-13-5",
+     "response": "2-11-13-5",
+     "correct": true,
+     "rtMs": 2846,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       13,
+       11,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-1-15-13",
+     "expected": "13-15-1-5",
+     "response": "13-15-1-5",
+     "correct": true,
+     "rtMs": 3267,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       1,
+       15,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "15-1-5-7-12",
+     "expected": "12-7-5-1-15",
+     "response": "12-5-7-1-15",
+     "correct": false,
+     "rtMs": 4017,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       15,
+       1,
+       5,
+       7,
+       12
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "3-15-4-6-10",
+     "expected": "10-6-4-15-3",
+     "response": "10-6-4-15-3",
+     "correct": true,
+     "rtMs": 3545,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       15,
+       4,
+       6,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "8-12-9-13-1-6",
+     "expected": "6-1-13-9-12-8",
+     "response": "6-1-13-9-12-8",
+     "correct": true,
+     "rtMs": 4180,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       8,
+       12,
+       9,
+       13,
+       1,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-15-1-12-3-13",
+     "expected": "13-3-12-1-15-0",
+     "response": "13-3-12-1-15-0",
+     "correct": true,
+     "rtMs": 4109,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       15,
+       1,
+       12,
+       3,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "1-7-4-6-14-2-11",
+     "expected": "11-2-14-6-4-7-1",
+     "response": "11-2-14-6-4-1-7",
+     "correct": false,
+     "rtMs": 4955,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       7,
+       4,
+       6,
+       14,
+       2,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "9-12-4-14-3-10-6",
+     "expected": "6-10-3-14-4-12-9",
+     "response": "6-14-3-14-4-12-9",
+     "correct": false,
+     "rtMs": 4678,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       9,
+       12,
+       4,
+       14,
+       3,
+       10,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 6,
+    "totalScore": 42,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.9,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.8,
+    "pos3": 0.9,
+    "pos4": 1,
+    "pos5": 1,
+    "pos6": 0.75,
+    "pos7": 0.5
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "2bde08b3-e423-4183-ba0f-022e8dc0266c",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "71e5789f-d944-4fe1-a63e-33ef659d282c",
+   "difficulty": {
+    "level": "advanced",
+    "params": {
+     "order": "reverse",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 25,
+     "gridSize": 5,
+     "startLength": 4,
+     "maxLength": 10,
+     "itemMs": 600,
+     "gapMs": 200,
+     "procedure": "kessels"
+    },
+    "options": {}
+   },
+   "variant": "reverse",
+   "configKey": "memory-grid|reverse|advanced|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:42.874Z",
+   "durationMs": 102874,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "4-23-15-2",
+     "expected": "2-15-23-4",
+     "response": "2-15-23-4",
+     "correct": true,
+     "rtMs": 3088,
+     "level": 4,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       23,
+       15,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "19-5-18-7",
+     "expected": "7-18-5-19",
+     "response": "7-18-5-19",
+     "correct": true,
+     "rtMs": 2996,
+     "level": 4,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       19,
+       5,
+       18,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "9-21-18-4-6",
+     "expected": "6-4-18-21-9",
+     "response": "6-4-18-21-9",
+     "correct": true,
+     "rtMs": 3496,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       21,
+       18,
+       4,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "9-1-24-20-10",
+     "expected": "10-20-24-1-9",
+     "response": "10-20-24-1-9",
+     "correct": true,
+     "rtMs": 3917,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       1,
+       24,
+       20,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "24-2-8-12-19-14",
+     "expected": "14-19-12-8-2-24",
+     "response": "14-12-19-8-2-24",
+     "correct": false,
+     "rtMs": 4667,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       24,
+       2,
+       8,
+       12,
+       19,
+       14
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "6-24-10-5-16-4",
+     "expected": "4-16-5-10-24-6",
+     "response": "4-16-5-10-24-6",
+     "correct": true,
+     "rtMs": 4195,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       6,
+       24,
+       10,
+       5,
+       16,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "12-19-14-20-1-9-10",
+     "expected": "10-9-1-20-14-19-12",
+     "response": "10-9-1-20-14-19-12",
+     "correct": true,
+     "rtMs": 4830,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       19,
+       14,
+       20,
+       1,
+       9,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "0-24-2-19-6-21-3",
+     "expected": "3-21-6-19-2-24-0",
+     "response": "3-21-6-19-2-24-0",
+     "correct": true,
+     "rtMs": 4759,
+     "level": 7,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       24,
+       2,
+       19,
+       6,
+       21,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "1-11-6-9-22-3-12-10",
+     "expected": "10-12-3-22-9-6-11-1",
+     "response": "10-12-3-22-9-11-6-1",
+     "correct": false,
+     "rtMs": 5605,
+     "level": 8,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       11,
+       6,
+       9,
+       22,
+       3,
+       12,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "14-18-7-15-22-5-16-19",
+     "expected": "19-16-5-22-15-7-18-14",
+     "response": "19-16-22-22-15-7-18-14",
+     "correct": false,
+     "rtMs": 5328,
+     "level": 8,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       14,
+       18,
+       7,
+       15,
+       22,
+       5,
+       16,
+       19
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 7,
+    "totalScore": 49,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.9166666666666666,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.9,
+    "pos3": 0.8,
+    "pos4": 1,
+    "pos5": 1,
+    "pos6": 0.8333333333333334,
+    "pos7": 0.75,
+    "pos8": 1
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "7960fc18-5dc6-484e-881c-eb5cbe09350c",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "563623e0-a987-4507-80e6-d7079a657ec3",
+   "difficulty": {
+    "level": "adaptive",
+    "params": {
+     "order": "reverse",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 16,
+     "gridSize": 4,
+     "startLength": 3,
+     "maxLength": 10,
+     "itemMs": 800,
+     "gapMs": 200,
+     "procedure": "staircase"
+    },
+    "options": {}
+   },
+   "variant": "reverse",
+   "configKey": "memory-grid|reverse|adaptive|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:32:20.551Z",
+   "durationMs": 140551,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "2-14-10",
+     "expected": "10-14-2",
+     "response": "10-14-2",
+     "correct": true,
+     "rtMs": 2438,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       2,
+       14,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "12-3-11-4",
+     "expected": "4-11-3-12",
+     "response": "4-7-3-12",
+     "correct": false,
+     "rtMs": 3024,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       12,
+       3,
+       11,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "5-13-11",
+     "expected": "11-13-5",
+     "response": "11-13-5",
+     "correct": true,
+     "rtMs": 2406,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       5,
+       13,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-1-15-13",
+     "expected": "13-15-1-5",
+     "response": "13-15-1-5",
+     "correct": true,
+     "rtMs": 2737,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       1,
+       15,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "15-1-5-7-12",
+     "expected": "12-7-5-1-15",
+     "response": "12-7-5-1-15",
+     "correct": true,
+     "rtMs": 4117,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       15,
+       1,
+       5,
+       7,
+       12
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "3-15-4-6-10-2",
+     "expected": "2-10-6-4-15-3",
+     "response": "2-10-6-4-3-15",
+     "correct": false,
+     "rtMs": 4482,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       3,
+       15,
+       4,
+       6,
+       10,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "8-12-9-13-1",
+     "expected": "1-13-9-12-8",
+     "response": "1-13-9-12-8",
+     "correct": true,
+     "rtMs": 3915,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       8,
+       12,
+       9,
+       13,
+       1
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-15-1-12-3-13",
+     "expected": "13-3-12-1-15-0",
+     "response": "13-3-12-8-15-0",
+     "correct": false,
+     "rtMs": 4305,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       0,
+       15,
+       1,
+       12,
+       3,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "1-7-4-6-14",
+     "expected": "14-6-4-7-1",
+     "response": "14-6-4-7-1",
+     "correct": true,
+     "rtMs": 3488,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       7,
+       4,
+       6,
+       14
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "9-12-4-14-3-10",
+     "expected": "10-3-14-4-12-9",
+     "response": "10-3-14-4-8-9",
+     "correct": false,
+     "rtMs": 4129,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       12,
+       4,
+       14,
+       3,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 10,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "3-9-0-11-10",
+     "expected": "10-11-0-9-3",
+     "response": "10-11-0-9-3",
+     "correct": true,
+     "rtMs": 3566,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       9,
+       0,
+       11,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 11,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "3-8-5-13-14-7",
+     "expected": "7-14-13-5-8-3",
+     "response": "7-14-13-5-8-3",
+     "correct": true,
+     "rtMs": 4415,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       8,
+       5,
+       13,
+       14,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 12,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "12-14-0-5-15-10-9",
+     "expected": "9-10-15-5-0-14-12",
+     "response": "9-10-15-5-0-12-14",
+     "correct": false,
+     "rtMs": 5387,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       14,
+       0,
+       5,
+       15,
+       10,
+       9
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 13,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "4-10-11-1-15-5",
+     "expected": "5-15-1-11-10-4",
+     "response": "5-15-1-11-10-4",
+     "correct": true,
+     "rtMs": 4344,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       10,
+       11,
+       1,
+       15,
+       5
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    }
+   ],
+   "metrics": {
+    "span": 6,
+    "totalScore": 54,
+    "correctTrials": 9,
+    "trials": 14,
+    "itemAccuracy": 0.9014084507042254,
+    "orderErrors": 4,
+    "itemErrors": 3,
+    "threshold": 5.8,
+    "pos1": 1,
+    "pos2": 0.9285714285714286,
+    "pos3": 1,
+    "pos4": 0.9166666666666666,
+    "pos5": 0.8,
+    "pos6": 0.6666666666666666
+   },
+   "primaryMetric": "threshold",
+   "accuracy": 0.6428571428571429,
+   "taskVersion": 1
+  },
+  {
+   "id": "861cdde1-af85-46d2-8bb9-f979ad33a33d",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "a3d945d3-9faa-40d7-b086-ead997e1f39a",
+   "difficulty": {
+    "level": "beginner",
+    "params": {
+     "order": "any",
+     "presentation": "simultaneous",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 9,
+     "gridSize": 3,
+     "startLength": 2,
+     "maxLength": 8,
+     "itemMs": 1000,
+     "gapMs": 250,
+     "procedure": "kessels"
+    },
+    "options": {}
+   },
+   "variant": "pattern",
+   "configKey": "memory-grid|pattern|beginner|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:30:24.617Z",
+   "durationMs": 24617,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-2",
+     "stimulus": "1-8",
+     "expected": "1-8",
+     "response": "1-8",
+     "correct": true,
+     "rtMs": 1372,
+     "level": 2,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       1,
+       8
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-2",
+     "stimulus": "7-2",
+     "expected": "7-2",
+     "response": "7-2",
+     "correct": true,
+     "rtMs": 1755,
+     "level": 2,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       7,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "3-7-6",
+     "expected": "3-7-6",
+     "response": "4-7-6",
+     "correct": false,
+     "rtMs": 2220,
+     "level": 3,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       7,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "3-0-8",
+     "expected": "3-0-8",
+     "response": "0-7-3",
+     "correct": false,
+     "rtMs": 1972,
+     "level": 3,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       0,
+       8
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 2,
+    "totalScore": 4,
+    "correctTrials": 2,
+    "trials": 4,
+    "itemAccuracy": 0.8,
+    "pos1": 0.75,
+    "pos2": 1,
+    "pos3": 0.5
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.5,
+   "taskVersion": 1
+  },
+  {
+   "id": "242e3070-c9d8-45b3-aa9e-9910750e30b9",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "aaf96cd3-1fb3-4f46-a09b-eac92d125af3",
+   "difficulty": {
+    "level": "intermediate",
+    "params": {
+     "order": "any",
+     "presentation": "simultaneous",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 16,
+     "gridSize": 4,
+     "startLength": 3,
+     "maxLength": 10,
+     "itemMs": 800,
+     "gapMs": 200,
+     "procedure": "kessels"
+    },
+    "options": {}
+   },
+   "variant": "pattern",
+   "configKey": "memory-grid|pattern|intermediate|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:38.442Z",
+   "durationMs": 98442,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "2-14-10",
+     "expected": "2-14-10",
+     "response": "2-14-10",
+     "correct": true,
+     "rtMs": 2078,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       2,
+       14,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "12-3-11",
+     "expected": "12-3-11",
+     "response": "11-3-12",
+     "correct": true,
+     "rtMs": 2046,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       3,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-13-11-2",
+     "expected": "5-13-11-2",
+     "response": "11-2-5-13",
+     "correct": true,
+     "rtMs": 3467,
+     "level": 4,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       5,
+       13,
+       11,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-1-15-13",
+     "expected": "5-1-15-13",
+     "response": "5-13-1-15",
+     "correct": true,
+     "rtMs": 3187,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       1,
+       15,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "15-1-5-7-12",
+     "expected": "15-1-5-7-12",
+     "response": "7-1-12-15-5",
+     "correct": true,
+     "rtMs": 3806,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       15,
+       1,
+       5,
+       7,
+       12
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "3-15-4-6-10",
+     "expected": "3-15-4-6-10",
+     "response": "15-10-3-6-4",
+     "correct": true,
+     "rtMs": 3566,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       15,
+       4,
+       6,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "8-12-9-13-1-6",
+     "expected": "8-12-9-13-1-6",
+     "response": "9-8-13-1-12-6",
+     "correct": true,
+     "rtMs": 4344,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       8,
+       12,
+       9,
+       13,
+       1,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-15-1-12-3-13",
+     "expected": "0-15-1-12-3-13",
+     "response": "15-0-1-3-12-13",
+     "correct": true,
+     "rtMs": 4225,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       15,
+       1,
+       12,
+       3,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "1-7-4-6-14-2-11",
+     "expected": "1-7-4-6-14-2-11",
+     "response": "4-11-6-8-1-2-14",
+     "correct": false,
+     "rtMs": 4648,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       7,
+       4,
+       6,
+       14,
+       2,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "9-12-4-14-3-10-6",
+     "expected": "9-12-4-14-3-10-6",
+     "response": "10-9-11-12-14-4-6",
+     "correct": false,
+     "rtMs": 5077,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       9,
+       12,
+       4,
+       14,
+       3,
+       10,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 6,
+    "totalScore": 48,
+    "correctTrials": 8,
+    "trials": 10,
+    "itemAccuracy": 0.96,
+    "pos1": 1,
+    "pos2": 0.9,
+    "pos3": 1,
+    "pos4": 1,
+    "pos5": 0.8333333333333334,
+    "pos6": 1,
+    "pos7": 1
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.8,
+   "taskVersion": 1
+  },
+  {
+   "id": "6e8c0cdc-08d8-49a4-ac95-0aaf43f44784",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "f97b4a1a-adf2-4c75-8173-0b772adada1c",
+   "difficulty": {
+    "level": "advanced",
+    "params": {
+     "order": "any",
+     "presentation": "simultaneous",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 25,
+     "gridSize": 5,
+     "startLength": 4,
+     "maxLength": 10,
+     "itemMs": 600,
+     "gapMs": 200,
+     "procedure": "kessels"
+    },
+    "options": {}
+   },
+   "variant": "pattern",
+   "configKey": "memory-grid|pattern|advanced|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:17.659Z",
+   "durationMs": 77659,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "4-23-15-2",
+     "expected": "4-23-15-2",
+     "response": "2-4-23-15",
+     "correct": true,
+     "rtMs": 3149,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       4,
+       23,
+       15,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "19-5-18-7",
+     "expected": "19-5-18-7",
+     "response": "18-5-19-7",
+     "correct": true,
+     "rtMs": 2870,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       19,
+       5,
+       18,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "9-21-18-4-6",
+     "expected": "9-21-18-4-6",
+     "response": "21-4-24-18-9",
+     "correct": false,
+     "rtMs": 3837,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       21,
+       18,
+       4,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "9-1-24-20-10",
+     "expected": "9-1-24-20-10",
+     "response": "20-1-10-9-24",
+     "correct": true,
+     "rtMs": 3806,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       9,
+       1,
+       24,
+       20,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "24-2-8-12-19-14",
+     "expected": "24-2-8-12-19-14",
+     "response": "14-2-19-24-12-8",
+     "correct": true,
+     "rtMs": 4677,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       24,
+       2,
+       8,
+       12,
+       19,
+       14
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "6-24-10-5-16-4",
+     "expected": "6-24-10-5-16-4",
+     "response": "24-18-16-5-4-6",
+     "correct": false,
+     "rtMs": 4379,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       6,
+       24,
+       10,
+       5,
+       16,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "12-19-14-20-1-9-10",
+     "expected": "12-19-14-20-1-9-10",
+     "response": "1-20-14-12-9-18-10",
+     "correct": false,
+     "rtMs": 5304,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       19,
+       14,
+       20,
+       1,
+       9,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "0-24-2-19-6-21-3",
+     "expected": "0-24-2-19-6-21-3",
+     "response": "16-24-21-0-3-19-6",
+     "correct": false,
+     "rtMs": 4842,
+     "level": 7,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       24,
+       2,
+       19,
+       6,
+       21,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 6,
+    "totalScore": 24,
+    "correctTrials": 4,
+    "trials": 8,
+    "itemAccuracy": 0.9090909090909091,
+    "pos1": 1,
+    "pos2": 0.875,
+    "pos3": 0.75,
+    "pos4": 1,
+    "pos5": 0.8333333333333334,
+    "pos6": 1,
+    "pos7": 1
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.5,
+   "taskVersion": 1
+  },
+  {
+   "id": "a868d1d3-ac97-4a1e-bdc3-d4885889c427",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "3ade38b1-e7a1-4410-8c0c-893914f54361",
+   "difficulty": {
+    "level": "adaptive",
+    "params": {
+     "order": "any",
+     "presentation": "simultaneous",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 16,
+     "gridSize": 4,
+     "startLength": 3,
+     "maxLength": 10,
+     "itemMs": 800,
+     "gapMs": 200,
+     "procedure": "staircase"
+    },
+    "options": {}
+   },
+   "variant": "pattern",
+   "configKey": "memory-grid|pattern|adaptive|-",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:32:33.621Z",
+   "durationMs": 153621,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "2-14-10",
+     "expected": "2-14-10",
+     "response": "2-14-10",
+     "correct": true,
+     "rtMs": 2078,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       2,
+       14,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "12-3-11-4",
+     "expected": "12-3-11-4",
+     "response": "4-11-3-12",
+     "correct": true,
+     "rtMs": 2851,
+     "level": 4,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       3,
+       11,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "5-13-11-2-4",
+     "expected": "5-13-11-2-4",
+     "response": "4-2-11-13-5",
+     "correct": true,
+     "rtMs": 4017,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       13,
+       11,
+       2,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "5-1-15-13-6-2",
+     "expected": "5-1-15-13-6-2",
+     "response": "1-13-2-15-5-6",
+     "correct": true,
+     "rtMs": 4184,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       5,
+       1,
+       15,
+       13,
+       6,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "15-1-5-7-12-9-13",
+     "expected": "15-1-5-7-12-9-13",
+     "response": "13-15-1-12-5-2-9",
+     "correct": false,
+     "rtMs": 5123,
+     "level": 7,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       15,
+       1,
+       5,
+       7,
+       12,
+       9,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "3-15-4-6-10-2",
+     "expected": "3-15-4-6-10-2",
+     "response": "6-4-9-10-15-3",
+     "correct": false,
+     "rtMs": 4636,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       15,
+       4,
+       6,
+       10,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "8-12-9-13-1",
+     "expected": "8-12-9-13-1",
+     "response": "8-12-9-13-1",
+     "correct": true,
+     "rtMs": 3477,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       8,
+       12,
+       9,
+       13,
+       1
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-15-1-12-3-13",
+     "expected": "0-15-1-12-3-13",
+     "response": "13-3-12-4-15-0",
+     "correct": false,
+     "rtMs": 4697,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       0,
+       15,
+       1,
+       12,
+       3,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "1-7-4-6-14",
+     "expected": "1-7-4-6-14",
+     "response": "1-7-14-6-4",
+     "correct": true,
+     "rtMs": 3348,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       7,
+       4,
+       6,
+       14
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "9-12-4-14-3-10",
+     "expected": "9-12-4-14-3-10",
+     "response": "10-9-12-4-14-3",
+     "correct": true,
+     "rtMs": 4636,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       12,
+       4,
+       14,
+       3,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 10,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "3-9-0-11-10-6-5",
+     "expected": "3-9-0-11-10-6-5",
+     "response": "3-14-9-6-0-10-11",
+     "correct": false,
+     "rtMs": 4804,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       3,
+       9,
+       0,
+       11,
+       10,
+       6,
+       5
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 11,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "3-8-5-13-14-7",
+     "expected": "3-8-5-13-14-7",
+     "response": "5-3-8-14-7-13",
+     "correct": true,
+     "rtMs": 4622,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       3,
+       8,
+       5,
+       13,
+       14,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 12,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "12-14-0-5-15-10-9",
+     "expected": "12-14-0-5-15-10-9",
+     "response": "15-9-5-0-14-12-6",
+     "correct": false,
+     "rtMs": 4594,
+     "level": 7,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       12,
+       14,
+       0,
+       5,
+       15,
+       10,
+       9
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 13,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "4-10-11-1-15-5",
+     "expected": "4-10-11-1-15-5",
+     "response": "12-10-15-4-1-5",
+     "correct": false,
+     "rtMs": 4761,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       10,
+       11,
+       1,
+       15,
+       5
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 6,
+    "totalScore": 48,
+    "correctTrials": 8,
+    "trials": 14,
+    "itemAccuracy": 0.9240506329113924,
+    "threshold": 6,
+    "pos1": 1,
+    "pos2": 1,
+    "pos3": 0.8571428571428571,
+    "pos4": 0.9230769230769231,
+    "pos5": 1,
+    "pos6": 0.7777777777777778,
+    "pos7": 0.6666666666666666
+   },
+   "primaryMetric": "threshold",
+   "accuracy": 0.5714285714285714,
+   "taskVersion": 1
+  },
+  {
+   "id": "0e665f4f-298a-4a11-a215-2506ad0d2fc3",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "47ffda05-59f1-4eb0-8860-fae4fe344851",
+   "difficulty": {
+    "level": "beginner",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 9,
+     "gridSize": 3,
+     "startLength": 2,
+     "maxLength": 8,
+     "itemMs": 1250,
+     "gapMs": 313,
+     "procedure": "kessels"
+    },
+    "options": {
+     "speed": "slow"
+    }
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|beginner|speed=slow",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:44.394Z",
+   "durationMs": 104394,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-2",
+     "stimulus": "1-8",
+     "expected": "1-8",
+     "response": "1-8",
+     "correct": true,
+     "rtMs": 1788,
+     "level": 2,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       8
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-2",
+     "stimulus": "7-2",
+     "expected": "7-2",
+     "response": "7-2",
+     "correct": true,
+     "rtMs": 1696,
+     "level": 2,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       7,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "3-7-6",
+     "expected": "3-7-6",
+     "response": "3-7-6",
+     "correct": true,
+     "rtMs": 2196,
+     "level": 3,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       7,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "3-0-8",
+     "expected": "3-0-8",
+     "response": "3-0-8",
+     "correct": true,
+     "rtMs": 2617,
+     "level": 3,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       0,
+       8
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "8-0-3-4",
+     "expected": "8-0-3-4",
+     "response": "8-3-0-4",
+     "correct": false,
+     "rtMs": 3367,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       8,
+       0,
+       3,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "2-8-3-1",
+     "expected": "2-8-3-1",
+     "response": "2-8-3-1",
+     "correct": true,
+     "rtMs": 2895,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       2,
+       8,
+       3,
+       1
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "4-7-5-0-3",
+     "expected": "4-7-5-0-3",
+     "response": "4-7-5-0-3",
+     "correct": true,
+     "rtMs": 3530,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       7,
+       5,
+       0,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "0-8-1-7-6",
+     "expected": "0-8-1-7-6",
+     "response": "0-8-1-7-6",
+     "correct": true,
+     "rtMs": 3459,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       8,
+       1,
+       7,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-4-2-3-7-1",
+     "expected": "0-4-2-3-7-1",
+     "response": "0-4-2-3-1-7",
+     "correct": false,
+     "rtMs": 4305,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       0,
+       4,
+       2,
+       3,
+       7,
+       1
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "5-6-2-8-7-3",
+     "expected": "5-6-2-8-7-3",
+     "response": "5-8-2-8-7-3",
+     "correct": false,
+     "rtMs": 4028,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       5,
+       6,
+       2,
+       8,
+       7,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 5,
+    "totalScore": 35,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.875,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.8,
+    "pos3": 0.875,
+    "pos4": 1,
+    "pos5": 0.75,
+    "pos6": 0.5
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "3062e68c-1bee-453d-a433-b83c27fba0d7",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "7d637b91-3764-4987-9897-a7126b5e6d9c",
+   "difficulty": {
+    "level": "intermediate",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 16,
+     "gridSize": 4,
+     "startLength": 3,
+     "maxLength": 10,
+     "itemMs": 1000,
+     "gapMs": 250,
+     "procedure": "kessels"
+    },
+    "options": {
+     "speed": "slow"
+    }
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|intermediate|speed=slow",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:50.874Z",
+   "durationMs": 110874,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "2-14-10",
+     "expected": "2-14-10",
+     "response": "2-14-10",
+     "correct": true,
+     "rtMs": 2438,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       2,
+       14,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "12-3-11",
+     "expected": "12-3-11",
+     "response": "12-3-11",
+     "correct": true,
+     "rtMs": 2346,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       3,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-13-11-2",
+     "expected": "5-13-11-2",
+     "response": "5-13-11-2",
+     "correct": true,
+     "rtMs": 2846,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       13,
+       11,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-1-15-13",
+     "expected": "5-1-15-13",
+     "response": "5-1-15-13",
+     "correct": true,
+     "rtMs": 3267,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       1,
+       15,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "15-1-5-7-12",
+     "expected": "15-1-5-7-12",
+     "response": "15-5-1-7-12",
+     "correct": false,
+     "rtMs": 4017,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       15,
+       1,
+       5,
+       7,
+       12
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "3-15-4-6-10",
+     "expected": "3-15-4-6-10",
+     "response": "3-15-4-6-10",
+     "correct": true,
+     "rtMs": 3545,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       15,
+       4,
+       6,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "8-12-9-13-1-6",
+     "expected": "8-12-9-13-1-6",
+     "response": "8-12-9-13-1-6",
+     "correct": true,
+     "rtMs": 4180,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       8,
+       12,
+       9,
+       13,
+       1,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-15-1-12-3-13",
+     "expected": "0-15-1-12-3-13",
+     "response": "0-15-1-12-3-13",
+     "correct": true,
+     "rtMs": 4109,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       15,
+       1,
+       12,
+       3,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "1-7-4-6-14-2-11",
+     "expected": "1-7-4-6-14-2-11",
+     "response": "1-7-4-6-14-11-2",
+     "correct": false,
+     "rtMs": 4955,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       7,
+       4,
+       6,
+       14,
+       2,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "9-12-4-14-3-10-6",
+     "expected": "9-12-4-14-3-10-6",
+     "response": "9-14-4-14-3-10-6",
+     "correct": false,
+     "rtMs": 4678,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       9,
+       12,
+       4,
+       14,
+       3,
+       10,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 6,
+    "totalScore": 42,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.9,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.8,
+    "pos3": 0.9,
+    "pos4": 1,
+    "pos5": 1,
+    "pos6": 0.75,
+    "pos7": 0.5
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "fc172420-226e-4e8f-95d0-9b8fe367f9f1",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "9acbc3c7-d239-4336-9d06-18b235b6e739",
+   "difficulty": {
+    "level": "advanced",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 25,
+     "gridSize": 5,
+     "startLength": 4,
+     "maxLength": 10,
+     "itemMs": 750,
+     "gapMs": 250,
+     "procedure": "kessels"
+    },
+    "options": {
+     "speed": "slow"
+    }
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|advanced|speed=slow",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:54.874Z",
+   "durationMs": 114874,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "4-23-15-2",
+     "expected": "4-23-15-2",
+     "response": "4-23-15-2",
+     "correct": true,
+     "rtMs": 3088,
+     "level": 4,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       23,
+       15,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "19-5-18-7",
+     "expected": "19-5-18-7",
+     "response": "19-5-18-7",
+     "correct": true,
+     "rtMs": 2996,
+     "level": 4,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       19,
+       5,
+       18,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "9-21-18-4-6",
+     "expected": "9-21-18-4-6",
+     "response": "9-21-18-4-6",
+     "correct": true,
+     "rtMs": 3496,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       21,
+       18,
+       4,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "9-1-24-20-10",
+     "expected": "9-1-24-20-10",
+     "response": "9-1-24-20-10",
+     "correct": true,
+     "rtMs": 3917,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       1,
+       24,
+       20,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "24-2-8-12-19-14",
+     "expected": "24-2-8-12-19-14",
+     "response": "24-8-2-12-19-14",
+     "correct": false,
+     "rtMs": 4667,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       24,
+       2,
+       8,
+       12,
+       19,
+       14
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "6-24-10-5-16-4",
+     "expected": "6-24-10-5-16-4",
+     "response": "6-24-10-5-16-4",
+     "correct": true,
+     "rtMs": 4195,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       6,
+       24,
+       10,
+       5,
+       16,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "12-19-14-20-1-9-10",
+     "expected": "12-19-14-20-1-9-10",
+     "response": "12-19-14-20-1-9-10",
+     "correct": true,
+     "rtMs": 4830,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       19,
+       14,
+       20,
+       1,
+       9,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "0-24-2-19-6-21-3",
+     "expected": "0-24-2-19-6-21-3",
+     "response": "0-24-2-19-6-21-3",
+     "correct": true,
+     "rtMs": 4759,
+     "level": 7,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       24,
+       2,
+       19,
+       6,
+       21,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "1-11-6-9-22-3-12-10",
+     "expected": "1-11-6-9-22-3-12-10",
+     "response": "1-11-6-9-22-12-3-10",
+     "correct": false,
+     "rtMs": 5605,
+     "level": 8,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       11,
+       6,
+       9,
+       22,
+       3,
+       12,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "14-18-7-15-22-5-16-19",
+     "expected": "14-18-7-15-22-5-16-19",
+     "response": "14-18-22-15-22-5-16-19",
+     "correct": false,
+     "rtMs": 5328,
+     "level": 8,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       14,
+       18,
+       7,
+       15,
+       22,
+       5,
+       16,
+       19
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 7,
+    "totalScore": 49,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.9166666666666666,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.9,
+    "pos3": 0.8,
+    "pos4": 1,
+    "pos5": 1,
+    "pos6": 0.8333333333333334,
+    "pos7": 0.75,
+    "pos8": 1
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "2b11af52-936b-4022-9283-1bad3e0fd7b8",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "7afa8c15-8366-4cad-a24d-d5656b28cbd0",
+   "difficulty": {
+    "level": "adaptive",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 16,
+     "gridSize": 4,
+     "startLength": 3,
+     "maxLength": 10,
+     "itemMs": 1000,
+     "gapMs": 250,
+     "procedure": "staircase"
+    },
+    "options": {
+     "speed": "slow"
+    }
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|adaptive|speed=slow",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:32:38.301Z",
+   "durationMs": 158301,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "2-14-10",
+     "expected": "2-14-10",
+     "response": "2-14-10",
+     "correct": true,
+     "rtMs": 2438,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       2,
+       14,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "12-3-11-4",
+     "expected": "12-3-11-4",
+     "response": "12-8-11-4",
+     "correct": false,
+     "rtMs": 3024,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       12,
+       3,
+       11,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "5-13-11",
+     "expected": "5-13-11",
+     "response": "5-13-11",
+     "correct": true,
+     "rtMs": 2406,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       5,
+       13,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-1-15-13",
+     "expected": "5-1-15-13",
+     "response": "5-1-15-13",
+     "correct": true,
+     "rtMs": 2737,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       1,
+       15,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "15-1-5-7-12",
+     "expected": "15-1-5-7-12",
+     "response": "15-1-5-7-12",
+     "correct": true,
+     "rtMs": 4117,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       15,
+       1,
+       5,
+       7,
+       12
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "3-15-4-6-10-2",
+     "expected": "3-15-4-6-10-2",
+     "response": "3-15-4-6-2-10",
+     "correct": false,
+     "rtMs": 4482,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       3,
+       15,
+       4,
+       6,
+       10,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "8-12-9-13-1",
+     "expected": "8-12-9-13-1",
+     "response": "8-12-9-13-1",
+     "correct": true,
+     "rtMs": 3915,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       8,
+       12,
+       9,
+       13,
+       1
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-15-1-12-3-13",
+     "expected": "0-15-1-12-3-13",
+     "response": "0-15-1-7-3-13",
+     "correct": false,
+     "rtMs": 4305,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       0,
+       15,
+       1,
+       12,
+       3,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "1-7-4-6-14",
+     "expected": "1-7-4-6-14",
+     "response": "1-7-4-6-14",
+     "correct": true,
+     "rtMs": 3488,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       7,
+       4,
+       6,
+       14
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "9-12-4-14-3-10",
+     "expected": "9-12-4-14-3-10",
+     "response": "9-12-4-14-9-10",
+     "correct": false,
+     "rtMs": 4129,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       12,
+       4,
+       14,
+       3,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 10,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "3-9-0-11-10",
+     "expected": "3-9-0-11-10",
+     "response": "3-9-0-11-10",
+     "correct": true,
+     "rtMs": 3566,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       9,
+       0,
+       11,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 11,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "3-8-5-13-14-7",
+     "expected": "3-8-5-13-14-7",
+     "response": "3-8-5-13-14-7",
+     "correct": true,
+     "rtMs": 4415,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       8,
+       5,
+       13,
+       14,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 12,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "12-14-0-5-15-10-9",
+     "expected": "12-14-0-5-15-10-9",
+     "response": "12-14-0-5-15-9-10",
+     "correct": false,
+     "rtMs": 5387,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       14,
+       0,
+       5,
+       15,
+       10,
+       9
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 13,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "4-10-11-1-15-5",
+     "expected": "4-10-11-1-15-5",
+     "response": "4-10-11-1-15-5",
+     "correct": true,
+     "rtMs": 4344,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       10,
+       11,
+       1,
+       15,
+       5
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    }
+   ],
+   "metrics": {
+    "span": 6,
+    "totalScore": 54,
+    "correctTrials": 9,
+    "trials": 14,
+    "itemAccuracy": 0.9014084507042254,
+    "orderErrors": 4,
+    "itemErrors": 3,
+    "threshold": 5.8,
+    "pos1": 1,
+    "pos2": 0.9285714285714286,
+    "pos3": 1,
+    "pos4": 0.9166666666666666,
+    "pos5": 0.8,
+    "pos6": 0.6666666666666666
+   },
+   "primaryMetric": "threshold",
+   "accuracy": 0.6428571428571429,
+   "taskVersion": 1
+  },
+  {
+   "id": "36ada6d3-2ef4-42fd-8659-d1a825d4529c",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "77788104-d720-4238-b597-c537a97933cf",
+   "difficulty": {
+    "level": "beginner",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 9,
+     "gridSize": 3,
+     "startLength": 2,
+     "maxLength": 8,
+     "itemMs": 750,
+     "gapMs": 188,
+     "procedure": "kessels"
+    },
+    "options": {
+     "speed": "fast"
+    }
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|beginner|speed=fast",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:19.394Z",
+   "durationMs": 79394,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-2",
+     "stimulus": "1-8",
+     "expected": "1-8",
+     "response": "1-8",
+     "correct": true,
+     "rtMs": 1788,
+     "level": 2,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       8
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-2",
+     "stimulus": "7-2",
+     "expected": "7-2",
+     "response": "7-2",
+     "correct": true,
+     "rtMs": 1696,
+     "level": 2,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       7,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "3-7-6",
+     "expected": "3-7-6",
+     "response": "3-7-6",
+     "correct": true,
+     "rtMs": 2196,
+     "level": 3,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       7,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "3-0-8",
+     "expected": "3-0-8",
+     "response": "3-0-8",
+     "correct": true,
+     "rtMs": 2617,
+     "level": 3,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       0,
+       8
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "8-0-3-4",
+     "expected": "8-0-3-4",
+     "response": "8-3-0-4",
+     "correct": false,
+     "rtMs": 3367,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       8,
+       0,
+       3,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "2-8-3-1",
+     "expected": "2-8-3-1",
+     "response": "2-8-3-1",
+     "correct": true,
+     "rtMs": 2895,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       2,
+       8,
+       3,
+       1
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "4-7-5-0-3",
+     "expected": "4-7-5-0-3",
+     "response": "4-7-5-0-3",
+     "correct": true,
+     "rtMs": 3530,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       7,
+       5,
+       0,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "0-8-1-7-6",
+     "expected": "0-8-1-7-6",
+     "response": "0-8-1-7-6",
+     "correct": true,
+     "rtMs": 3459,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       8,
+       1,
+       7,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-4-2-3-7-1",
+     "expected": "0-4-2-3-7-1",
+     "response": "0-4-2-3-1-7",
+     "correct": false,
+     "rtMs": 4305,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       0,
+       4,
+       2,
+       3,
+       7,
+       1
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "5-6-2-8-7-3",
+     "expected": "5-6-2-8-7-3",
+     "response": "5-8-2-8-7-3",
+     "correct": false,
+     "rtMs": 4028,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       5,
+       6,
+       2,
+       8,
+       7,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 5,
+    "totalScore": 35,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.875,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.8,
+    "pos3": 0.875,
+    "pos4": 1,
+    "pos5": 0.75,
+    "pos6": 0.5
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "cae4d4ca-4cce-4381-a889-c1d9438f971c",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "252d6004-d7ac-48a0-bd09-4f3db73afd5d",
+   "difficulty": {
+    "level": "intermediate",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 16,
+     "gridSize": 4,
+     "startLength": 3,
+     "maxLength": 10,
+     "itemMs": 600,
+     "gapMs": 150,
+     "procedure": "kessels"
+    },
+    "options": {
+     "speed": "fast"
+    }
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|intermediate|speed=fast",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:25.874Z",
+   "durationMs": 85874,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "2-14-10",
+     "expected": "2-14-10",
+     "response": "2-14-10",
+     "correct": true,
+     "rtMs": 2438,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       2,
+       14,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "12-3-11",
+     "expected": "12-3-11",
+     "response": "12-3-11",
+     "correct": true,
+     "rtMs": 2346,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       3,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-13-11-2",
+     "expected": "5-13-11-2",
+     "response": "5-13-11-2",
+     "correct": true,
+     "rtMs": 2846,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       13,
+       11,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-1-15-13",
+     "expected": "5-1-15-13",
+     "response": "5-1-15-13",
+     "correct": true,
+     "rtMs": 3267,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       1,
+       15,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "15-1-5-7-12",
+     "expected": "15-1-5-7-12",
+     "response": "15-5-1-7-12",
+     "correct": false,
+     "rtMs": 4017,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       15,
+       1,
+       5,
+       7,
+       12
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "3-15-4-6-10",
+     "expected": "3-15-4-6-10",
+     "response": "3-15-4-6-10",
+     "correct": true,
+     "rtMs": 3545,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       15,
+       4,
+       6,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "8-12-9-13-1-6",
+     "expected": "8-12-9-13-1-6",
+     "response": "8-12-9-13-1-6",
+     "correct": true,
+     "rtMs": 4180,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       8,
+       12,
+       9,
+       13,
+       1,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-15-1-12-3-13",
+     "expected": "0-15-1-12-3-13",
+     "response": "0-15-1-12-3-13",
+     "correct": true,
+     "rtMs": 4109,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       15,
+       1,
+       12,
+       3,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "1-7-4-6-14-2-11",
+     "expected": "1-7-4-6-14-2-11",
+     "response": "1-7-4-6-14-11-2",
+     "correct": false,
+     "rtMs": 4955,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       7,
+       4,
+       6,
+       14,
+       2,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "9-12-4-14-3-10-6",
+     "expected": "9-12-4-14-3-10-6",
+     "response": "9-14-4-14-3-10-6",
+     "correct": false,
+     "rtMs": 4678,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       9,
+       12,
+       4,
+       14,
+       3,
+       10,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 6,
+    "totalScore": 42,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.9,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.8,
+    "pos3": 0.9,
+    "pos4": 1,
+    "pos5": 1,
+    "pos6": 0.75,
+    "pos7": 0.5
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "e8c9ec31-1a5c-43a3-87a1-53a84550c834",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "64d4f6a6-31d0-4550-8230-3f45900c6f2d",
+   "difficulty": {
+    "level": "advanced",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 25,
+     "gridSize": 5,
+     "startLength": 4,
+     "maxLength": 10,
+     "itemMs": 450,
+     "gapMs": 150,
+     "procedure": "kessels"
+    },
+    "options": {
+     "speed": "fast"
+    }
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|advanced|speed=fast",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:31:30.874Z",
+   "durationMs": 90874,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "4-23-15-2",
+     "expected": "4-23-15-2",
+     "response": "4-23-15-2",
+     "correct": true,
+     "rtMs": 3088,
+     "level": 4,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       23,
+       15,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "19-5-18-7",
+     "expected": "19-5-18-7",
+     "response": "19-5-18-7",
+     "correct": true,
+     "rtMs": 2996,
+     "level": 4,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       19,
+       5,
+       18,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "9-21-18-4-6",
+     "expected": "9-21-18-4-6",
+     "response": "9-21-18-4-6",
+     "correct": true,
+     "rtMs": 3496,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       21,
+       18,
+       4,
+       6
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "9-1-24-20-10",
+     "expected": "9-1-24-20-10",
+     "response": "9-1-24-20-10",
+     "correct": true,
+     "rtMs": 3917,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       1,
+       24,
+       20,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "24-2-8-12-19-14",
+     "expected": "24-2-8-12-19-14",
+     "response": "24-8-2-12-19-14",
+     "correct": false,
+     "rtMs": 4667,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       24,
+       2,
+       8,
+       12,
+       19,
+       14
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "6-24-10-5-16-4",
+     "expected": "6-24-10-5-16-4",
+     "response": "6-24-10-5-16-4",
+     "correct": true,
+     "rtMs": 4195,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       6,
+       24,
+       10,
+       5,
+       16,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "12-19-14-20-1-9-10",
+     "expected": "12-19-14-20-1-9-10",
+     "response": "12-19-14-20-1-9-10",
+     "correct": true,
+     "rtMs": 4830,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       19,
+       14,
+       20,
+       1,
+       9,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "0-24-2-19-6-21-3",
+     "expected": "0-24-2-19-6-21-3",
+     "response": "0-24-2-19-6-21-3",
+     "correct": true,
+     "rtMs": 4759,
+     "level": 7,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       0,
+       24,
+       2,
+       19,
+       6,
+       21,
+       3
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "1-11-6-9-22-3-12-10",
+     "expected": "1-11-6-9-22-3-12-10",
+     "response": "1-11-6-9-22-12-3-10",
+     "correct": false,
+     "rtMs": 5605,
+     "level": 8,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       11,
+       6,
+       9,
+       22,
+       3,
+       12,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-8",
+     "stimulus": "14-18-7-15-22-5-16-19",
+     "expected": "14-18-7-15-22-5-16-19",
+     "response": "14-18-22-15-22-5-16-19",
+     "correct": false,
+     "rtMs": 5328,
+     "level": 8,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       14,
+       18,
+       7,
+       15,
+       22,
+       5,
+       16,
+       19
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    }
+   ],
+   "metrics": {
+    "span": 7,
+    "totalScore": 49,
+    "correctTrials": 7,
+    "trials": 10,
+    "itemAccuracy": 0.9166666666666666,
+    "orderErrors": 4,
+    "itemErrors": 1,
+    "pos1": 1,
+    "pos2": 0.9,
+    "pos3": 0.8,
+    "pos4": 1,
+    "pos5": 1,
+    "pos6": 0.8333333333333334,
+    "pos7": 0.75,
+    "pos8": 1
+   },
+   "primaryMetric": "span",
+   "accuracy": 0.7,
+   "taskVersion": 1
+  },
+  {
+   "id": "bdc70340-529c-4402-8084-781d71790cb2",
+   "schemaVersion": 3,
+   "source": "user",
+   "exerciseId": "memory-grid",
+   "sessionId": "42b254ab-0470-4ed3-a59e-7082d187ba15",
+   "difficulty": {
+    "level": "adaptive",
+    "params": {
+     "order": "forward",
+     "presentation": "sequential",
+     "allowRepeats": false,
+     "staircaseTrials": 14,
+     "pool": 16,
+     "gridSize": 4,
+     "startLength": 3,
+     "maxLength": 10,
+     "itemMs": 600,
+     "gapMs": 150,
+     "procedure": "staircase"
+    },
+    "options": {
+     "speed": "fast"
+    }
+   },
+   "variant": "forward",
+   "configKey": "memory-grid|forward|adaptive|speed=fast",
+   "seed": 90210,
+   "startedAt": "2027-01-04T00:30:00.000Z",
+   "completedAt": "2027-01-04T00:32:02.801Z",
+   "durationMs": 122801,
+   "interruptions": 0,
+   "trials": [
+    {
+     "index": 0,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "2-14-10",
+     "expected": "2-14-10",
+     "response": "2-14-10",
+     "correct": true,
+     "rtMs": 2438,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       2,
+       14,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 1,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "12-3-11-4",
+     "expected": "12-3-11-4",
+     "response": "12-8-11-4",
+     "correct": false,
+     "rtMs": 3024,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       12,
+       3,
+       11,
+       4
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 2,
+     "block": 0,
+     "condition": "length-3",
+     "stimulus": "5-13-11",
+     "expected": "5-13-11",
+     "response": "5-13-11",
+     "correct": true,
+     "rtMs": 2406,
+     "level": 3,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       5,
+       13,
+       11
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 3,
+     "block": 0,
+     "condition": "length-4",
+     "stimulus": "5-1-15-13",
+     "expected": "5-1-15-13",
+     "response": "5-1-15-13",
+     "correct": true,
+     "rtMs": 2737,
+     "level": 4,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       5,
+       1,
+       15,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 4,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "15-1-5-7-12",
+     "expected": "15-1-5-7-12",
+     "response": "15-1-5-7-12",
+     "correct": true,
+     "rtMs": 4117,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       15,
+       1,
+       5,
+       7,
+       12
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 5,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "3-15-4-6-10-2",
+     "expected": "3-15-4-6-10-2",
+     "response": "3-15-4-6-2-10",
+     "correct": false,
+     "rtMs": 4482,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       3,
+       15,
+       4,
+       6,
+       10,
+       2
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 6,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "8-12-9-13-1",
+     "expected": "8-12-9-13-1",
+     "response": "8-12-9-13-1",
+     "correct": true,
+     "rtMs": 3915,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       8,
+       12,
+       9,
+       13,
+       1
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 7,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "0-15-1-12-3-13",
+     "expected": "0-15-1-12-3-13",
+     "response": "0-15-1-7-3-13",
+     "correct": false,
+     "rtMs": 4305,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       0,
+       15,
+       1,
+       12,
+       3,
+       13
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 8,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "1-7-4-6-14",
+     "expected": "1-7-4-6-14",
+     "response": "1-7-4-6-14",
+     "correct": true,
+     "rtMs": 3488,
+     "level": 5,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       1,
+       7,
+       4,
+       6,
+       14
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 9,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "9-12-4-14-3-10",
+     "expected": "9-12-4-14-3-10",
+     "response": "9-12-4-14-9-10",
+     "correct": false,
+     "rtMs": 4129,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       9,
+       12,
+       4,
+       14,
+       3,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 10,
+     "block": 0,
+     "condition": "length-5",
+     "stimulus": "3-9-0-11-10",
+     "expected": "3-9-0-11-10",
+     "response": "3-9-0-11-10",
+     "correct": true,
+     "rtMs": 3566,
+     "level": 5,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       9,
+       0,
+       11,
+       10
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 11,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "3-8-5-13-14-7",
+     "expected": "3-8-5-13-14-7",
+     "response": "3-8-5-13-14-7",
+     "correct": true,
+     "rtMs": 4415,
+     "level": 6,
+     "input": "mouse",
+     "stimulusData": {
+      "items": [
+       3,
+       8,
+       5,
+       13,
+       14,
+       7
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    },
+    {
+     "index": 12,
+     "block": 0,
+     "condition": "length-7",
+     "stimulus": "12-14-0-5-15-10-9",
+     "expected": "12-14-0-5-15-10-9",
+     "response": "12-14-0-5-15-9-10",
+     "correct": false,
+     "rtMs": 5387,
+     "level": 7,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       12,
+       14,
+       0,
+       5,
+       15,
+       10,
+       9
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "incorrect"
+    },
+    {
+     "index": 13,
+     "block": 0,
+     "condition": "length-6",
+     "stimulus": "4-10-11-1-15-5",
+     "expected": "4-10-11-1-15-5",
+     "response": "4-10-11-1-15-5",
+     "correct": true,
+     "rtMs": 4344,
+     "level": 6,
+     "input": "touch",
+     "stimulusData": {
+      "items": [
+       4,
+       10,
+       11,
+       1,
+       15,
+       5
+      ]
+     },
+     "responseMode": "recall",
+     "scored": true,
+     "outcome": "correct"
+    }
+   ],
+   "metrics": {
+    "span": 6,
+    "totalScore": 54,
+    "correctTrials": 9,
+    "trials": 14,
+    "itemAccuracy": 0.9014084507042254,
+    "orderErrors": 4,
+    "itemErrors": 3,
+    "threshold": 5.8,
+    "pos1": 1,
+    "pos2": 0.9285714285714286,
+    "pos3": 1,
+    "pos4": 0.9166666666666666,
+    "pos5": 0.8,
+    "pos6": 0.6666666666666666
+   },
+   "primaryMetric": "threshold",
+   "accuracy": 0.6428571428571429,
+   "taskVersion": 1
+  }
+ ]
+}
