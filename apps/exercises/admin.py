@@ -13,6 +13,8 @@ from unfold.decorators import action, display
 
 from apps.accounts.admin_filters import ValidConsentFilter
 
+from .admin_research import ResearchExportBannerMixin
+from .names import name as exercise_name
 from .research import consenting, participant
 from .models import (
     ExerciseConfiguration,
@@ -31,8 +33,11 @@ class Echo:
 
 
 def csv_response(filename: str, header: list[str], rows, excluded: int = 0):
-    """Streams a CSV. `excluded` = selected records left out because their user gave no research consent."""
+    """Streams a CSV. `excluded` = selected records left out because their user has no valid consent (also in the file name)."""
     writer = csv.writer(Echo())
+    if excluded:
+        stem, ext = filename.rsplit(".", 1)
+        filename = f"{stem}-izostavljeno-{excluded}.{ext}"
 
     def stream():
         yield writer.writerow(header)
@@ -91,8 +96,8 @@ class TrialInline(TabularInline):
 
 
 @admin.register(ExerciseResult)
-class ExerciseResultAdmin(ModelAdmin):
-    list_display = ["completed_at", "user", "exercise", "level", "task_version", "primary", "accuracy_pct", "median_rt_ms", "trial_count", "status_badge"]
+class ExerciseResultAdmin(ResearchExportBannerMixin, ModelAdmin):
+    list_display = ["completed_at", "user", "exercise_title", "level", "task_version", "primary", "accuracy_pct", "median_rt_ms", "trial_count", "status_badge"]
     list_filter = [
         ("user", AutocompleteSelectFilter),
         ("exercise", RelatedDropdownFilter),
@@ -131,6 +136,10 @@ class ExerciseResultAdmin(ModelAdmin):
         if request.user.has_perm("exercises.view_trial_details"):
             return fs
         return [f for f in fs if f[0] != "Kontekst"]
+
+    @display(description="Vježba", ordering="exercise")
+    def exercise_title(self, obj):
+        return exercise_name(obj.exercise_id)
 
     @display(description="Primarna metrika")
     def primary(self, obj):

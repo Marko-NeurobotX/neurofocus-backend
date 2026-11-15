@@ -1,6 +1,7 @@
 """Versioned research consent: decisions, history, versions, export eligibility, admin access."""
 
 import importlib
+import re
 import uuid
 
 import pytest
@@ -162,3 +163,57 @@ class TestAdmin:
         assert user.email in c.get("/admin/accounts/user/?valid_consent=yes").content.decode()
         assert other.email not in c.get("/admin/accounts/user/?valid_consent=yes").content.decode()
         assert other.email in c.get("/admin/accounts/user/?valid_consent=no").content.decode()
+
+
+class TestAdminPresentation:
+    def _su(self, make_user):
+        c = Client()
+        c.force_login(make_user(is_staff=True, is_superuser=True))
+        return c
+
+    def test_results_list_shows_how_many_a_research_export_would_include(self, make_user, user, auth, auth_other, stroop_payload):
+        auth.post("/api/v1/exercise-results/", stroop_payload(0), format="json")
+        auth_other.post("/api/v1/exercise-results/", stroop_payload(1), format="json")
+        consent.grant(user, current())
+        c = self._su(make_user)
+        html = c.get("/admin/exercises/exerciseresult/").content.decode()
+        assert "data-research-banner" in html and "verzija 2026-11-v1" in html
+        assert re.search(r"data-eligible>1<.*data-total>2<.*data-excluded>1<", html, re.S)
+        # The banner follows the list's filters.
+        filtered = c.get(f"/admin/exercises/exerciseresult/?user__id__exact={user.pk}").content.decode()
+        assert re.search(r"data-eligible>1<.*data-total>1<.*data-excluded>0<", filtered, re.S)
+        for path in ("/admin/analytics/focussession/", "/admin/analytics/distractionevent/"):
+            assert "data-research-banner" in c.get(path).content.decode()
+
+    def test_export_file_name_states_exclusions(self, make_user, user, auth, auth_other, stroop_payload):
+        auth.post("/api/v1/exercise-results/", stroop_payload(0), format="json")
+        auth_other.post("/api/v1/exercise-results/", stroop_payload(1), format="json")
+        consent.grant(user, current())
+        ids = [str(i) for i in ExerciseResult.objects.values_list("pk", flat=True)]
+        r = self._su(make_user).post("/admin/exercises/exerciseresult/", {"action": "export_results_csv", "_selected_action": ids})
+        assert 'izostavljeno-1.csv"' in r["Content-Disposition"]
+        assert r["X-Excluded-Without-Consent"] == "1"
+
+    def test_dashboard_uses_montenegrin_names_and_consent_card(self, make_user, user, auth, stroop_payload):
+        recent = (timezone.now() - timezone.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        auth.post("/api/v1/exercise-results/", stroop_payload(0, startedAt=recent, completedAt=recent), format="json")
+        consent.grant(user, current())
+        publish("2027-01-v2")
+        html = self._su(make_user).get("/admin/?range=7").content.decode()
+        assert "Stroop izazov" in html and "Istraživanje" in html
+        assert re.search(r"Važeći pristanak \(trenutna verzija\)</span><span[^>]*>0<", html)
+        assert re.search(r"čeka potvrdu\)</span><span[^>]*>1<", html)
+
+    def test_results_list_shows_exercise_names(self, make_user, auth, stroop_payload):
+        auth.post("/api/v1/exercise-results/", stroop_payload(0), format="json")
+        assert "Stroop izazov" in self._su(make_user).get("/admin/exercises/exerciseresult/").content.decode()
+
+
+def test_unfold_interface_is_in_montenegrin(make_user):
+    c = Client()
+    c.force_login(make_user(is_staff=True, is_superuser=True))
+    html = c.get("/admin/exercises/exerciseresult/").content.decode()
+    assert "Pretraga…" in html and "Nema rezultata" in html and "Filteri" in html
+    assert "Type to search" not in html and "No results found" not in html
+    login = Client().get("/admin/login/").content.decode()
+    assert "Dobro došli nazad u" in login and "Welcome back to" not in login

@@ -1,0 +1,10 @@
+{% if research_banner %}
+<div data-research-banner class="mb-4 rounded-default border border-base-200 bg-white p-4 text-sm dark:border-base-800 dark:bg-base-900">
+  <p class="font-semibold text-important">Istraživački izvoz uključuje samo korisnike s važećim pristankom{% if research_banner.version %} (verzija {{ research_banner.version }}){% endif %}.</p>
+  {% if research_banner.version %}
+    <p class="mt-1 text-subtle">U ovom prikazu: <strong data-eligible>{{ research_banner.eligible }}</strong> od <strong data-total>{{ research_banner.total }}</strong> zapisa ima važeći pristanak; <strong data-excluded>{{ research_banner.excluded }}</strong> bi bilo izostavljeno iz izvoza. Naziv preuzetog fajla takođe navodi broj izostavljenih.</p>
+  {% else %}
+    <p class="mt-1 text-subtle">Trenutno nema objavljenog teksta pristanka, pa izvoz za istraživanje ne uključuje nikoga.</p>
+  {% endif %}
+</div>
+{% endif %}

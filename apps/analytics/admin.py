@@ -4,13 +4,14 @@ from unfold.contrib.filters.admin import AutocompleteSelectFilter, ChoicesDropdo
 from unfold.decorators import action, display
 
 from apps.exercises.admin import csv_response
+from apps.exercises.admin_research import ResearchExportBannerMixin
 from apps.exercises.research import consenting, participant
 
 from .models import DistractionEvent, FocusSession
 
 
 @admin.register(FocusSession)
-class FocusSessionAdmin(ModelAdmin):
+class FocusSessionAdmin(ResearchExportBannerMixin, ModelAdmin):
     list_display = ["started_at", "user", "planned_minutes", "focused_minutes", "status", "rating", "interruptions"]
     list_filter = [("user", AutocompleteSelectFilter), "status", "rating", ("started_at", RangeDateTimeFilter)]
     actions = ["export_research_csv"]
@@ -52,7 +53,7 @@ class FocusSessionAdmin(ModelAdmin):
 
 
 @admin.register(DistractionEvent)
-class DistractionEventAdmin(ModelAdmin):
+class DistractionEventAdmin(ResearchExportBannerMixin, ModelAdmin):
     list_display = ["at", "user", "kind", "trigger", "outcome", "intensity"]
     list_filter = [("user", AutocompleteSelectFilter), "kind", ("trigger", ChoicesDropdownFilter), "outcome", ("at", RangeDateTimeFilter)]
     actions = ["export_research_csv"]

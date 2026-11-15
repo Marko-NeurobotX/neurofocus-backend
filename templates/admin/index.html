@@ -64,6 +64,14 @@
             {% endfor %}
           </ul>
         {% endcomponent %}
+        {% component "unfold/components/card.html" with title="Istraživanje" description=consent_version|default:"nema objavljenog teksta"|stringformat:"s" %}
+          <ul class="flex flex-col gap-2">
+            {% for label, value in consent_stats %}
+              <li class="flex justify-between gap-3"><span>{{ label }}</span><span class="font-semibold text-important">{{ value }}</span></li>
+            {% endfor %}
+          </ul>
+          <p class="text-subtle text-xs mt-3">Izvozi za istraživanje uključuju samo važeći pristanak. Korisnici sa starijom verzijom moraju ponovo potvrditi.</p>
+        {% endcomponent %}
         {% component "unfold/components/card.html" with title="Programi vježbanja" description="Započeti u periodu" %}
           <ul class="flex flex-col gap-2">
             {% for label, value in program_stats %}
@@ -76,9 +84,13 @@
 
     <div class="grid gap-4 xl:grid-cols-2">
       {% component "unfold/components/card.html" with title="Rezultati po vježbi (tabela)" %}
-        {% component "unfold/components/table.html" with table=exercise_table card_included=1 %}{% endcomponent %}
+        {% if exercise_table.rows %}
+          {% component "unfold/components/table.html" with table=exercise_table card_included=1 %}{% endcomponent %}
+        {% else %}
+          <p class="text-subtle text-sm">U ovom periodu nema rezultata.</p>
+        {% endif %}
       {% endcomponent %}
-      {% component "unfold/components/card.html" with title="Nedavne registracije" description=consenting|stringformat:"d"|add:" korisnika s pristankom za istraživanje" %}
+      {% component "unfold/components/card.html" with title="Nedavne registracije" description=consenting|stringformat:"d"|add:" s važećim pristankom za istraživanje" %}
         <ul class="flex flex-col divide-y divide-base-200 dark:divide-base-800">
           {% for u in recent_users %}
             <li class="flex justify-between gap-3 py-2"><span class="truncate">{{ u.0 }}</span><span class="text-subtle shrink-0">{{ u.1 }}</span></li>

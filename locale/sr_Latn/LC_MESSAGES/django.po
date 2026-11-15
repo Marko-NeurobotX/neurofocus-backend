@@ -1,0 +1,322 @@
+# Montenegrin (Latin, ijekavian) strings for the Django Unfold admin, which ships no translation for this language.
+# Project catalogues take precedence over app catalogues (LOCALE_PATHS). Compile: msgfmt -o django.mo django.po
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sr_Latn\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Action"
+msgstr "Radnja"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "Add row"
+msgstr "Dodaj red"
+
+msgid "After you've created a user, you’ll be able to edit more user options."
+msgstr "Kad napravite korisnika, moći ćete da izmijenite ostala podešavanja."
+
+msgid "All applications"
+msgstr "Sve aplikacije"
+
+msgid "Apply Filters"
+msgstr "Primijeni filtere"
+
+msgid "Available shortcuts"
+msgstr "Dostupne prečice"
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Change"
+msgstr "Izmijeni"
+
+msgid "Change password"
+msgstr "Promijeni lozinku"
+
+msgid "Changelist shortcuts"
+msgstr "Prečice za liste"
+
+msgid "Choose file to upload"
+msgstr "Izaberite fajl"
+
+msgid "Clear"
+msgstr "Očisti"
+
+msgid "Clear all filters"
+msgstr "Ukloni sve filtere"
+
+msgid "Clear selection"
+msgstr "Poništi izbor"
+
+msgid "Click here to select the objects across all pages"
+msgstr "Kliknite da izaberete zapise sa svih strana"
+
+msgid "Click to cancel"
+msgstr "Kliknite da otkažete"
+
+msgid "Click to download"
+msgstr "Kliknite za preuzimanje"
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "Command tool shortcuts"
+msgstr "Prečice komandnog alata"
+
+msgid "Create new record"
+msgstr "Novi zapis"
+
+msgid "Dark"
+msgstr "Tamna"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date from"
+msgstr "Datum od"
+
+msgid "Date to"
+msgstr "Datum do"
+
+msgid "Date/time"
+msgstr "Datum/vrijeme"
+
+msgid "Delete"
+msgstr "Obriši"
+
+msgid "Django administration"
+msgstr "NeuroFocus administracija"
+
+msgid "Django site admin"
+msgstr "NeuroFocus administracija"
+
+msgid "False"
+msgstr "Ne"
+
+msgid "Filters"
+msgstr "Filteri"
+
+msgid "Forgotten your password or username?"
+msgstr "Zaboravili ste lozinku?"
+
+msgid "From"
+msgstr "Od"
+
+msgid "General"
+msgstr "Opšte"
+
+msgid "Global shortcuts"
+msgstr "Opšte prečice"
+
+msgid "Go back"
+msgstr "Nazad"
+
+msgid "Hide counts"
+msgstr "Sakrij brojeve"
+
+msgid "History"
+msgstr "Istorija"
+
+msgid "Home"
+msgstr "Početna"
+
+msgid "Image preview"
+msgstr "Pregled slike"
+
+msgid "Light"
+msgstr "Svijetla"
+
+msgid "Log in"
+msgstr "Prijava"
+
+msgid "Log in again"
+msgstr "Prijavite se ponovo"
+
+msgid "Log out"
+msgstr "Odjava"
+
+msgid "Navigate"
+msgstr "Kretanje"
+
+msgid "Next"
+msgstr "Sljedeća"
+
+msgid "No data"
+msgstr "Nema podataka"
+
+msgid "No results found"
+msgstr "Nema rezultata"
+
+msgid "No, take me back"
+msgstr "Ne, vrati me"
+
+msgid "Nothing matched your search"
+msgstr "Ništa ne odgovara pretrazi"
+
+msgid "Objects"
+msgstr "Zapisi"
+
+msgid "Open command tool"
+msgstr "Otvori komandni alat"
+
+msgid "Open selection"
+msgstr "Otvori izbor"
+
+msgid "Open selection in new tab"
+msgstr "Otvori izbor u novom tabu"
+
+msgid "Open shortcuts list"
+msgstr "Prikaži prečice"
+
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "Iz bezbjednosnih razloga unesite staru lozinku, a zatim dvaput novu, da provjerimo da je ispravno unesena."
+
+msgid "Previous"
+msgstr "Prethodna"
+
+msgid "Recent actions"
+msgstr "Nedavne radnje"
+
+msgid "Recent searches"
+msgstr "Nedavne pretrage"
+
+msgid "Record picture"
+msgstr "Slika zapisa"
+
+msgid "Remove from sorting"
+msgstr "Ukloni iz sortiranja"
+
+msgid "Reset filters"
+msgstr "Poništi filtere"
+
+msgid "Return to site"
+msgstr "Nazad na sajt"
+
+msgid "Run"
+msgstr "Pokreni"
+
+msgid "Run the selected action"
+msgstr "Pokreni izabranu radnju"
+
+msgid "Save"
+msgstr "Sačuvaj"
+
+msgid "Save and add another"
+msgstr "Sačuvaj i dodaj novi"
+
+msgid "Save and continue editing"
+msgstr "Sačuvaj i nastavi"
+
+msgid "Save and view"
+msgstr "Sačuvaj i prikaži"
+
+msgid "Save as new"
+msgstr "Sačuvaj kao novi"
+
+msgid "Search apps and models..."
+msgstr "Pretraži aplikacije i modele…"
+
+msgid "Select"
+msgstr "Izaberi"
+
+msgid "Select action"
+msgstr "Izaberi radnju"
+
+msgid "Select action to run"
+msgstr "Izaberite radnju"
+
+msgid "Select record"
+msgstr "Izaberi zapis"
+
+msgid "Show all"
+msgstr "Prikaži sve"
+
+msgid "Show counts"
+msgstr "Prikaži brojeve"
+
+msgid "Submit"
+msgstr "Pošalji"
+
+msgid "Summary"
+msgstr "Sažetak"
+
+msgid "System"
+msgstr "Sistemska"
+
+msgid "Thanks for spending some quality time with the web site today."
+msgstr "Hvala što ste danas koristili administraciju."
+
+msgid "This item will be deleted."
+msgstr "Ova stavka biće obrisana."
+
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "Ovaj zapis nema istoriju izmjena."
+
+msgid "This page yielded into no results."
+msgstr "Na ovoj strani nema rezultata."
+
+msgid "Time"
+msgstr "Vrijeme"
+
+msgid "To"
+msgstr "Do"
+
+msgid "Toggle dark/light mode"
+msgstr "Promijeni temu"
+
+msgid "Toggle filter"
+msgstr "Prikaži/sakrij filter"
+
+msgid "Toggle password visibility"
+msgstr "Prikaži/sakrij lozinku"
+
+msgid "Toggle sidebar"
+msgstr "Prikaži/sakrij meni"
+
+msgid "Toggle sorting"
+msgstr "Promijeni sortiranje"
+
+msgid "True"
+msgstr "Da"
+
+msgid "Type to search"
+msgstr "Pretraga…"
+
+msgid "Unknown"
+msgstr "Nepoznato"
+
+msgid "Unknown content"
+msgstr "Nepoznat sadržaj"
+
+msgid "User"
+msgstr "Korisnik"
+
+msgid "Value"
+msgstr "Vrijednost"
+
+msgid "View"
+msgstr "Prikaži"
+
+msgid "View on site"
+msgstr "Prikaži na sajtu"
+
+msgid "View site"
+msgstr "Otvori aplikaciju"
+
+msgid "Welcome back to"
+msgstr "Dobro došli nazad u"
+
+msgid "Yes, I’m sure"
+msgstr "Da, siguran/na sam"
+
+msgid "You don’t have permission to view or edit anything."
+msgstr "Nemate dozvolu da vidite ili mijenjate bilo šta."
+
+msgid "You have been successfully logged out from the administration"
+msgstr "Odjavili ste se iz administracije"
+
+msgid "Your password was changed."
+msgstr "Lozinka je promijenjena."

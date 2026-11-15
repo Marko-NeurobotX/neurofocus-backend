@@ -14,6 +14,7 @@ from django.utils import timezone
 
 from apps.accounts.consent import consenting_users_filter
 from apps.exercises.models import ExerciseResult, ProgramRun, ValidationStatus
+from apps.exercises.names import name as exercise_name
 
 from .models import DistractionEvent, FocusSession
 
@@ -49,6 +50,15 @@ def chart_options(*, horizontal: bool = False, y_title: str = "Broj", legend: bo
 
 def _rate(part: int, whole: int) -> float | None:
     return round(part / whole * 100, 1) if whole else None
+
+
+def _consent_stats(users) -> dict:
+    from apps.accounts.consent import current_document
+
+    document = current_document()
+    version = document.version if document else None
+    outdated = users.filter(profile__research_consent=True).exclude(profile__research_consent_version=version or "").count()
+    return {"version": version, "outdated": outdated}
 
 
 def admin_stats(days: int, now: datetime | None = None) -> dict:
@@ -116,6 +126,7 @@ def admin_stats(days: int, now: datetime | None = None) -> dict:
             "registrations": per_day(users.filter(date_joined__gte=since), "date_joined"),
         },
         "recentUsers": list(users.order_by("-date_joined").values_list("email", "date_joined")[:8]),
+        "consent": _consent_stats(users),
     }
 
 
@@ -153,7 +164,12 @@ def dashboard_callback(request, context):
             ("Stopa završavanja", fmt(s["programs"]["completedRate"], " %")),
         ],
         validation=[{"label": status_labels[k], "value": v, "key": k} for k, v in s["results"]["status"].items()],
-        most_used=s["results"]["mostUsed"],
+        most_used=exercise_name(s["results"]["mostUsed"]) if s["results"]["mostUsed"] else None,
+        consent_version=s["consent"]["version"],
+        consent_stats=[
+            ("Važeći pristanak (trenutna verzija)", s["users"]["consenting"]),
+            ("Pristanak za stariju verziju (čeka potvrdu)", s["consent"]["outdated"]),
+        ],
         consenting=s["users"]["consenting"],
         activity_chart=json.dumps(
             {
@@ -167,7 +183,7 @@ def dashboard_callback(request, context):
         activity_options=chart_options(y_title="Broj zapisa po danu"),
         exercise_chart=json.dumps(
             {
-                "labels": [r["exercise_id"] for r in s["results"]["byExercise"]],
+                "labels": [exercise_name(r["exercise_id"]) for r in s["results"]["byExercise"]],
                 "datasets": [{"label": "Rezultati", "data": [r["n"] for r in s["results"]["byExercise"]], "backgroundColor": BLUE}],
             }
         ),
@@ -175,7 +191,7 @@ def dashboard_callback(request, context):
         exercise_chart_height=max(120, 34 * len(s["results"]["byExercise"]) + 60),
         exercise_table={
             "headers": ["Vježba", "Rezultata", "Korisnika"],
-            "rows": [[r["exercise_id"], r["n"], r["users"]] for r in s["results"]["byExercise"]],
+            "rows": [[exercise_name(r["exercise_id"]), r["n"], r["users"]] for r in s["results"]["byExercise"]],
         },
         recent_users=[[email, joined.strftime("%d.%m.%Y %H:%M")] for email, joined in s["recentUsers"]],
     )
