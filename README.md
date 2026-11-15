@@ -11,8 +11,8 @@ improvement percentages, and it compares results only within one
 `configKey` + `taskVersion`.
 
 **Milestone 1 status:**
-- Stroop works end to end: submission, validation, server re-scoring and analytics.
-- The other 11 exercises are stored and returned with `validation.status = "unverified"`.
+- Stroop and Flanker are verified end to end: submission, validation, server re-scoring and analytics.
+- The other 10 exercises are stored and returned with `validation.status = "unverified"`.
 
 ## Stack
 
@@ -72,7 +72,7 @@ Migrating also seeds the 12 exercises and task version 1, and creates the staff 
 The tests use PostgreSQL. pytest-django creates `test_neurofocus`, so the database user needs the `CREATEDB` privilege.
 
 ```bash
-.venv/bin/pytest            # 122 tests
+.venv/bin/pytest            # 160 tests
 .venv/bin/pytest --create-db  # after changing migrations
 ```
 
@@ -224,12 +224,11 @@ Validation happens in layers:
    - `accuracy` equals correct ÷ scored trials
    - primary metric present
    - `source` must be `"user"`, because demo fixtures never become stored data
-2. **Exercise semantics.** Only for exercises with a ported scorer, currently Stroop v1:
-   - params must match the level
-   - trial count must be right
-   - `expected` must be the ink colour
-   - the condition must follow from word and ink
-   - `correct`, `outcome`, `rtMs` and `anticipation` must agree with the response
+2. **Exercise semantics.** Only for exercises with a ported scorer, currently Stroop v1 and Flanker v1:
+   - params must match the level, and the trial count must be right
+   - every trial: `correct`, `outcome`, `rtMs` and `anticipation` must agree with the response, which must be a real response key (`scoring/common.py`)
+   - Stroop: `expected` is the ink colour, and the condition follows from word and ink
+   - Flanker: `expected` is the target direction, and the condition, flanker count and spacing match the level. On the adaptive level, each 15-trial block's spacing step must follow the step rule (≥ 90 % → closer, < 75 % → wider), so a client cannot claim a harder spacing than it earned.
    - Contradictions return **400**.
 3. **Re-scoring.** The server recomputes every metric with an exact port of the frontend scoring (JavaScript `Math.round` semantics) and records `validation.status`:
 
@@ -243,14 +242,17 @@ The result and all of its trials are written in one transaction, with the trials
 
 ### Golden fixtures
 
-`tests/fixtures/stroop_golden.json` is produced by the frontend's own engine:
-- 24 complete sessions: 4 levels × untimed/timed × 3 seeds
-- they include anticipations, timeouts, errors and adaptive levels
+One file per ported exercise in `tests/fixtures/`, produced by the frontend's own engine:
 
-The backend must reproduce every metric exactly. To regenerate the file, run this from the frontend repository:
+| File | Sessions |
+| --- | --- |
+| `stroop_golden.json` | 24: 4 levels × untimed/timed × 3 seeds |
+| `flanker_golden.json` | 18: 4 levels × 3 seeds, plus 6 adaptive runs by "skilled" and "fading" simulated participants, so the spacing step moves up and back down |
+
+All of them include anticipations, timeouts and errors. The backend must reproduce every metric exactly, and `tests/test_scoring.py` fails if a registered scorer has no fixture file (or the reverse). To regenerate, run this from the frontend repository:
 
 ```bash
-EXPORT_GOLDEN=../neurofocus-backend/tests/fixtures/stroop_golden.json npx vitest run tests/export-golden-fixtures.test.ts
+EXPORT_GOLDEN=../neurofocus-backend/tests/fixtures npx vitest run tests/export-golden-fixtures.test.ts
 ```
 
 Without `EXPORT_GOLDEN`, that test is skipped.
@@ -299,8 +301,8 @@ The frontend is wired up: HTTP repository, account screen, opt-in upload of loca
    - paginated history instead of loading `me/export/` on every start
    - use `analytics/*` on the Insights page
    - show `validation.status` on result screens
-2. **Port the remaining 11 scorers, one at a time.** For each exercise:
-   - extend the fixture exporter
+2. **Port the remaining 10 scorers, one at a time.** For each exercise:
+   - add it to `SPECS` in the frontend fixture exporter (plus adaptive profiles if its adaptive rule needs them)
    - add `check_params`, `check_trials` and `score`
    - register it in `apps/exercises/scoring/__init__.py`
    - flip `server_scoring` in a data migration

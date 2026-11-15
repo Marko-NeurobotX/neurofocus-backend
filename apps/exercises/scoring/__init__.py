@@ -9,7 +9,7 @@ Add an entry only together with golden fixtures exported from the frontend.
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import stroop
+from . import flanker, stroop
 from .common import trial_accuracy
 
 
@@ -22,6 +22,7 @@ class Scorer:
 
 SCORERS: dict[tuple[str, int], Scorer] = {
     ("stroop", 1): Scorer(stroop.check_params, stroop.check_trials, stroop.score),
+    ("flanker", 1): Scorer(flanker.check_params, flanker.check_trials, flanker.score),
 }
 
 FLOAT_TOLERANCE = 1e-9

@@ -6,7 +6,7 @@ can't send self-contradictory trials); `score` recomputes the metrics exactly as
 the frontend does, so the two can be compared.
 """
 
-from .common import ANTICIPATION_MS, accuracy, count, median, median_rt
+from .common import accuracy, check_choice_response, count, median, median_rt
 
 COLORS = ["red", "blue", "green", "yellow", "orange", "purple"]
 CONDITIONS = {"congruent", "incongruent", "neutral"}
@@ -39,8 +39,6 @@ def check_trials(trials: list[dict], params: dict) -> list[str]:
         at = f"trials[{i}]"
         if t["index"] != i:
             p.append(f"{at}.index: expected {i}")
-        if t["responseMode"] != "choice":
-            p.append(f"{at}.responseMode: Stroop trials are 'choice'")
         if t["condition"] not in CONDITIONS:
             p.append(f"{at}.condition: invalid {t['condition']!r}")
             continue
@@ -58,28 +56,12 @@ def check_trials(trials: list[dict], params: dict) -> list[str]:
             p.append(f"{at}.condition: word={word} ink={ink} is {cond}, not {t['condition']}")
         if t["expected"] != ink:
             p.append(f"{at}.expected: must equal the ink colour")
-        resp = t["response"]
-        if resp is not None and resp not in COLORS:
-            p.append(f"{at}.response: must be a colour or null")
-        if t["correct"] != (resp == t["expected"]):
-            p.append(f"{at}.correct: inconsistent with response and expected")
-        want = "timeout" if resp is None else ("correct" if resp == t["expected"] else "incorrect")
-        if t["outcome"] != want:
-            p.append(f"{at}.outcome: expected {want!r}")
-        rt = t.get("rtMs")
-        if (resp is None) != (rt is None):
-            p.append(f"{at}.rtMs: must be null exactly when there is no response")
-        if rt is not None and params.get("deadlineMs") and rt > params["deadlineMs"] + 250:
-            p.append(f"{at}.rtMs: exceeds the response deadline")
-        if bool(t.get("anticipation")) != (rt is not None and rt < ANTICIPATION_MS):
-            p.append(f"{at}.anticipation: must be set exactly when rtMs < {ANTICIPATION_MS}")
+        p += check_choice_response(t, at, COLORS, params.get("deadlineMs"))
         if params.get("adaptive"):
             if t.get("level") not in COLOR_STEPS:
                 p.append(f"{at}.level: adaptive trials carry the colour count")
         elif "level" in t and t["level"] is not None:
             p.append(f"{at}.level: only adaptive sessions carry a level")
-        if not t["scored"]:
-            p.append(f"{at}.scored: every Stroop trial is scored")
     return p
 
 

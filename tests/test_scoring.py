@@ -1,36 +1,74 @@
-"""Golden fixtures exported by the frontend (tests/export-golden-fixtures.test.ts) must re-score identically."""
+"""
+Golden fixtures exported by the frontend (tests/export-golden-fixtures.test.ts)
+must re-score identically. Every <exercise>_golden.json in tests/fixtures is
+checked against the registered scorer for that exercise.
+"""
 
 import json
 from pathlib import Path
 
 import pytest
 
-from apps.exercises.scoring import verify
+from apps.exercises.scoring import SCORERS, verify
 from apps.exercises.scoring.common import js_round, median
-from apps.exercises.scoring.stroop import check_params, check_trials, score
+from apps.exercises.scoring.flanker import adaptive_step
 
-GOLDEN = json.loads((Path(__file__).parent / "fixtures" / "stroop_golden.json").read_text())["results"]
+FIXTURES = Path(__file__).parent / "fixtures"
+GOLDEN = {f.name.removesuffix("_golden.json"): json.loads(f.read_text())["results"] for f in sorted(FIXTURES.glob("*_golden.json"))}
+CASES = [(ex, r) for ex, rs in GOLDEN.items() for r in rs]
 
 
-@pytest.mark.parametrize("r", GOLDEN, ids=[f"{r['configKey']}#{r['seed']}" for r in GOLDEN])
-def test_stroop_matches_frontend_exactly(r):
-    out = score(r["trials"])
+def test_every_ported_scorer_has_fixtures_and_vice_versa():
+    assert {ex for ex, _ in SCORERS} == set(GOLDEN)
+
+
+@pytest.mark.parametrize("exercise,r", CASES, ids=[f"{r['configKey']}#{r['seed']}#{i}" for i, (_, r) in enumerate(CASES)])
+def test_matches_frontend_exactly(exercise, r):
+    scorer = SCORERS[(exercise, r["taskVersion"])]
+    out = scorer.score(r["trials"])
     assert out["metrics"] == r["metrics"]
     assert out["primaryMetric"] == r["primaryMetric"]
     assert out["medianRtMs"] == r["medianRtMs"]
-    assert check_trials(r["trials"], r["difficulty"]["params"]) == []
-    assert check_params(r["difficulty"]["level"], r["difficulty"]["params"], r["difficulty"]["options"]) == []
-    assert verify("stroop", 1, r).status == "verified"
+    d = r["difficulty"]
+    assert scorer.check_params(d["level"], d["params"], d["options"]) == []
+    assert scorer.check_trials(r["trials"], d["params"]) == []
+    assert verify(exercise, r["taskVersion"], r).status == "verified"
 
 
-def test_fixtures_cover_the_edge_cases():
-    trials = [t for r in GOLDEN for t in r["trials"]]
+@pytest.mark.parametrize("exercise", sorted(GOLDEN))
+def test_fixtures_cover_the_edge_cases(exercise):
+    rs = GOLDEN[exercise]
+    trials = [t for r in rs for t in r["trials"]]
     assert any(t.get("anticipation") for t in trials)
     assert any(t["response"] is None for t in trials)
     assert any(t["outcome"] == "incorrect" for t in trials)
-    assert {r["difficulty"]["level"] for r in GOLDEN} == {"beginner", "intermediate", "advanced", "adaptive"}
-    assert any("maxColors" in r["metrics"] for r in GOLDEN)
-    assert any(r["difficulty"]["options"].get("timed") for r in GOLDEN)
+    assert {r["difficulty"]["level"] for r in rs} == {"beginner", "intermediate", "advanced", "adaptive"}
+
+
+def test_stroop_fixtures_include_timed_and_adaptive():
+    rs = GOLDEN["stroop"]
+    assert any("maxColors" in r["metrics"] for r in rs)
+    assert any(r["difficulty"]["options"].get("timed") for r in rs)
+
+
+def test_flanker_fixtures_move_the_adaptive_step_both_ways():
+    moves = set()
+    for r in GOLDEN["flanker"]:
+        if r["difficulty"]["level"] != "adaptive":
+            continue
+        steps = [r["trials"][i]["level"] for i in range(0, len(r["trials"]), 15)]
+        moves |= {(b > a) - (b < a) for a, b in zip(steps, steps[1:])}
+    assert moves == {-1, 0, 1}
+
+
+def test_flanker_adaptive_rule():
+    block = lambda n_correct: [{"correct": i < n_correct} for i in range(15)]  # noqa: E731
+    assert adaptive_step([]) == 0
+    assert adaptive_step(block(14)) == 1  # 93 % → closer
+    assert adaptive_step(block(14) + block(12)) == 1  # 80 % → stay
+    assert adaptive_step(block(14) + block(10)) == 0  # 67 % → wider
+    assert adaptive_step(block(5)) == 0  # never below the widest spacing
+    assert adaptive_step(block(15) * 6) == 4  # never past the closest
 
 
 @pytest.mark.parametrize("xs,expected", [([], 0), ([1, 2], 2), ([2, 3], 3), ([1, 2, 3, 4], 3), ([10.5], 11), ([3, 1, 2], 2)])

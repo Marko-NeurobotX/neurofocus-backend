@@ -160,9 +160,9 @@ def test_tampered_metric_is_stored_as_mismatch(auth, stroop_payload):
 
 def test_unported_exercise_is_unverified(auth):
     p = {
-        "id": str(uuid.uuid4()), "schemaVersion": 3, "taskVersion": 1, "source": "user", "exerciseId": "flanker",
+        "id": str(uuid.uuid4()), "schemaVersion": 3, "taskVersion": 1, "source": "user", "exerciseId": "visual-search",
         "sessionId": str(uuid.uuid4()), "difficulty": {"level": "beginner", "params": {"trials": 2}, "options": {}},
-        "configKey": "flanker|default|beginner|-", "seed": 1, "startedAt": "2026-11-01T09:00:00.000Z",
+        "configKey": "visual-search|default|beginner|-", "seed": 1, "startedAt": "2026-11-01T09:00:00.000Z",
         "completedAt": "2026-11-01T09:01:00.000Z", "durationMs": 60000, "interruptions": 0,
         "trials": [
             {"index": 0, "block": 0, "condition": "congruent", "stimulus": "<<<<<", "responseMode": "choice", "scored": True,
@@ -170,7 +170,7 @@ def test_unported_exercise_is_unverified(auth):
             {"index": 1, "block": 0, "condition": "incongruent", "stimulus": ">><>>", "responseMode": "choice", "scored": True,
              "expected": "left", "response": "right", "correct": False, "rtMs": 500, "outcome": "incorrect"},
         ],
-        "metrics": {"flankerEffect": 100}, "primaryMetric": "flankerEffect", "accuracy": 0.5, "medianRtMs": 400,
+        "metrics": {"searchSlope": 100}, "primaryMetric": "searchSlope", "accuracy": 0.5, "medianRtMs": 400,
     }
     r = post(auth, p)
     assert r.status_code == 201, r.data
@@ -234,6 +234,6 @@ def test_exercise_catalogue(client, db):
     assert r.status_code == 200
     assert len(r.data) == 12
     by_id = {e["id"]: e for e in r.data}
-    assert by_id["stroop"]["serverScoring"] is True
-    assert sum(e["serverScoring"] for e in r.data) == 1
+    assert by_id["stroop"]["serverScoring"] is True and by_id["flanker"]["serverScoring"] is True
+    assert sum(e["serverScoring"] for e in r.data) == 2
     assert by_id["n-back"]["variants"] == ["position", "symbol"]
