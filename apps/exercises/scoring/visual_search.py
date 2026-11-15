@@ -29,8 +29,12 @@ def check_params(level: str, params: dict, options: dict, variant: str | None = 
     if level not in LEVEL_PARAMS:
         return [f"difficulty.level: unknown level {level!r}"]
     p = [f"difficulty.params.{k}: expected {v!r}, got {params.get(k)!r}" for k, v in LEVEL_PARAMS[level].items() if params.get(k) != v]
-    if options:
-        p.append("difficulty.options: Visual Search has no options")
+    # The only option is how tones are drawn ("uzorci umjesto boja"); it changes no parameter.
+    for k, v in options.items():
+        if k != "tones":
+            p.append(f"difficulty.options.{k}: not an option of Visual Search")
+        elif v not in ("color", "pattern"):
+            p.append("difficulty.options.tones: must be 'color' or 'pattern'")
     return p
 
 

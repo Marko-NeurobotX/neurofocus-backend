@@ -1,0 +1,2079 @@
+{
+ "generatedBy": "tests/export-golden-fixtures.test.ts",
+ "configurations": [
+  {
+   "exerciseId": "stroop",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "colors": 3,
+    "trials": 24,
+    "blocks": 1,
+    "deadlineMs": 0,
+    "adaptive": false
+   },
+   "options": {
+    "timed": false
+   },
+   "configKey": "stroop|default|beginner|-"
+  },
+  {
+   "exerciseId": "stroop",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "colors": 3,
+    "trials": 24,
+    "blocks": 1,
+    "deadlineMs": 2000,
+    "adaptive": false
+   },
+   "options": {
+    "timed": true
+   },
+   "configKey": "stroop|default|beginner|timed=true"
+  },
+  {
+   "exerciseId": "stroop",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "colors": 4,
+    "trials": 36,
+    "blocks": 1,
+    "deadlineMs": 0,
+    "adaptive": false
+   },
+   "options": {
+    "timed": false
+   },
+   "configKey": "stroop|default|intermediate|-"
+  },
+  {
+   "exerciseId": "stroop",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "colors": 4,
+    "trials": 36,
+    "blocks": 1,
+    "deadlineMs": 2000,
+    "adaptive": false
+   },
+   "options": {
+    "timed": true
+   },
+   "configKey": "stroop|default|intermediate|timed=true"
+  },
+  {
+   "exerciseId": "stroop",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "colors": 6,
+    "trials": 48,
+    "blocks": 1,
+    "deadlineMs": 0,
+    "adaptive": false
+   },
+   "options": {
+    "timed": false
+   },
+   "configKey": "stroop|default|advanced|-"
+  },
+  {
+   "exerciseId": "stroop",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "colors": 6,
+    "trials": 48,
+    "blocks": 1,
+    "deadlineMs": 2000,
+    "adaptive": false
+   },
+   "options": {
+    "timed": true
+   },
+   "configKey": "stroop|default|advanced|timed=true"
+  },
+  {
+   "exerciseId": "stroop",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "colors": 4,
+    "trials": 48,
+    "blocks": 4,
+    "deadlineMs": 0,
+    "adaptive": true
+   },
+   "options": {
+    "timed": false
+   },
+   "configKey": "stroop|default|adaptive|-"
+  },
+  {
+   "exerciseId": "stroop",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "colors": 4,
+    "trials": 48,
+    "blocks": 4,
+    "deadlineMs": 2000,
+    "adaptive": true
+   },
+   "options": {
+    "timed": true
+   },
+   "configKey": "stroop|default|adaptive|timed=true"
+  },
+  {
+   "exerciseId": "visual-search",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "conditions": "feature",
+    "setSizes": "4,8",
+    "trials": 24,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "visual-search|default|beginner|-"
+  },
+  {
+   "exerciseId": "visual-search",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "conditions": "feature",
+    "setSizes": "4,8",
+    "trials": 24,
+    "adaptive": false
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "visual-search|default|beginner|tones=pattern"
+  },
+  {
+   "exerciseId": "visual-search",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "conditions": "both",
+    "setSizes": "4,8,16",
+    "trials": 48,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "visual-search|default|intermediate|-"
+  },
+  {
+   "exerciseId": "visual-search",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "conditions": "both",
+    "setSizes": "4,8,16",
+    "trials": 48,
+    "adaptive": false
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "visual-search|default|intermediate|tones=pattern"
+  },
+  {
+   "exerciseId": "visual-search",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "conditions": "conjunction",
+    "setSizes": "8,16,24",
+    "trials": 48,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "visual-search|default|advanced|-"
+  },
+  {
+   "exerciseId": "visual-search",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "conditions": "conjunction",
+    "setSizes": "8,16,24",
+    "trials": 48,
+    "adaptive": false
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "visual-search|default|advanced|tones=pattern"
+  },
+  {
+   "exerciseId": "visual-search",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "conditions": "conjunction",
+    "setSizes": "8",
+    "trials": 48,
+    "adaptive": true
+   },
+   "options": {},
+   "configKey": "visual-search|default|adaptive|-"
+  },
+  {
+   "exerciseId": "visual-search",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "conditions": "conjunction",
+    "setSizes": "8",
+    "trials": 48,
+    "adaptive": true
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "visual-search|default|adaptive|tones=pattern"
+  },
+  {
+   "exerciseId": "sustained-attention",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "trials": 54,
+    "digitMs": 400,
+    "maskMs": 900
+   },
+   "options": {},
+   "configKey": "sustained-attention|default|beginner|-"
+  },
+  {
+   "exerciseId": "sustained-attention",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "trials": 108,
+    "digitMs": 300,
+    "maskMs": 900
+   },
+   "options": {},
+   "configKey": "sustained-attention|default|intermediate|-"
+  },
+  {
+   "exerciseId": "sustained-attention",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "trials": 225,
+    "digitMs": 250,
+    "maskMs": 900
+   },
+   "options": {},
+   "configKey": "sustained-attention|default|advanced|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 9,
+    "gridSize": 3,
+    "startLength": 2,
+    "maxLength": 8,
+    "itemMs": 1250,
+    "gapMs": 313,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|forward|beginner|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 9,
+    "gridSize": 3,
+    "startLength": 2,
+    "maxLength": 8,
+    "itemMs": 1000,
+    "gapMs": 250,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|forward|beginner|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 9,
+    "gridSize": 3,
+    "startLength": 2,
+    "maxLength": 8,
+    "itemMs": 750,
+    "gapMs": 188,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|forward|beginner|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 9,
+    "gridSize": 3,
+    "startLength": 2,
+    "maxLength": 8,
+    "itemMs": 1250,
+    "gapMs": 313,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|reverse|beginner|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 9,
+    "gridSize": 3,
+    "startLength": 2,
+    "maxLength": 8,
+    "itemMs": 1000,
+    "gapMs": 250,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|reverse|beginner|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 9,
+    "gridSize": 3,
+    "startLength": 2,
+    "maxLength": 8,
+    "itemMs": 750,
+    "gapMs": 188,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|reverse|beginner|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 9,
+    "gridSize": 3,
+    "startLength": 2,
+    "maxLength": 8,
+    "itemMs": 1250,
+    "gapMs": 313,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|pattern|beginner|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 9,
+    "gridSize": 3,
+    "startLength": 2,
+    "maxLength": 8,
+    "itemMs": 1000,
+    "gapMs": 250,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|pattern|beginner|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 9,
+    "gridSize": 3,
+    "startLength": 2,
+    "maxLength": 8,
+    "itemMs": 750,
+    "gapMs": 188,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|pattern|beginner|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 1000,
+    "gapMs": 250,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|forward|intermediate|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 800,
+    "gapMs": 200,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|forward|intermediate|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 150,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|forward|intermediate|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 1000,
+    "gapMs": 250,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|reverse|intermediate|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 800,
+    "gapMs": 200,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|reverse|intermediate|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 150,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|reverse|intermediate|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 1000,
+    "gapMs": 250,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|pattern|intermediate|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 800,
+    "gapMs": 200,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|pattern|intermediate|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 150,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|pattern|intermediate|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 25,
+    "gridSize": 5,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 750,
+    "gapMs": 250,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|forward|advanced|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 25,
+    "gridSize": 5,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 200,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|forward|advanced|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 25,
+    "gridSize": 5,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 450,
+    "gapMs": 150,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|forward|advanced|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 25,
+    "gridSize": 5,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 750,
+    "gapMs": 250,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|reverse|advanced|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 25,
+    "gridSize": 5,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 200,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|reverse|advanced|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 25,
+    "gridSize": 5,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 450,
+    "gapMs": 150,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|reverse|advanced|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 25,
+    "gridSize": 5,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 750,
+    "gapMs": 250,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|pattern|advanced|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 25,
+    "gridSize": 5,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 200,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|pattern|advanced|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 25,
+    "gridSize": 5,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 450,
+    "gapMs": 150,
+    "procedure": "kessels"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|pattern|advanced|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 1000,
+    "gapMs": 250,
+    "procedure": "staircase"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|forward|adaptive|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 800,
+    "gapMs": 200,
+    "procedure": "staircase"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|forward|adaptive|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "forward",
+   "params": {
+    "order": "forward",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 150,
+    "procedure": "staircase"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|forward|adaptive|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 1000,
+    "gapMs": 250,
+    "procedure": "staircase"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|reverse|adaptive|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 800,
+    "gapMs": 200,
+    "procedure": "staircase"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|reverse|adaptive|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "reverse",
+   "params": {
+    "order": "reverse",
+    "presentation": "sequential",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 150,
+    "procedure": "staircase"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|reverse|adaptive|speed=fast"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 1000,
+    "gapMs": 250,
+    "procedure": "staircase"
+   },
+   "options": {
+    "speed": "slow"
+   },
+   "configKey": "memory-grid|pattern|adaptive|speed=slow"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 800,
+    "gapMs": 200,
+    "procedure": "staircase"
+   },
+   "options": {
+    "speed": "standard"
+   },
+   "configKey": "memory-grid|pattern|adaptive|-"
+  },
+  {
+   "exerciseId": "memory-grid",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "pattern",
+   "params": {
+    "order": "any",
+    "presentation": "simultaneous",
+    "allowRepeats": false,
+    "staircaseTrials": 14,
+    "pool": 16,
+    "gridSize": 4,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 150,
+    "procedure": "staircase"
+   },
+   "options": {
+    "speed": "fast"
+   },
+   "configKey": "memory-grid|pattern|adaptive|speed=fast"
+  },
+  {
+   "exerciseId": "n-back",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "position",
+   "params": {
+    "n": 1,
+    "blocks": 2,
+    "soaMs": 3000,
+    "adaptive": false,
+    "variant": "position"
+   },
+   "options": {},
+   "configKey": "n-back|position|beginner|-"
+  },
+  {
+   "exerciseId": "n-back",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "symbol",
+   "params": {
+    "n": 1,
+    "blocks": 2,
+    "soaMs": 3000,
+    "adaptive": false,
+    "variant": "symbol"
+   },
+   "options": {},
+   "configKey": "n-back|symbol|beginner|-"
+  },
+  {
+   "exerciseId": "n-back",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "position",
+   "params": {
+    "n": 2,
+    "blocks": 2,
+    "soaMs": 2500,
+    "adaptive": false,
+    "variant": "position"
+   },
+   "options": {},
+   "configKey": "n-back|position|intermediate|-"
+  },
+  {
+   "exerciseId": "n-back",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "symbol",
+   "params": {
+    "n": 2,
+    "blocks": 2,
+    "soaMs": 2500,
+    "adaptive": false,
+    "variant": "symbol"
+   },
+   "options": {},
+   "configKey": "n-back|symbol|intermediate|-"
+  },
+  {
+   "exerciseId": "n-back",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "position",
+   "params": {
+    "n": 3,
+    "blocks": 2,
+    "soaMs": 2500,
+    "adaptive": false,
+    "variant": "position"
+   },
+   "options": {},
+   "configKey": "n-back|position|advanced|-"
+  },
+  {
+   "exerciseId": "n-back",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "symbol",
+   "params": {
+    "n": 3,
+    "blocks": 2,
+    "soaMs": 2500,
+    "adaptive": false,
+    "variant": "symbol"
+   },
+   "options": {},
+   "configKey": "n-back|symbol|advanced|-"
+  },
+  {
+   "exerciseId": "n-back",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "position",
+   "params": {
+    "n": 1,
+    "blocks": 4,
+    "soaMs": 2500,
+    "adaptive": true,
+    "variant": "position"
+   },
+   "options": {},
+   "configKey": "n-back|position|adaptive|-"
+  },
+  {
+   "exerciseId": "n-back",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "symbol",
+   "params": {
+    "n": 1,
+    "blocks": 4,
+    "soaMs": 2500,
+    "adaptive": true,
+    "variant": "symbol"
+   },
+   "options": {},
+   "configKey": "n-back|symbol|adaptive|-"
+  },
+  {
+   "exerciseId": "sequence-recall",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "pool": 4,
+    "gridSize": 0,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 900,
+    "gapMs": 250,
+    "order": "forward",
+    "presentation": "sequential",
+    "procedure": "kessels",
+    "staircaseTrials": 14,
+    "allowRepeats": true
+   },
+   "options": {},
+   "configKey": "sequence-recall|default|beginner|-"
+  },
+  {
+   "exerciseId": "sequence-recall",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "pool": 4,
+    "gridSize": 0,
+    "startLength": 3,
+    "maxLength": 10,
+    "itemMs": 900,
+    "gapMs": 250,
+    "order": "forward",
+    "presentation": "sequential",
+    "procedure": "kessels",
+    "staircaseTrials": 14,
+    "allowRepeats": true
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "sequence-recall|default|beginner|tones=pattern"
+  },
+  {
+   "exerciseId": "sequence-recall",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "pool": 6,
+    "gridSize": 0,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 750,
+    "gapMs": 250,
+    "order": "forward",
+    "presentation": "sequential",
+    "procedure": "kessels",
+    "staircaseTrials": 14,
+    "allowRepeats": true
+   },
+   "options": {},
+   "configKey": "sequence-recall|default|intermediate|-"
+  },
+  {
+   "exerciseId": "sequence-recall",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "pool": 6,
+    "gridSize": 0,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 750,
+    "gapMs": 250,
+    "order": "forward",
+    "presentation": "sequential",
+    "procedure": "kessels",
+    "staircaseTrials": 14,
+    "allowRepeats": true
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "sequence-recall|default|intermediate|tones=pattern"
+  },
+  {
+   "exerciseId": "sequence-recall",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "pool": 9,
+    "gridSize": 0,
+    "startLength": 5,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 200,
+    "order": "forward",
+    "presentation": "sequential",
+    "procedure": "kessels",
+    "staircaseTrials": 14,
+    "allowRepeats": true
+   },
+   "options": {},
+   "configKey": "sequence-recall|default|advanced|-"
+  },
+  {
+   "exerciseId": "sequence-recall",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "pool": 9,
+    "gridSize": 0,
+    "startLength": 5,
+    "maxLength": 10,
+    "itemMs": 600,
+    "gapMs": 200,
+    "order": "forward",
+    "presentation": "sequential",
+    "procedure": "kessels",
+    "staircaseTrials": 14,
+    "allowRepeats": true
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "sequence-recall|default|advanced|tones=pattern"
+  },
+  {
+   "exerciseId": "sequence-recall",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "pool": 6,
+    "gridSize": 0,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 750,
+    "gapMs": 250,
+    "order": "forward",
+    "presentation": "sequential",
+    "procedure": "staircase",
+    "staircaseTrials": 14,
+    "allowRepeats": true
+   },
+   "options": {},
+   "configKey": "sequence-recall|default|adaptive|-"
+  },
+  {
+   "exerciseId": "sequence-recall",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "pool": 6,
+    "gridSize": 0,
+    "startLength": 4,
+    "maxLength": 10,
+    "itemMs": 750,
+    "gapMs": 250,
+    "order": "forward",
+    "presentation": "sequential",
+    "procedure": "staircase",
+    "staircaseTrials": 14,
+    "allowRepeats": true
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "sequence-recall|default|adaptive|tones=pattern"
+  },
+  {
+   "exerciseId": "go-no-go",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "shapes",
+   "params": {
+    "goProbability": 0.6,
+    "trials": 40,
+    "adaptive": false,
+    "variant": "shapes"
+   },
+   "options": {},
+   "configKey": "go-no-go|shapes|beginner|-"
+  },
+  {
+   "exerciseId": "go-no-go",
+   "taskVersion": 1,
+   "level": "beginner",
+   "variant": "letters",
+   "params": {
+    "goProbability": 0.6,
+    "trials": 40,
+    "adaptive": false,
+    "variant": "letters"
+   },
+   "options": {},
+   "configKey": "go-no-go|letters|beginner|-"
+  },
+  {
+   "exerciseId": "go-no-go",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "shapes",
+   "params": {
+    "goProbability": 0.75,
+    "trials": 60,
+    "adaptive": false,
+    "variant": "shapes"
+   },
+   "options": {},
+   "configKey": "go-no-go|shapes|intermediate|-"
+  },
+  {
+   "exerciseId": "go-no-go",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "variant": "letters",
+   "params": {
+    "goProbability": 0.75,
+    "trials": 60,
+    "adaptive": false,
+    "variant": "letters"
+   },
+   "options": {},
+   "configKey": "go-no-go|letters|intermediate|-"
+  },
+  {
+   "exerciseId": "go-no-go",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "shapes",
+   "params": {
+    "goProbability": 0.85,
+    "trials": 80,
+    "adaptive": false,
+    "variant": "shapes"
+   },
+   "options": {},
+   "configKey": "go-no-go|shapes|advanced|-"
+  },
+  {
+   "exerciseId": "go-no-go",
+   "taskVersion": 1,
+   "level": "advanced",
+   "variant": "letters",
+   "params": {
+    "goProbability": 0.85,
+    "trials": 80,
+    "adaptive": false,
+    "variant": "letters"
+   },
+   "options": {},
+   "configKey": "go-no-go|letters|advanced|-"
+  },
+  {
+   "exerciseId": "go-no-go",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "shapes",
+   "params": {
+    "goProbability": 0.7,
+    "trials": 80,
+    "adaptive": true,
+    "variant": "shapes"
+   },
+   "options": {},
+   "configKey": "go-no-go|shapes|adaptive|-"
+  },
+  {
+   "exerciseId": "go-no-go",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "variant": "letters",
+   "params": {
+    "goProbability": 0.7,
+    "trials": 80,
+    "adaptive": true,
+    "variant": "letters"
+   },
+   "options": {},
+   "configKey": "go-no-go|letters|adaptive|-"
+  },
+  {
+   "exerciseId": "task-switching",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "sequence": "runs",
+    "csiMs": 800,
+    "trials": 32,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "task-switching|default|beginner|-"
+  },
+  {
+   "exerciseId": "task-switching",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "sequence": "random",
+    "csiMs": 400,
+    "trials": 48,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "task-switching|default|intermediate|-"
+  },
+  {
+   "exerciseId": "task-switching",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "sequence": "random",
+    "csiMs": 100,
+    "trials": 64,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "task-switching|default|advanced|-"
+  },
+  {
+   "exerciseId": "task-switching",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "sequence": "random",
+    "csiMs": 800,
+    "trials": 64,
+    "adaptive": true
+   },
+   "options": {},
+   "configKey": "task-switching|default|adaptive|-"
+  },
+  {
+   "exerciseId": "flanker",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "items": 5,
+    "spacingEm": 1,
+    "trials": 30,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "flanker|default|beginner|-"
+  },
+  {
+   "exerciseId": "flanker",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "items": 5,
+    "spacingEm": 0.35,
+    "trials": 45,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "flanker|default|intermediate|-"
+  },
+  {
+   "exerciseId": "flanker",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "items": 7,
+    "spacingEm": 0.1,
+    "trials": 60,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "flanker|default|advanced|-"
+  },
+  {
+   "exerciseId": "flanker",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "items": 5,
+    "spacingEm": 1,
+    "trials": 60,
+    "adaptive": true
+   },
+   "options": {},
+   "configKey": "flanker|default|adaptive|-"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "length": 1,
+    "diffs": "shape",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": false
+   },
+   "options": {
+    "shapeOnly": false
+   },
+   "configKey": "symbol-matching|default|beginner|-"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "length": 1,
+    "diffs": "shape",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": false
+   },
+   "options": {
+    "shapeOnly": false,
+    "tones": "pattern"
+   },
+   "configKey": "symbol-matching|default|beginner|tones=pattern"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "length": 1,
+    "diffs": "shape",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": true
+   },
+   "options": {
+    "shapeOnly": true
+   },
+   "configKey": "symbol-matching|default|beginner|shapeOnly=true"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "length": 1,
+    "diffs": "shape",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": true
+   },
+   "options": {
+    "shapeOnly": true,
+    "tones": "pattern"
+   },
+   "configKey": "symbol-matching|default|beginner|shapeOnly=true,tones=pattern"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "length": 2,
+    "diffs": "shape,tone",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": false
+   },
+   "options": {
+    "shapeOnly": false
+   },
+   "configKey": "symbol-matching|default|intermediate|-"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "length": 2,
+    "diffs": "shape,tone",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": false
+   },
+   "options": {
+    "shapeOnly": false,
+    "tones": "pattern"
+   },
+   "configKey": "symbol-matching|default|intermediate|tones=pattern"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "length": 2,
+    "diffs": "shape,tone",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": true
+   },
+   "options": {
+    "shapeOnly": true
+   },
+   "configKey": "symbol-matching|default|intermediate|shapeOnly=true"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "length": 2,
+    "diffs": "shape,tone",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": true
+   },
+   "options": {
+    "shapeOnly": true,
+    "tones": "pattern"
+   },
+   "configKey": "symbol-matching|default|intermediate|shapeOnly=true,tones=pattern"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "length": 3,
+    "diffs": "shape,tone,order",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": false
+   },
+   "options": {
+    "shapeOnly": false
+   },
+   "configKey": "symbol-matching|default|advanced|-"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "length": 3,
+    "diffs": "shape,tone,order",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": false
+   },
+   "options": {
+    "shapeOnly": false,
+    "tones": "pattern"
+   },
+   "configKey": "symbol-matching|default|advanced|tones=pattern"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "length": 3,
+    "diffs": "shape,tone,order",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": true
+   },
+   "options": {
+    "shapeOnly": true
+   },
+   "configKey": "symbol-matching|default|advanced|shapeOnly=true"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "length": 3,
+    "diffs": "shape,tone,order",
+    "adaptive": false,
+    "seconds": 60,
+    "shapeOnly": true
+   },
+   "options": {
+    "shapeOnly": true,
+    "tones": "pattern"
+   },
+   "configKey": "symbol-matching|default|advanced|shapeOnly=true,tones=pattern"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "length": 1,
+    "diffs": "shape,tone,order",
+    "adaptive": true,
+    "seconds": 60,
+    "shapeOnly": false
+   },
+   "options": {
+    "shapeOnly": false
+   },
+   "configKey": "symbol-matching|default|adaptive|-"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "length": 1,
+    "diffs": "shape,tone,order",
+    "adaptive": true,
+    "seconds": 60,
+    "shapeOnly": false
+   },
+   "options": {
+    "shapeOnly": false,
+    "tones": "pattern"
+   },
+   "configKey": "symbol-matching|default|adaptive|tones=pattern"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "length": 1,
+    "diffs": "shape,tone,order",
+    "adaptive": true,
+    "seconds": 60,
+    "shapeOnly": true
+   },
+   "options": {
+    "shapeOnly": true
+   },
+   "configKey": "symbol-matching|default|adaptive|shapeOnly=true"
+  },
+  {
+   "exerciseId": "symbol-matching",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "length": 1,
+    "diffs": "shape,tone,order",
+    "adaptive": true,
+    "seconds": 60,
+    "shapeOnly": true
+   },
+   "options": {
+    "shapeOnly": true,
+    "tones": "pattern"
+   },
+   "configKey": "symbol-matching|default|adaptive|shapeOnly=true,tones=pattern"
+  },
+  {
+   "exerciseId": "rule-shift",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "dims": 2,
+    "criterion": 6,
+    "announce": true,
+    "maxTrials": 36,
+    "maxCategories": 5
+   },
+   "options": {},
+   "configKey": "rule-shift|default|beginner|-"
+  },
+  {
+   "exerciseId": "rule-shift",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "dims": 2,
+    "criterion": 6,
+    "announce": true,
+    "maxTrials": 36,
+    "maxCategories": 5
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "rule-shift|default|beginner|tones=pattern"
+  },
+  {
+   "exerciseId": "rule-shift",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "dims": 3,
+    "criterion": 8,
+    "announce": false,
+    "maxTrials": 48,
+    "maxCategories": 5
+   },
+   "options": {},
+   "configKey": "rule-shift|default|intermediate|-"
+  },
+  {
+   "exerciseId": "rule-shift",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "dims": 3,
+    "criterion": 8,
+    "announce": false,
+    "maxTrials": 48,
+    "maxCategories": 5
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "rule-shift|default|intermediate|tones=pattern"
+  },
+  {
+   "exerciseId": "rule-shift",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "dims": 3,
+    "criterion": 5,
+    "announce": false,
+    "maxTrials": 60,
+    "maxCategories": 8
+   },
+   "options": {},
+   "configKey": "rule-shift|default|advanced|-"
+  },
+  {
+   "exerciseId": "rule-shift",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "dims": 3,
+    "criterion": 5,
+    "announce": false,
+    "maxTrials": 60,
+    "maxCategories": 8
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "rule-shift|default|advanced|tones=pattern"
+  },
+  {
+   "exerciseId": "pattern-recognition",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "rules": 1,
+    "options": 4,
+    "items": 8,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "pattern-recognition|default|beginner|-"
+  },
+  {
+   "exerciseId": "pattern-recognition",
+   "taskVersion": 1,
+   "level": "beginner",
+   "params": {
+    "rules": 1,
+    "options": 4,
+    "items": 8,
+    "adaptive": false
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "pattern-recognition|default|beginner|tones=pattern"
+  },
+  {
+   "exerciseId": "pattern-recognition",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "rules": 2,
+    "options": 6,
+    "items": 10,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "pattern-recognition|default|intermediate|-"
+  },
+  {
+   "exerciseId": "pattern-recognition",
+   "taskVersion": 1,
+   "level": "intermediate",
+   "params": {
+    "rules": 2,
+    "options": 6,
+    "items": 10,
+    "adaptive": false
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "pattern-recognition|default|intermediate|tones=pattern"
+  },
+  {
+   "exerciseId": "pattern-recognition",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "rules": 3,
+    "options": 6,
+    "items": 12,
+    "adaptive": false
+   },
+   "options": {},
+   "configKey": "pattern-recognition|default|advanced|-"
+  },
+  {
+   "exerciseId": "pattern-recognition",
+   "taskVersion": 1,
+   "level": "advanced",
+   "params": {
+    "rules": 3,
+    "options": 6,
+    "items": 12,
+    "adaptive": false
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "pattern-recognition|default|advanced|tones=pattern"
+  },
+  {
+   "exerciseId": "pattern-recognition",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "rules": 1,
+    "options": 6,
+    "items": 12,
+    "adaptive": true
+   },
+   "options": {},
+   "configKey": "pattern-recognition|default|adaptive|-"
+  },
+  {
+   "exerciseId": "pattern-recognition",
+   "taskVersion": 1,
+   "level": "adaptive",
+   "params": {
+    "rules": 1,
+    "options": 6,
+    "items": 12,
+    "adaptive": true
+   },
+   "options": {
+    "tones": "pattern"
+   },
+   "configKey": "pattern-recognition|default|adaptive|tones=pattern"
+  }
+ ]
+}

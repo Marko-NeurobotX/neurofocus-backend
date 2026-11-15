@@ -91,3 +91,21 @@ def test_wrong_primary_metric_is_a_mismatch(auth):
     assert r.status_code == 201
     assert r.data["validation"]["status"] == "mismatch"
     assert any("primaryMetric" in n for n in r.data["validation"]["notes"])
+
+
+def test_pattern_tones_are_accepted(auth):
+    """Users who draw tones as patterns send options.tones = "pattern"; such results were once rejected."""
+    p = payload("intermediate")
+    p["difficulty"]["options"] = {"tones": "pattern"}
+    p["configKey"] = p["configKey"].replace("|-", "|tones=pattern")
+    r = auth.post(URL, p, format="json")
+    assert r.status_code == 201, r.data
+    assert r.data["validation"]["status"] == "verified"
+
+
+@pytest.mark.parametrize("options", [{"tones": "neon"}, {"timed": True}])
+def test_other_options_are_rejected(auth, options):
+    p = payload("intermediate")
+    p["difficulty"]["options"] = options
+    r = auth.post(URL, p, format="json")
+    assert r.status_code == 400 and "difficulty.options" in json.dumps(r.data["error"]["fields"])
