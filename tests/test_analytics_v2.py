@@ -192,3 +192,29 @@ class TestResearchExports:
         c.force_login(make_user(is_staff=True, is_superuser=True))
         r = c.get(f"/admin/exercises/exerciseresult/?user__id__exact={user.pk}")
         assert r.status_code == 200 and ExerciseResult.objects.filter(user=user).count() == 1
+
+
+class TestConsistency:
+    def test_endpoints_agree_on_the_same_quantities(self, auth, user, stroop_payload):
+        recent = lambda m: (timezone.now() - timedelta(minutes=m)).strftime("%Y-%m-%dT%H:%M:%S.000Z")  # noqa: E731
+        for i, m in enumerate([30, 90, 60 * 30]):  # two this week, one 30 hours ago
+            auth.post("/api/v1/exercise-results/", stroop_payload(i, startedAt=recent(m + 5), completedAt=recent(m)), format="json")
+        focus(user, minutes_ago=40, seconds=1500)
+        focus(user, minutes_ago=200, seconds=600)
+        for i in range(3):
+            DistractionEvent.objects.create(id=uuid.uuid4(), user=user, at=timezone.now() - timedelta(hours=i), trigger="stress", kind="urge", outcome="resisted")
+
+        overview = auth.get("/api/v1/analytics/overview/", {"tz": "UTC"}).json()
+        activity = auth.get("/api/v1/analytics/activity/", {"range": "7d", "tz": "UTC"}).json()
+        listed = auth.get("/api/v1/exercise-results/").json()["count"]
+        distractions = auth.get("/api/v1/analytics/distractions/", {"days": 7, "tz": "UTC"}).json()
+        state = auth.get("/api/v1/me/state/").json()["data"]
+
+        assert overview["summary"]["exerciseResults"] == listed == len(state["exerciseResults"]) == 3
+        assert overview["week"] == activity["totals"]
+        assert activity["totals"]["exercises"] == sum(b["exercises"] for b in activity["buckets"]) == 3
+        assert overview["summary"]["focusedMinutes"] == round(sum(s["focusedSeconds"] for s in state["sessions"]) / 60, 1) == 35.0
+        assert activity["totals"]["focusedMinutes"] == 35.0
+        assert overview["balance"]["total"] == distractions["total"] == sum(t["count"] for t in distractions["byTrigger"]) == 3
+        assert sum(h["count"] for h in distractions["byHour"]) == 3
+        assert overview["summary"]["validation"]["verified"] == 3
