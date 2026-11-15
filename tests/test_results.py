@@ -235,5 +235,5 @@ def test_exercise_catalogue(client, db):
     assert len(r.data) == 12
     by_id = {e["id"]: e for e in r.data}
     assert by_id["stroop"]["serverScoring"] is True and by_id["flanker"]["serverScoring"] is True
-    assert sum(e["serverScoring"] for e in r.data) == 6
+    assert sum(e["serverScoring"] for e in r.data) == 7
     assert by_id["n-back"]["variants"] == ["position", "symbol"]

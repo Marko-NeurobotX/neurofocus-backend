@@ -13,6 +13,7 @@ from apps.exercises.scoring import SCORERS, verify
 from apps.exercises.scoring.common import anticipation_consistent, js_round, js_sum, median, sd, slope
 from apps.exercises.scoring.flanker import adaptive_step
 from apps.exercises.scoring.go_no_go import adaptive_go_probability
+from apps.exercises.scoring.n_back import next_n
 from apps.exercises.scoring.task_switching import CSI_STEPS, adaptive_csi_step
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -162,6 +163,26 @@ def test_anticipation_flag_allows_the_rounding_boundary(rt, flag, ok):
     assert anticipation_consistent(t) is ok
 
 
+def test_n_back_fixtures_cover_warmup_trials_and_both_directions():
+    rs = GOLDEN["n-back"]
+    assert all(not t["scored"] for r in rs for t in r["trials"] if t["condition"] == "filler")
+    assert {r["primaryMetric"] for r in rs} == {"accuracy", "meanN"}
+    moves = set()
+    for r in rs:
+        if r["difficulty"]["level"] == "adaptive":
+            ns = list({t["block"]: t["level"] for t in r["trials"]}.values())
+            moves |= {(b > a) - (b < a) for a, b in zip(ns, ns[1:])}
+    assert moves == {-1, 0, 1}
+
+
+def test_n_back_adaptive_rule():
+    block = lambda errors, n=2: [{"condition": "filler", "correct": False}] * n + [{"condition": "target", "correct": i >= errors} for i in range(20)]  # noqa: E731
+    assert next_n(block(2), 2) == 3  # warm-up errors never count
+    assert next_n(block(3), 2) == 2
+    assert next_n(block(6), 2) == 1
+    assert next_n(block(6, n=1), 1) == 1  # never below 1
+
+
 def test_sums_left_to_right_like_javascript():
     xs = [0.1] * 10 + [1e16, 1.0, -1e16]
     assert js_sum(xs) != sum(xs)  # Python 3.12+ sum() is compensated; JS reduce is not
@@ -178,5 +199,5 @@ def test_js_round_half_up():
 
 
 def test_unknown_exercise_is_never_claimed_verified():
-    v = verify("n-back", 1, {"trials": [], "metrics": {}})
+    v = verify("rule-shift", 1, {"trials": [], "metrics": {}})
     assert v.status == "unverified" and v.server_metrics is None

@@ -9,7 +9,7 @@ Add an entry only together with golden fixtures exported from the frontend.
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import flanker, go_no_go, stroop, sustained_attention, task_switching, visual_search
+from . import flanker, go_no_go, n_back, stroop, sustained_attention, task_switching, visual_search
 from .common import trial_accuracy
 
 
@@ -30,6 +30,7 @@ SCORERS: dict[tuple[str, int], Scorer] = {
     ("stroop", 1): _from(stroop),
     ("flanker", 1): _from(flanker),
     ("go-no-go", 1): _from(go_no_go),
+    ("n-back", 1): _from(n_back),
     ("sustained-attention", 1): _from(sustained_attention),
     ("task-switching", 1): _from(task_switching),
     ("visual-search", 1): _from(visual_search),
