@@ -72,7 +72,7 @@ Migrating also seeds the 12 exercises and task version 1, and creates the staff 
 The tests use PostgreSQL. pytest-django creates `test_neurofocus`, so the database user needs the `CREATEDB` privilege.
 
 ```bash
-.venv/bin/pytest            # 365 tests
+.venv/bin/pytest            # 374 tests
 .venv/bin/pytest --create-db  # after changing migrations
 ```
 
@@ -199,6 +199,7 @@ Every error has the same shape, which maps directly onto the frontend `PersistEr
 | 404 | `not_found` (also returned for other users' ids) |
 | 409 | `conflict` |
 | 429 | `throttled` |
+| 500 | `server_error`. Any unexpected exception under `/api/` (`config/middleware.py`), with no internals in the body. A non-JSON 5xx therefore means Django did not answer at all. |
 
 Throttles:
 - `auth`: 10 per minute per IP, for login and register
@@ -306,6 +307,8 @@ Every API queryset filters on `request.user`.
 
 ## Admin and roles
 
+Sign in at `/admin/` or `/admin/login/`. Both land on the Unfold dashboard (`LOGIN_REDIRECT_URL = "admin:index"`).
+
 - **Dashboard.** User count, new registrations, active users in the last 7 days, results and focus sessions, a 14-day activity chart, validation status counts, results per exercise, and recent registrations.
 - **Results.** Filters by exercise, level, task version, validation status and date range, plus a date hierarchy and search.
 - **Read-only data.** Results, trials, focus sessions and distractions are read-only in the admin.
@@ -326,7 +329,6 @@ Sensitive data is gated separately:
 The frontend is wired up: HTTP repository, account screen, opt-in upload of local records, and the `/api` rewrite. See the frontend README, "Accounts and sync".
 
 1. **Frontend follow-ups.**
-   - an offline outbox for writes made while the server is unreachable
    - paginated history instead of loading `me/export/` on every start
    - use `analytics/*` on the Insights page
    - show `validation.status` on result screens
