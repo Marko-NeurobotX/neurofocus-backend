@@ -169,3 +169,16 @@ def test_delete_account_requires_password_and_cascades(auth, user, stroop_payloa
     assert not User.objects.filter(pk=user.pk).exists()
     assert ExerciseResult.objects.count() == 0
     assert auth.get("/api/v1/me/").status_code == 403
+
+
+def test_clear_my_data_keeps_account(auth, auth_other, user, stroop_payload):
+    auth.post("/api/v1/exercise-results/", stroop_payload(0), format="json")
+    auth_other.post("/api/v1/exercise-results/", stroop_payload(1), format="json")
+    auth.patch("/api/v1/me/profile/", {"name": "Ana", "researchConsent": True}, format="json")
+    auth.patch("/api/v1/me/preferences/", {"theme": "dark"}, format="json")
+    assert auth.delete("/api/v1/me/data/").status_code == 204
+    assert ExerciseResult.objects.filter(user=user).count() == 0
+    assert ExerciseResult.objects.count() == 1  # other user untouched
+    me = auth.get("/api/v1/me/").data
+    assert me["profile"]["name"] == "" and me["preferences"]["theme"] == "light"
+    assert me["profile"]["researchConsent"] is True  # consent is an account decision, not "data"

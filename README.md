@@ -72,7 +72,7 @@ Migrating also seeds the 12 exercises and task version 1, and creates the staff 
 The tests use PostgreSQL. pytest-django creates `test_neurofocus`, so the database user needs the `CREATEDB` privilege.
 
 ```bash
-.venv/bin/pytest            # 121 tests
+.venv/bin/pytest            # 122 tests
 .venv/bin/pytest --create-db  # after changing migrations
 ```
 
@@ -107,14 +107,14 @@ Secrets live only in `.env`, which is gitignored.
 
 ### Next.js development proxy
 
-This is documented only. The frontend has not been changed yet.
+This is already in the frontend's `next.config.ts`. Set `NEUROFOCUS_API_ORIGIN` to point it at a different backend.
 
 ```ts
 // next.config.ts
 const nextConfig = {
   skipTrailingSlashRedirect: true, // Django URLs end in "/"
   async rewrites() {
-    return [{ source: "/api/:path*/", destination: "http://127.0.0.1:8000/api/:path*/" }];
+    return [{ source: "/api/:path*", destination: "http://127.0.0.1:8000/api/:path*/" }];
   },
 };
 ```
@@ -147,6 +147,7 @@ await fetch("/api/v1/auth/login/", {
 | POST | `auth/password/` | `{currentPassword, newPassword}` → 204. The session stays valid. |
 | GET | `me/` | `{id, email, isStaff, roles, dateJoined, profile, preferences}` |
 | DELETE | `me/` | `{password}` → 204. Deletes the account and all of its data. |
+| DELETE | `me/data/` | 204. Deletes every record and resets profile and preferences; the account and research consent stay (`repository.clearAll`). |
 | GET / PATCH | `me/profile/` | `{name, goals, onboardedAt, timezone, researchConsent}` |
 | GET / PATCH | `me/preferences/` | The frontend `Preferences` object (partial patch). |
 | GET | `me/export/` | Everything stored for this user, in the `AppData` shape. |
@@ -291,29 +292,27 @@ Sensitive data is gated separately:
 
 ## Remaining integration tasks
 
-1. **Frontend HTTP adapter.**
-   - Implement `src/data/adapters/http.ts` against these endpoints, using `credentials: "same-origin"`, the CSRF header and the status → `PersistError` mapping above.
-   - Map `addSession` → `POST focus-sessions/`, `addDistractions` → `POST distractions/`, `saveProgramRun` → `PUT program-runs/{id}/`, and `load` → `GET me/export/` (or the individual lists).
-2. **Next.js proxy and auth UI.** Add the rewrites above, plus login, registration, logout and account-deletion screens, and a signed-in/out state in the app shell.
-3. **Local → server import.**
-   - Upload existing `localStorage` records once after sign-in. Client UUIDs make retries safe.
-   - Migrated v2 Stroop results are accepted, including `"XXXX"` neutral labels.
-   - Results for other exercises go in as `unverified`.
-   - Demo records stay local.
-4. **Port the remaining 11 scorers, one at a time.** For each exercise:
+The frontend is wired up: HTTP repository, account screen, opt-in upload of local records, and the `/api` rewrite. See the frontend README, "Accounts and sync".
+
+1. **Frontend follow-ups.**
+   - an offline outbox for writes made while the server is unreachable
+   - paginated history instead of loading `me/export/` on every start
+   - use `analytics/*` on the Insights page
+   - show `validation.status` on result screens
+2. **Port the remaining 11 scorers, one at a time.** For each exercise:
    - extend the fixture exporter
    - add `check_params`, `check_trials` and `score`
    - register it in `apps/exercises/scoring/__init__.py`
    - flip `server_scoring` in a data migration
    - make its golden tests pass
-5. **Production.**
+3. **Production.**
    - gunicorn behind the reverse proxy
    - `collectstatic` (or WhiteNoise) for admin assets
    - HTTPS with `DJANGO_SECURE_COOKIES=true`
    - a shared cache for throttling (the database cache is enough; no Redis needed)
    - email-based password reset
    - backups
-6. **Research governance.**
+4. **Research governance.**
    - Wording and versioning for the consent text (`research_consent`).
    - A data-retention policy.
    - Pseudonymised research export keyed to consenting users only.

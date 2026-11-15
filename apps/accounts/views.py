@@ -129,6 +129,27 @@ class MeView(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+class MyDataView(APIView):
+    @extend_schema(
+        tags=["me"],
+        summary="Obriši sve moje zapise (nalog ostaje)",
+        description="repository.clearAll(): removes results, trials, focus sessions, distractions and programme runs, and resets profile and preferences. The account and session stay.",
+        request=None,
+        responses={204: None, **ERROR_RESPONSES},
+    )
+    def delete(self, request):
+        from .models import Preferences, Profile
+
+        user = request.user
+        with transaction.atomic():
+            for rel in ("exercise_results", "focus_sessions", "distractions", "program_runs"):
+                getattr(user, rel).all().delete()
+            Profile.objects.filter(user=user).update(name="", goals=[], onboarded_at=None)
+            Preferences.objects.filter(user=user).delete()
+            Preferences.objects.create(user=user)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
 class ProfileView(APIView):
     @extend_schema(tags=["me"], summary="Profil", responses=ProfileSerializer)
     def get(self, request):

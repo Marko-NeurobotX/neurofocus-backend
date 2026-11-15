@@ -1975,6 +1975,89 @@ paths:
                       message: Request was throttled. Expected available in 42 seconds.
                   summary: throttled
           description: Previše zahtjeva
+  /api/v1/me/data/:
+    delete:
+      operationId: me_data_destroy
+      description: 'repository.clearAll(): removes results, trials, focus sessions,
+        distractions and programme runs, and resets profile and preferences. The account
+        and session stay.'
+      summary: Obriši sve moje zapise (nalog ostaje)
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
   /api/v1/me/export/:
     get:
       operationId: me_export_retrieve
