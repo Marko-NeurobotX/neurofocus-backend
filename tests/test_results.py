@@ -184,8 +184,9 @@ def test_transaction_is_atomic(auth, stroop_payload, monkeypatch):
 
     monkeypatch.setattr(ExerciseTrial.objects, "bulk_create", boom)
     p = stroop_payload()
-    with pytest.raises(RuntimeError):
-        post(auth, p)
+    auth.raise_request_exception = False
+    r = post(auth, p)
+    assert r.status_code == 500 and r.json()["error"]["code"] == "server_error"  # JSON, no internals
     assert ExerciseResult.objects.count() == 0
     assert ExerciseTrial.objects.count() == 0
 
