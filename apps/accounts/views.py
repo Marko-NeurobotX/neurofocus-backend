@@ -248,3 +248,55 @@ class ConsentView(APIView):
         elif request.user.profile.research_consent:
             withdraw(request.user)
         return Response(consent_payload(request.user))
+
+
+GENERIC_RESET_REPLY = "Ako postoji nalog sa ovom adresom, poslali smo uputstvo za promjenu lozinke. Provjerite inbox i spam folder."
+
+
+class PasswordResetRequestView(EnforceCsrf, APIView):
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "password_reset"
+
+    @extend_schema(
+        tags=["auth"],
+        summary="Zahtjev za promjenu lozinke",
+        description="Always answers 202 with the same message, whether or not the address has an account. Rate-limited per IP and per address.",
+        request=inline_serializer("PasswordResetRequest", fields={"email": serializers.EmailField()}),
+        responses={202: inline_serializer("PasswordResetAccepted", fields={"detail": serializers.CharField()}), 400: ERROR_RESPONSES[400], 429: ERROR_RESPONSES[429]},
+    )
+    def post(self, request):
+        from .password_reset import request_reset
+
+        email = serializers.EmailField().run_validation(request.data.get("email"))
+        request_reset(email)
+        return Response({"detail": GENERIC_RESET_REPLY}, status=status.HTTP_202_ACCEPTED)
+
+
+class PasswordResetConfirmView(EnforceCsrf, APIView):
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "password_reset_confirm"
+
+    @extend_schema(
+        tags=["auth"],
+        summary="Postavi novu lozinku",
+        description="uid and token come from the emailed link. The link expires (PASSWORD_RESET_TIMEOUT) and works once. 400 with code validation for an invalid/expired link or a weak password.",
+        request=inline_serializer("PasswordResetConfirm", fields={"uid": serializers.CharField(), "token": serializers.CharField(), "newPassword": serializers.CharField()}),
+        responses={204: None, **ERROR_RESPONSES},
+    )
+    def post(self, request):
+        from django.core.exceptions import ValidationError as DjangoValidationError
+
+        from .password_reset import InvalidLink, confirm_reset
+
+        uid, token, new = (str(request.data.get(k) or "") for k in ("uid", "token", "newPassword"))
+        if not uid or not token or not new:
+            raise serializers.ValidationError({"detail": "Nedostaju podaci iz linka ili nova lozinka."})
+        try:
+            confirm_reset(uid, token, new)
+        except InvalidLink:
+            raise serializers.ValidationError({"token": ["Link je neispravan ili je istekao. Zatražite novi."]})
+        except DjangoValidationError as e:
+            raise serializers.ValidationError({"newPassword": list(e.messages)})
+        return Response(status=status.HTTP_204_NO_CONTENT)

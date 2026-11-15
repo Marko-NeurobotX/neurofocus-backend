@@ -119,13 +119,40 @@ if not DEBUG:
 # Throttling uses the default local-memory cache: no Redis needed.
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
+# --- Email and password reset ---------------------------------------------
+# Development: messages are written to files in var/emails/ (gitignored), never to the
+# log or console, because they contain reset links. Production: any SMTP provider.
+EMAIL_BACKEND = env(
+    "DJANGO_EMAIL_BACKEND",
+    "django.core.mail.backends.filebased.EmailBackend" if DEBUG else "django.core.mail.backends.smtp.EmailBackend",
+)
+EMAIL_FILE_PATH = env("DJANGO_EMAIL_FILE_PATH", str(BASE_DIR / "var" / "emails"))
+EMAIL_HOST = env("DJANGO_EMAIL_HOST", "localhost")
+EMAIL_PORT = int(env("DJANGO_EMAIL_PORT", "587"))
+EMAIL_HOST_USER = env("DJANGO_EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = env("DJANGO_EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = env_bool("DJANGO_EMAIL_USE_TLS", True)
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = env("DJANGO_DEFAULT_FROM_EMAIL", "NeuroFocus <no-reply@localhost>")
+# Reset links point at the Next.js app (same origin as the API in production).
+FRONTEND_URL = env("NEUROFOCUS_FRONTEND_URL", "http://localhost:3000").rstrip("/")
+# Seconds a reset link stays valid. Links are also single-use: they stop working once the password changes.
+PASSWORD_RESET_TIMEOUT = int(env("DJANGO_PASSWORD_RESET_TIMEOUT", str(60 * 60)))
+# Extra, silent cap per email address (on top of the per-IP throttle), against mail flooding.
+PASSWORD_RESET_PER_EMAIL_PER_HOUR = int(env("PASSWORD_RESET_PER_EMAIL_PER_HOUR", "3"))
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_PAGINATION_CLASS": "apps.exercises.pagination.Pagination",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "EXCEPTION_HANDLER": "apps.accounts.errors.exception_handler",
-    "DEFAULT_THROTTLE_RATES": {"auth": env("THROTTLE_AUTH", "10/min"), "submit": env("THROTTLE_SUBMIT", "120/hour")},
+    "DEFAULT_THROTTLE_RATES": {
+        "auth": env("THROTTLE_AUTH", "10/min"),
+        "submit": env("THROTTLE_SUBMIT", "120/hour"),
+        "password_reset": env("THROTTLE_PASSWORD_RESET", "5/hour"),
+        "password_reset_confirm": env("THROTTLE_PASSWORD_RESET_CONFIRM", "10/hour"),
+    },
     "TEST_REQUEST_DEFAULT_FORMAT": "json",
 }
 
