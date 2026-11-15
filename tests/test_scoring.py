@@ -44,7 +44,7 @@ def test_fixtures_cover_the_edge_cases(exercise):
     assert any(t.get("anticipation") for t in trials)
     assert any(t["response"] is None for t in trials)
     assert any(t["outcome"] in ("incorrect", "miss", "false-alarm") for t in trials)  # errors of either response mode
-    assert {r["difficulty"]["level"] for r in rs} == {"beginner", "intermediate", "advanced", "adaptive"}
+    assert {r["difficulty"]["level"] for r in rs} == set(SCORERS[(exercise, 1)].levels)
 
 
 def test_stroop_fixtures_include_timed_and_adaptive():
@@ -119,6 +119,15 @@ def test_task_switching_adaptive_rule():
     assert CSI_STEPS[adaptive_csi_step(block(15) + block(13))] == 600  # 81 % → stay
     assert CSI_STEPS[adaptive_csi_step(block(15) + block(11))] == 800  # 69 % → longer
     assert CSI_STEPS[adaptive_csi_step(block(16) * 8)] == 100  # never shorter than 100 ms
+
+
+def test_sart_fixtures_cover_conditional_pre_error_metrics():
+    rs = GOLDEN["sustained-attention"]
+    with_pre = [r for r in rs if "preErrorRt" in r["metrics"]]
+    assert 0 < len(with_pre) < len(rs)  # both branches: keys present and absent
+    for r in rs:
+        digits = [t["stimulusData"]["digit"] for t in r["trials"]]
+        assert digits.count(3) == len(digits) // 9
 
 
 def test_sums_left_to_right_like_javascript():

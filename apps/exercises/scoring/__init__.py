@@ -9,7 +9,7 @@ Add an entry only together with golden fixtures exported from the frontend.
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import flanker, go_no_go, stroop, task_switching
+from . import flanker, go_no_go, stroop, sustained_attention, task_switching
 from .common import trial_accuracy
 
 
@@ -18,13 +18,20 @@ class Scorer:
     check_params: Callable[[str, dict, dict, str | None], list[str]]  # level, params, options, variant
     check_trials: Callable[[list[dict], dict], list[str]]
     score: Callable[[list[dict]], dict]
+    levels: tuple[str, ...] = ()
+
+
+def _from(module) -> Scorer:
+    """Every scorer module exposes check_params, check_trials, score and LEVEL_PARAMS."""
+    return Scorer(module.check_params, module.check_trials, module.score, tuple(module.LEVEL_PARAMS))
 
 
 SCORERS: dict[tuple[str, int], Scorer] = {
-    ("stroop", 1): Scorer(stroop.check_params, stroop.check_trials, stroop.score),
-    ("flanker", 1): Scorer(flanker.check_params, flanker.check_trials, flanker.score),
-    ("go-no-go", 1): Scorer(go_no_go.check_params, go_no_go.check_trials, go_no_go.score),
-    ("task-switching", 1): Scorer(task_switching.check_params, task_switching.check_trials, task_switching.score),
+    ("stroop", 1): _from(stroop),
+    ("flanker", 1): _from(flanker),
+    ("go-no-go", 1): _from(go_no_go),
+    ("sustained-attention", 1): _from(sustained_attention),
+    ("task-switching", 1): _from(task_switching),
 }
 
 FLOAT_TOLERANCE = 1e-9
