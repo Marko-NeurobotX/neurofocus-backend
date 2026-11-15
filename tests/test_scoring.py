@@ -13,6 +13,7 @@ from apps.exercises.scoring import SCORERS, verify
 from apps.exercises.scoring.common import js_round, js_sum, median, sd
 from apps.exercises.scoring.flanker import adaptive_step
 from apps.exercises.scoring.go_no_go import adaptive_go_probability
+from apps.exercises.scoring.task_switching import CSI_STEPS, adaptive_csi_step
 
 FIXTURES = Path(__file__).parent / "fixtures"
 GOLDEN = {f.name.removesuffix("_golden.json"): json.loads(f.read_text())["results"] for f in sorted(FIXTURES.glob("*_golden.json"))}
@@ -97,6 +98,27 @@ def test_go_no_go_adaptive_rule():
     assert adaptive_go_probability(block(2), 0.7) == 0.65  # 33 % → fewer
     assert adaptive_go_probability(block(0) * 6, 0.7) == 0.9  # capped
     assert adaptive_go_probability(block(6) * 6, 0.7) == 0.6  # floored
+
+
+def test_task_switching_fixtures_move_the_cue_interval_both_ways_and_round_negatives():
+    rs = GOLDEN["task-switching"]
+    moves = set()
+    for r in rs:
+        if r["difficulty"]["level"] == "adaptive":
+            csi = [r["trials"][i]["level"] for i in range(0, 64, 16)]
+            moves |= {(b < a) - (b > a) for a, b in zip(csi, csi[1:])}  # shorter interval = harder = +1
+    assert moves == {-1, 0, 1}
+    assert any(r["metrics"]["errorSwitchCost"] < 0 for r in rs)  # JS Math.round on negative values
+    assert {t["condition"] for r in rs for t in r["trials"]} == {"first", "repeat", "switch"}
+
+
+def test_task_switching_adaptive_rule():
+    block = lambda n_correct: [{"correct": i < n_correct} for i in range(16)]  # noqa: E731
+    assert CSI_STEPS[adaptive_csi_step([])] == 800
+    assert CSI_STEPS[adaptive_csi_step(block(15))] == 600  # 94 % → shorter cue
+    assert CSI_STEPS[adaptive_csi_step(block(15) + block(13))] == 600  # 81 % → stay
+    assert CSI_STEPS[adaptive_csi_step(block(15) + block(11))] == 800  # 69 % → longer
+    assert CSI_STEPS[adaptive_csi_step(block(16) * 8)] == 100  # never shorter than 100 ms
 
 
 def test_sums_left_to_right_like_javascript():

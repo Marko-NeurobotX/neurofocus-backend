@@ -11,8 +11,8 @@ improvement percentages, and it compares results only within one
 `configKey` + `taskVersion`.
 
 **Milestone 1 status:**
-- Stroop, Flanker and Go/No-Go are verified end to end: submission, validation, server re-scoring and analytics.
-- The other 9 exercises are stored and returned with `validation.status = "unverified"`.
+- Stroop, Flanker, Go/No-Go and Task Switching are verified end to end: submission, validation, server re-scoring and analytics.
+- The other 8 exercises are stored and returned with `validation.status = "unverified"`.
 
 ## Stack
 
@@ -72,7 +72,7 @@ Migrating also seeds the 12 exercises and task version 1, and creates the staff 
 The tests use PostgreSQL. pytest-django creates `test_neurofocus`, so the database user needs the `CREATEDB` privilege.
 
 ```bash
-.venv/bin/pytest            # 209 tests
+.venv/bin/pytest            # 247 tests
 .venv/bin/pytest --create-db  # after changing migrations
 ```
 
@@ -224,12 +224,18 @@ Validation happens in layers:
    - `accuracy` equals correct ÷ scored trials
    - primary metric present
    - `source` must be `"user"`, because demo fixtures never become stored data
-2. **Exercise semantics.** Only for exercises with a ported scorer, currently Stroop v1, Flanker v1 and Go/No-Go v1:
+2. **Exercise semantics.** Only for exercises with a ported scorer, currently Stroop v1, Flanker v1, Go/No-Go v1 and Task Switching v1:
    - params must match the level, and the trial count must be right
    - every trial: `correct`, `outcome`, `rtMs` and `anticipation` must agree with the response, which must be a real response key (`scoring/common.py`, for both `choice` and `detection` trials)
    - Stroop: `expected` is the ink colour, and the condition follows from word and ink
    - Flanker: `expected` is the target direction, and the condition, flanker count and spacing match the level. On the adaptive level, each 15-trial block's spacing step must follow the step rule (≥ 90 % → closer, < 75 % → wider), so a client cannot claim a harder spacing than it earned.
    - Go/No-Go: params match the level and the variant (`shapes` / `letters`). `expected` is `"go"` on go trials and `null` on no-go trials, and a press on no-go is always a false alarm. Each trial's `level` is the go probability × 100. The number of no-go trials matches the go probability, and a session never opens with a no-go. On the adaptive level, each 20-trial block's go probability must follow the rule: ≤ 10 % commissions → +5 %, ≥ 30 % → −5 %, kept within 60–90 %.
+   - Task Switching:
+     - `expected` follows from task and digit (parity: odd → left; magnitude: < 5 → left), and the `congruent` flag matches the digit
+     - `first` / `repeat` / `switch` follows from the previous trial's task, across blocks too
+     - the beginner level keeps the fixed AABB run order
+     - on the adaptive level, each 16-trial block's cue interval (`level`, in ms) must follow the step rule (≥ 90 % → shorter, < 75 % → longer)
+     - results migrated from schema v2, which carry congruency only in the label, are accepted
    - Contradictions return **400**.
 3. **Re-scoring.** The server recomputes every metric with an exact port of the frontend scoring (JavaScript `Math.round` semantics) and records `validation.status`:
 
@@ -250,6 +256,7 @@ One file per ported exercise in `tests/fixtures/`, produced by the frontend's ow
 | `stroop_golden.json` | 24: 4 levels × untimed/timed × 3 seeds |
 | `flanker_golden.json` | 18: 4 levels × 3 seeds, plus 6 adaptive runs by "skilled" and "fading" simulated participants, so the spacing step moves up and back down |
 | `go-no-go_golden.json` | 30: 2 variants × 4 levels × 3 seeds, plus 6 adaptive skilled/fading runs, covering hits, misses, false alarms and correct rejections |
+| `task-switching_golden.json` | 21: 4 levels × 3 seeds, plus 9 adaptive runs (skilled, fading, and a "late-fading" profile so the cue interval also lengthens again) |
 
 All of them include anticipations, missing responses and errors. Sums run left to right (`js_sum`), because Python's `sum()` uses compensated summation since 3.12 and could differ from JavaScript in the last bit, for example in `sdGoRt`. The backend must reproduce every metric exactly, and `tests/test_scoring.py` fails if a registered scorer has no fixture file (or the reverse). To regenerate, run this from the frontend repository:
 
@@ -303,7 +310,7 @@ The frontend is wired up: HTTP repository, account screen, opt-in upload of loca
    - paginated history instead of loading `me/export/` on every start
    - use `analytics/*` on the Insights page
    - show `validation.status` on result screens
-2. **Port the remaining 9 scorers, one at a time.** For each exercise:
+2. **Port the remaining 8 scorers, one at a time.** For each exercise:
    - add it to `SPECS` in the frontend fixture exporter (plus adaptive profiles if its adaptive rule needs them)
    - add `check_params`, `check_trials` and `score`
    - register it in `apps/exercises/scoring/__init__.py`
