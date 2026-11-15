@@ -6,6 +6,7 @@ from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
 from apps.exercises.models import ExerciseResult, ExerciseTrial
+from apps.exercises.scoring import SCORERS
 
 pytestmark = pytest.mark.django_db
 URL = "/api/v1/exercise-results/"
@@ -236,5 +237,5 @@ def test_exercise_catalogue(client, db):
     assert len(r.data) == 12
     by_id = {e["id"]: e for e in r.data}
     assert by_id["stroop"]["serverScoring"] is True and by_id["flanker"]["serverScoring"] is True
-    assert sum(e["serverScoring"] for e in r.data) == 7
+    assert {e["id"] for e in r.data if e["serverScoring"]} == {ex for ex, _ in SCORERS}
     assert by_id["n-back"]["variants"] == ["position", "symbol"]

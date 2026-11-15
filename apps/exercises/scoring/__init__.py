@@ -6,10 +6,11 @@ its metrics are the client's and the server makes no claim about them.
 Add an entry only together with golden fixtures exported from the frontend.
 """
 
+import inspect
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import flanker, go_no_go, n_back, stroop, sustained_attention, task_switching, visual_search
+from . import flanker, go_no_go, n_back, recall, stroop, sustained_attention, task_switching, visual_search
 from .common import trial_accuracy
 
 
@@ -17,13 +18,18 @@ from .common import trial_accuracy
 class Scorer:
     check_params: Callable[[str, dict, dict, str | None], list[str]]  # level, params, options, variant
     check_trials: Callable[[list[dict], dict], list[str]]
-    score: Callable[[list[dict]], dict]
+    score: Callable[[list[dict], dict], dict]  # trials, difficulty.params
     levels: tuple[str, ...] = ()
+
+
+def _with_params(score: Callable) -> Callable[[list[dict], dict], dict]:
+    """Scorers whose TypeScript score() ignores params take only the trials."""
+    return score if len(inspect.signature(score).parameters) == 2 else lambda trials, params: score(trials)
 
 
 def _from(module) -> Scorer:
     """Every scorer module exposes check_params, check_trials, score and LEVEL_PARAMS."""
-    return Scorer(module.check_params, module.check_trials, module.score, tuple(module.LEVEL_PARAMS))
+    return Scorer(module.check_params, module.check_trials, _with_params(module.score), tuple(module.LEVEL_PARAMS))
 
 
 SCORERS: dict[tuple[str, int], Scorer] = {
@@ -34,6 +40,8 @@ SCORERS: dict[tuple[str, int], Scorer] = {
     ("sustained-attention", 1): _from(sustained_attention),
     ("task-switching", 1): _from(task_switching),
     ("visual-search", 1): _from(visual_search),
+    ("memory-grid", 1): Scorer(recall.check_memory_grid_params, recall.check_trials, recall.score, recall.LEVELS),
+    ("sequence-recall", 1): Scorer(recall.check_sequence_recall_params, recall.check_trials, recall.score, recall.LEVELS),
 }
 
 FLOAT_TOLERANCE = 1e-9
@@ -58,7 +66,7 @@ def verify(exercise: str, version: int, payload: dict) -> Verification:
     scorer = SCORERS.get((exercise, version))
     if scorer is None:
         return Verification("unverified", None, [f"Server nema port bodovanja za {exercise} v{version}."])
-    out = scorer.score(payload["trials"])
+    out = scorer.score(payload["trials"], payload["difficulty"]["params"])
     notes: list[str] = []
     client = payload["metrics"]
     for key, value in out["metrics"].items():

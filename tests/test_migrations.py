@@ -2,6 +2,7 @@ import pytest
 from django.core.management import call_command
 
 from apps.exercises.models import ExerciseDefinition, ExerciseTaskVersion
+from apps.exercises.scoring import SCORERS
 
 pytestmark = pytest.mark.django_db
 
@@ -13,7 +14,9 @@ def test_no_missing_migrations():
 def test_seeded_reference_data_matches_frontend():
     assert ExerciseDefinition.objects.count() == 12
     assert ExerciseTaskVersion.objects.filter(version=1).count() == 12
-    assert list(ExerciseTaskVersion.objects.filter(server_scoring=True).values_list("exercise_id", flat=True).order_by("exercise_id")) == ["flanker", "go-no-go", "n-back", "stroop", "sustained-attention", "task-switching", "visual-search"]
+    # The flag shown in the catalogue must say exactly which exercises have a registered server scorer.
+    flagged = set(ExerciseTaskVersion.objects.filter(server_scoring=True).values_list("exercise_id", "version"))
+    assert flagged == set(SCORERS)
     assert ExerciseDefinition.objects.get(pk="rule-shift").levels == ["beginner", "intermediate", "advanced"]
 
 

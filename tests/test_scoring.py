@@ -28,22 +28,28 @@ def test_every_ported_scorer_has_fixtures_and_vice_versa():
 @pytest.mark.parametrize("exercise,r", CASES, ids=[f"{r['configKey']}#{r['seed']}#{i}" for i, (_, r) in enumerate(CASES)])
 def test_matches_frontend_exactly(exercise, r):
     scorer = SCORERS[(exercise, r["taskVersion"])]
-    out = scorer.score(r["trials"])
+    out = scorer.score(r["trials"], r["difficulty"]["params"])
     assert out["metrics"] == r["metrics"]
     assert out["primaryMetric"] == r["primaryMetric"]
-    assert out["medianRtMs"] == r["medianRtMs"]
+    assert out["medianRtMs"] == r.get("medianRtMs")
     d = r["difficulty"]
     assert scorer.check_params(d["level"], d["params"], d["options"], r.get("variant")) == []
     assert scorer.check_trials(r["trials"], d["params"]) == []
     assert verify(exercise, r["taskVersion"], r).status == "verified"
 
 
+# Span tasks record whole sequences: no single-key anticipations and never an empty answer.
+# Untimed tasks (no response window) always record a response.
+NO_ANTICIPATION = {"memory-grid", "sequence-recall"}
+NO_OMISSION = {"memory-grid", "sequence-recall", "symbol-matching", "rule-shift"}
+
+
 @pytest.mark.parametrize("exercise", sorted(GOLDEN))
 def test_fixtures_cover_the_edge_cases(exercise):
     rs = GOLDEN[exercise]
     trials = [t for r in rs for t in r["trials"]]
-    assert any(t.get("anticipation") for t in trials)
-    assert any(t["response"] is None for t in trials)
+    assert any(t.get("anticipation") for t in trials) != (exercise in NO_ANTICIPATION)
+    assert any(t["response"] is None for t in trials) != (exercise in NO_OMISSION)
     assert any(t["outcome"] in ("incorrect", "miss", "false-alarm") for t in trials)  # errors of either response mode
     assert {r["difficulty"]["level"] for r in rs} == set(SCORERS[(exercise, 1)].levels)
 
