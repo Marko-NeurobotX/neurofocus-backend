@@ -60,10 +60,13 @@ class Profile(models.Model):
     goals = models.JSONField(default=list, blank=True)
     onboarded_at = models.DateTimeField(null=True, blank=True)
     timezone = models.CharField(max_length=64, default="Europe/Podgorica", help_text="IANA zona za grupisanje po danima.")
+    # Denormalised current state of research consent. Written only by apps.accounts.consent;
+    # the authoritative record is the ConsentEvent history. Valid only for the current ConsentDocument.
     research_consent = models.BooleanField(
-        "saglasnost za istraživanje", default=False, help_text="Korisnik je pristao da se njegovi anonimizovani rezultati koriste u istraživanju."
+        "saglasnost za istraživanje", default=False, help_text="Postavlja se isključivo kroz pristanak korisnika (vidi istoriju pristanka)."
     )
     research_consent_at = models.DateTimeField(null=True, blank=True)
+    research_consent_version = models.CharField("verzija pristanka", max_length=32, blank=True, default="")
     staff_note = models.TextField(
         "interna bilješka", blank=True, help_text="Vidljivo samo osoblju s dozvolom 'view_sensitive_notes'. Nikad se ne vraća kroz API."
     )
@@ -98,3 +101,46 @@ class Preferences(models.Model):
     class Meta:
         verbose_name = "podešavanja"
         verbose_name_plural = "podešavanja"
+
+
+class ConsentDocument(models.Model):
+    """One version of the research-consent text. Exactly one version is current."""
+
+    version = models.CharField("verzija", max_length=32, primary_key=True)
+    title = models.CharField("naslov", max_length=200)
+    body = models.TextField("tekst")
+    published_at = models.DateTimeField("objavljeno", default=timezone.now)
+    is_current = models.BooleanField("trenutna verzija", default=False)
+
+    class Meta:
+        verbose_name = "verzija pristanka"
+        verbose_name_plural = "verzije pristanka"
+        ordering = ["-published_at"]
+        constraints = [models.UniqueConstraint(fields=["is_current"], condition=models.Q(is_current=True), name="one_current_consent_document")]
+
+    def __str__(self) -> str:
+        return self.version
+
+
+class ConsentEvent(models.Model):
+    """Append-only history of research-consent decisions. Never edited or deleted (except with the account)."""
+
+    GRANTED = "granted"
+    WITHDRAWN = "withdrawn"
+    LEGACY = "legacy_unconfirmed"
+    ACTIONS = [(GRANTED, "Pristanak dat"), (WITHDRAWN, "Pristanak povučen"), (LEGACY, "Stara oznaka, nije potvrđena")]
+    SOURCES = [("app", "Aplikacija"), ("admin", "Administracija"), ("migration", "Migracija")]
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="consent_events")
+    document = models.ForeignKey(ConsentDocument, on_delete=models.PROTECT, null=True, blank=True, related_name="events")
+    action = models.CharField("radnja", max_length=24, choices=ACTIONS)
+    at = models.DateTimeField("vrijeme", default=timezone.now, db_index=True)
+    source = models.CharField("izvor", max_length=12, choices=SOURCES, default="app")
+
+    class Meta:
+        verbose_name = "događaj pristanka"
+        verbose_name_plural = "istorija pristanka"
+        ordering = ["-at", "-id"]
+
+    def __str__(self) -> str:
+        return f"{self.get_action_display()} · {self.document_id or '—'}"

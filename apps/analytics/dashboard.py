@@ -12,6 +12,7 @@ from django.db.models import Count, Q, Sum
 from django.db.models.functions import TruncDate
 from django.utils import timezone
 
+from apps.accounts.consent import consenting_users_filter
 from apps.exercises.models import ExerciseResult, ProgramRun, ValidationStatus
 
 from .models import DistractionEvent, FocusSession
@@ -86,7 +87,7 @@ def admin_stats(days: int, now: datetime | None = None) -> dict:
             "total": users.count(),
             "new": users.filter(date_joined__gte=since).count(),
             "active": len(active_ids),
-            "consenting": users.filter(profile__research_consent=True).count(),
+            "consenting": users.filter(**consenting_users_filter()).count(),
         },
         "results": {
             "total": results.count(),

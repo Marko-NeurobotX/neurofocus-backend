@@ -16,5 +16,7 @@ def participant(user_id) -> str:
 
 
 def consenting(queryset, user_field: str = "user"):
-    """Restricts a queryset to rows whose user consented to research use."""
-    return queryset.filter(**{f"{user_field}__profile__research_consent": True})
+    """Restricts a queryset to rows whose user currently holds valid consent for the current consent version."""
+    from apps.accounts.consent import consenting_users_filter
+
+    return queryset.filter(**consenting_users_filter(f"{user_field}__"))

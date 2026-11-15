@@ -4,6 +4,8 @@ import uuid
 from datetime import timedelta
 
 import pytest
+
+from apps.accounts import consent
 from django.test import Client
 from django.contrib.auth.models import Group
 from django.utils import timezone
@@ -160,8 +162,7 @@ class TestResearchExports:
         return c
 
     def test_focus_and_distraction_exports_are_consent_restricted_and_pseudonymous(self, make_user, user, other):
-        user.profile.research_consent = True
-        user.profile.save()
+        consent.grant(user, consent.current_document().version)
         mine, theirs = focus(user), focus(other)
         mine.goal = "privatni cilj"
         mine.save()

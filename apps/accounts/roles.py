@@ -17,6 +17,9 @@ ROLES = {
         "exercises.view_programrun",
         "analytics.view_focussession",
         "analytics.view_distractionevent",
+        # The consent texts (read-only). Who is eligible shows as the "valid consent" filter on results;
+        # researchers still cannot open profiles (names, goals) or consent histories.
+        "accounts.view_consentdocument",
     ],
     "Podrška": [
         "accounts.view_user",
@@ -25,6 +28,10 @@ ROLES = {
         "accounts.view_preferences",
     ],
 }
+
+
+# Permissions removed from a role in a later version are taken away again on migrate.
+REVOKED = {"Istraživač": ["accounts.view_consentevent", "accounts.view_profile"]}
 
 
 def ensure_roles(**kwargs):
@@ -39,3 +46,6 @@ def ensure_roles(**kwargs):
             if perm:
                 objs.append(perm)
         group.permissions.add(*objs)
+        for p in REVOKED.get(name, []):
+            app, codename = p.split(".")
+            group.permissions.remove(*Permission.objects.filter(content_type__app_label=app, codename=codename))

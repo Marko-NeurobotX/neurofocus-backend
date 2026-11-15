@@ -13,7 +13,10 @@ from rest_framework.views import APIView
 
 from .export import export_user_data, user_state
 from .schema import ERROR_RESPONSES
+from drf_spectacular.types import OpenApiTypes
+
 from .serializers import (
+    ConsentDecisionSerializer,
     DeleteAccountSerializer,
     LoginSerializer,
     MeSerializer,
@@ -200,3 +203,48 @@ class StateView(APIView):
     )
     def get(self, request):
         return Response(user_state(request.user))
+
+
+def consent_payload(user) -> dict:
+    from .consent import current_document, status
+    from .serializers import ConsentDocumentSerializer, ConsentEventSerializer
+
+    document = current_document()
+    return {
+        "current": ConsentDocumentSerializer(document).data if document else None,
+        "status": status(user),
+        "history": ConsentEventSerializer(user.consent_events.order_by("-at", "-id")[:50], many=True).data,
+    }
+
+
+class ConsentView(APIView):
+    @extend_schema(
+        tags=["me"],
+        summary="Pristanak za istraživanje",
+        description="The current consent text and version, this user's consent status, and the history of their decisions. Using the app never depends on it.",
+        responses={200: OpenApiTypes.OBJECT, **ERROR_RESPONSES},
+    )
+    def get(self, request):
+        return Response(consent_payload(request.user))
+
+    @extend_schema(
+        tags=["me"],
+        summary="Daj ili povuci pristanak",
+        description="Opt-in requires the version the user read; it must be the current one (409 otherwise). Withdrawal is always accepted. Every decision is recorded.",
+        request=ConsentDecisionSerializer,
+        responses={200: OpenApiTypes.OBJECT, **ERROR_RESPONSES},
+    )
+    def post(self, request):
+        from .consent import ConsentError, grant, withdraw
+        from .errors import Conflict
+
+        ser = ConsentDecisionSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        if ser.validated_data["granted"]:
+            try:
+                grant(request.user, ser.validated_data["version"])
+            except ConsentError as e:
+                raise Conflict(str(e))
+        elif request.user.profile.research_consent:
+            withdraw(request.user)
+        return Response(consent_payload(request.user))

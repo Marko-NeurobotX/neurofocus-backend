@@ -3,6 +3,7 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils import timezone
 from rest_framework import serializers
 
+from . import consent
 from .models import Preferences, Profile
 
 User = get_user_model()
@@ -14,7 +15,11 @@ class ProfileSerializer(serializers.ModelSerializer):
 
     onboardedAt = serializers.DateTimeField(source="onboarded_at", allow_null=True, required=False)
     goals = serializers.ListField(child=serializers.ChoiceField(choices=GOALS), max_length=len(GOALS), required=False)
-    researchConsent = serializers.BooleanField(source="research_consent", required=False)
+    researchConsent = serializers.BooleanField(
+        source="research_consent",
+        required=False,
+        help_text="Read: valid consent for the current consent version. Write (kept for compatibility): true = consent to the current version, false = withdraw. Prefer /me/consent/.",
+    )
 
     class Meta:
         model = Profile
@@ -27,9 +32,22 @@ class ProfileSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Unknown IANA timezone.")
         return v
 
+    def to_representation(self, instance):
+        d = super().to_representation(instance)
+        d["researchConsent"] = consent.is_valid(instance)
+        return d
+
     def update(self, instance, data):
-        if "research_consent" in data and data["research_consent"] != instance.research_consent:
-            instance.research_consent_at = timezone.now() if data["research_consent"] else None
+        if "research_consent" in data:
+            wanted = data.pop("research_consent")
+            if wanted and not consent.is_valid(instance):
+                document = consent.current_document()
+                if document is None:
+                    raise serializers.ValidationError({"researchConsent": "Trenutno nema objavljenog teksta pristanka."})
+                consent.grant(instance.user, document.version)
+            elif not wanted and instance.research_consent:
+                consent.withdraw(instance.user)
+            instance.refresh_from_db()
         if "goals" in data:
             data["goals"] = list(dict.fromkeys(data["goals"]))
         return super().update(instance, data)
@@ -116,3 +134,27 @@ class PasswordChangeSerializer(serializers.Serializer):
 
 class DeleteAccountSerializer(serializers.Serializer):
     password = serializers.CharField(write_only=True)
+
+
+class ConsentDocumentSerializer(serializers.Serializer):
+    version = serializers.CharField()
+    title = serializers.CharField()
+    body = serializers.CharField()
+    publishedAt = serializers.DateTimeField(source="published_at")
+
+
+class ConsentEventSerializer(serializers.Serializer):
+    action = serializers.CharField()
+    version = serializers.CharField(source="document_id", allow_null=True)
+    at = serializers.DateTimeField()
+    source = serializers.CharField()
+
+
+class ConsentDecisionSerializer(serializers.Serializer):
+    granted = serializers.BooleanField(help_text="true = I consent to this version; false = withdraw.")
+    version = serializers.CharField(required=False, help_text="Required when granted: the version the user read (must be current).")
+
+    def validate(self, data):
+        if data["granted"] and not data.get("version"):
+            raise serializers.ValidationError({"version": "Pristanak se daje za određenu verziju teksta."})
+        return data

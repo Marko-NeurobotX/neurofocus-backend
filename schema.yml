@@ -2169,6 +2169,191 @@ paths:
                       message: Request was throttled. Expected available in 42 seconds.
                   summary: throttled
           description: Previše zahtjeva
+  /api/v1/me/consent/:
+    get:
+      operationId: me_consent_retrieve
+      description: The current consent text and version, this user's consent status,
+        and the history of their decisions. Using the app never depends on it.
+      summary: Pristanak za istraživanje
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+    post:
+      operationId: me_consent_create
+      description: Opt-in requires the version the user read; it must be the current
+        one (409 otherwise). Withdrawal is always accepted. Every decision is recorded.
+      summary: Daj ili povuci pristanak
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsentDecisionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ConsentDecisionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ConsentDecisionRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
   /api/v1/me/data/:
     delete:
       operationId: me_data_destroy
@@ -2773,6 +2958,19 @@ components:
         * `throttled` - throttled
         * `too_large` - too_large
         * `error` - error
+    ConsentDecisionRequest:
+      type: object
+      properties:
+        granted:
+          type: boolean
+          description: true = I consent to this version; false = withdraw.
+        version:
+          type: string
+          minLength: 1
+          description: 'Required when granted: the version the user read (must be
+            current).'
+      required:
+      - granted
     ContextRequest:
       type: object
       properties:
@@ -3646,6 +3844,9 @@ components:
           maxLength: 64
         researchConsent:
           type: boolean
+          description: 'Read: valid consent for the current consent version. Write
+            (kept for compatibility): true = consent to the current version, false
+            = withdraw. Prefer /me/consent/.'
     Preferences:
       type: object
       properties:
@@ -3690,6 +3891,9 @@ components:
           maxLength: 64
         researchConsent:
           type: boolean
+          description: 'Read: valid consent for the current consent version. Write
+            (kept for compatibility): true = consent to the current version, false
+            = withdraw. Prefer /me/consent/.'
     ProgramIdEnum:
       enum:
       - daily-focus

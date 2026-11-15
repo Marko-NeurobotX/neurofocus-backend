@@ -5,12 +5,13 @@ from django.http import StreamingHttpResponse
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.contrib.filters.admin import (
     AutocompleteSelectFilter,
-    BooleanRadioFilter,
     ChoicesDropdownFilter,
     RangeDateTimeFilter,
     RelatedDropdownFilter,
 )
 from unfold.decorators import action, display
+
+from apps.accounts.admin_filters import ValidConsentFilter
 
 from .research import consenting, participant
 from .models import (
@@ -98,7 +99,7 @@ class ExerciseResultAdmin(ModelAdmin):
         ("level", ChoicesDropdownFilter),
         "task_version",
         ("validation_status", ChoicesDropdownFilter),
-        ("user__profile__research_consent", BooleanRadioFilter),
+        ValidConsentFilter,
         ("completed_at", RangeDateTimeFilter),
     ]
     list_filter_submit = True

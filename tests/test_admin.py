@@ -1,6 +1,8 @@
 import uuid
 
 import pytest
+
+from apps.accounts import consent
 from django.contrib.auth.models import Group, Permission
 from django.test import Client
 
@@ -82,8 +84,7 @@ def test_csv_export_requires_permission_and_consent(make_user, user, stored):
     assert r["X-Excluded-Without-Consent"] == "1"
     assert len(b"".join(r.streaming_content).decode().strip().splitlines()) == 1  # header only
 
-    user.profile.research_consent = True
-    user.profile.save()
+    consent.grant(user, consent.current_document().version)
     r = staff(make_user, "Istraživač").post("/admin/exercises/exerciseresult/", data)
     rows = b"".join(r.streaming_content).decode().strip().splitlines()
     assert rows[0].startswith("participant,result_id,exercise") and len(rows) == 2

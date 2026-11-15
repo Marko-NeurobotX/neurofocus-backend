@@ -14,4 +14,5 @@ urlpatterns = [
     path("me/preferences/", views.PreferencesView.as_view(), name="me-preferences"),
     path("me/export/", views.ExportView.as_view(), name="me-export"),
     path("me/state/", views.StateView.as_view(), name="me-state"),
+    path("me/consent/", views.ConsentView.as_view(), name="me-consent"),
 ]
