@@ -14,5 +14,7 @@ urlpatterns = [
     path("analytics/focus/", views.FocusAnalyticsView.as_view(), name="analytics-focus"),
     path("analytics/distractions/", views.DistractionAnalyticsView.as_view(), name="analytics-distractions"),
     path("analytics/programs/", views.ProgramAnalyticsView.as_view(), name="analytics-programs"),
+    path("analytics/activity/", views.ActivityView.as_view(), name="analytics-activity"),
+    path("analytics/overview/", views.OverviewView.as_view(), name="analytics-overview"),
     *router.urls,
 ]

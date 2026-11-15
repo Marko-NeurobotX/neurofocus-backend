@@ -4,12 +4,15 @@ from django.contrib import admin
 from django.http import StreamingHttpResponse
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.contrib.filters.admin import (
+    AutocompleteSelectFilter,
+    BooleanRadioFilter,
+    ChoicesDropdownFilter,
     RangeDateTimeFilter,
     RelatedDropdownFilter,
-    ChoicesDropdownFilter,
 )
 from unfold.decorators import action, display
 
+from .research import consenting, participant
 from .models import (
     ExerciseConfiguration,
     ExerciseDefinition,
@@ -26,7 +29,8 @@ class Echo:
         return value
 
 
-def csv_response(filename: str, header: list[str], rows):
+def csv_response(filename: str, header: list[str], rows, excluded: int = 0):
+    """Streams a CSV. `excluded` = selected records left out because their user gave no research consent."""
     writer = csv.writer(Echo())
 
     def stream():
@@ -36,6 +40,7 @@ def csv_response(filename: str, header: list[str], rows):
 
     response = StreamingHttpResponse(stream(), content_type="text/csv; charset=utf-8")
     response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    response["X-Excluded-Without-Consent"] = str(excluded)
     return response
 
 
@@ -88,10 +93,12 @@ class TrialInline(TabularInline):
 class ExerciseResultAdmin(ModelAdmin):
     list_display = ["completed_at", "user", "exercise", "level", "task_version", "primary", "accuracy_pct", "median_rt_ms", "trial_count", "status_badge"]
     list_filter = [
+        ("user", AutocompleteSelectFilter),
         ("exercise", RelatedDropdownFilter),
         ("level", ChoicesDropdownFilter),
         "task_version",
         ("validation_status", ChoicesDropdownFilter),
+        ("user__profile__research_consent", BooleanRadioFilter),
         ("completed_at", RangeDateTimeFilter),
     ]
     list_filter_submit = True
@@ -145,29 +152,33 @@ class ExerciseResultAdmin(ModelAdmin):
     def status_badge(self, obj):
         return obj.validation_status, obj.get_validation_status_display()
 
-    @action(description="Izvezi rezultate (CSV)", permissions=["export"])
+    @action(description="Izvezi rezultate za istraživanje (CSV, samo uz pristanak)", permissions=["export"])
     def export_results_csv(self, request, queryset):
-        header = ["id", "user_id", "exercise", "task_version", "config_key", "level", "variant", "session_id", "started_at", "completed_at",
-                  "duration_ms", "interruptions", "trial_count", "primary_metric", "primary_value", "accuracy", "median_rt_ms", "validation_status"]
+        rows_qs = consenting(queryset).select_related("exercise")
+        header = ["participant", "result_id", "exercise", "task_version", "config_key", "level", "variant", "session_id", "started_at",
+                  "completed_at", "duration_ms", "interruptions", "trial_count", "primary_metric", "primary_value", "accuracy",
+                  "median_rt_ms", "validation_status"]
         rows = (
-            [r.id, r.user_id, r.exercise_id, r.task_version, r.config_key, r.level, r.variant, r.session_id, r.started_at.isoformat(),
-             r.completed_at.isoformat(), r.duration_ms, r.interruptions, r.trial_count, r.primary_metric, r.primary_value, r.accuracy,
-             r.median_rt_ms, r.validation_status]
-            for r in queryset.iterator()
+            [participant(r.user_id), r.id, r.exercise_id, r.task_version, r.config_key, r.level, r.variant, r.session_id,
+             r.started_at.isoformat(), r.completed_at.isoformat(), r.duration_ms, r.interruptions, r.trial_count, r.primary_metric,
+             r.primary_value, r.accuracy, r.median_rt_ms, r.validation_status]
+            for r in rows_qs.iterator()
         )
-        return csv_response("neurofocus-rezultati.csv", header, rows)
+        return csv_response("neurofocus-rezultati-istrazivanje.csv", header, rows, excluded=queryset.count() - rows_qs.count())
 
-    @action(description="Izvezi pokušaje (CSV)", permissions=["export_trials"])
+    @action(description="Izvezi pokušaje za istraživanje (CSV, samo uz pristanak)", permissions=["export_trials"])
     def export_trials_csv(self, request, queryset):
-        trials = ExerciseTrial.objects.filter(result__in=queryset).select_related("result").order_by("result_id", "index")
-        header = ["result_id", "user_id", "exercise", "task_version", "config_key", "index", "block", "condition", "stimulus", "response_mode",
-                  "scored", "expected", "response", "correct", "rt_ms", "outcome", "anticipation", "level", "input"]
+        allowed = consenting(queryset)
+        trials = ExerciseTrial.objects.filter(result__in=allowed).select_related("result").order_by("result_id", "index")
+        header = ["participant", "result_id", "exercise", "task_version", "config_key", "index", "block", "condition", "stimulus",
+                  "response_mode", "scored", "expected", "response", "correct", "rt_ms", "outcome", "anticipation", "level", "input"]
         rows = (
-            [t.result_id, t.result.user_id, t.result.exercise_id, t.result.task_version, t.result.config_key, t.index, t.block, t.condition,
-             t.stimulus, t.response_mode, t.scored, t.expected, t.response, t.correct, t.rt_ms, t.outcome, t.anticipation, t.level, t.input]
+            [participant(t.result.user_id), t.result_id, t.result.exercise_id, t.result.task_version, t.result.config_key, t.index,
+             t.block, t.condition, t.stimulus, t.response_mode, t.scored, t.expected, t.response, t.correct, t.rt_ms, t.outcome,
+             t.anticipation, t.level, t.input]
             for t in trials.iterator()
         )
-        return csv_response("neurofocus-pokusaji.csv", header, rows)
+        return csv_response("neurofocus-pokusaji-istrazivanje.csv", header, rows, excluded=queryset.count() - allowed.count())
 
     def has_export_permission(self, request):
         return request.user.has_perm("exercises.export_results")

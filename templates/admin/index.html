@@ -7,40 +7,81 @@
 {% block content %}
 {% component "unfold/components/container.html" %}
   <div class="flex flex-col gap-6">
-    <p class="text-subtle text-sm">Pregled sačuvanih zapisa. Brojevi su prebrojani zapisi, ne ocjene sposobnosti. Ovo nije medicinski alat.</p>
+    <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <p class="text-subtle text-sm">Pregled sačuvanih zapisa. Brojevi su prebrojani zapisi i jednostavni udjeli, ne ocjene sposobnosti. Ovo nije medicinski alat.</p>
+      <nav aria-label="Period" class="flex gap-1 rounded-default border border-base-200 p-1 dark:border-base-800">
+        {% for r in ranges %}
+          <a href="?range={{ r.days }}" data-range="{{ r.days }}" {% if r.active %}aria-current="page"{% endif %}
+             class="rounded-default px-3 py-1 text-sm {% if r.active %}bg-primary-600 text-white{% else %}text-subtle hover:text-important{% endif %}">{{ r.days }} dana</a>
+        {% endfor %}
+      </nav>
+    </div>
 
     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       {% for k in kpis %}
         {% component "unfold/components/card.html" with title=k.title footer=k.footer %}
-          <div class="text-3xl font-semibold text-important">{{ k.value }}</div>
+          <div class="text-3xl font-semibold text-important" data-kpi="{{ forloop.counter }}">{{ k.value }}</div>
         {% endcomponent %}
       {% endfor %}
     </div>
 
     <div class="grid gap-4 xl:grid-cols-3">
       <div class="xl:col-span-2">
-        {% component "unfold/components/card.html" with title="Aktivnost, posljednjih 14 dana" %}
-          {% component "unfold/components/chart/bar.html" with data=activity_chart height=280 %}{% endcomponent %}
+        {% component "unfold/components/card.html" with title="Aktivnost po danima" description=range_days|stringformat:"d"|add:" dana · rezultati vježbi i fokus sesije" %}
+          <div style="height: 300px">
+            {% component "unfold/components/chart/bar.html" with data=activity_chart options=activity_options height=300 %}{% endcomponent %}
+          </div>
         {% endcomponent %}
       </div>
-      {% component "unfold/components/card.html" with title="Provjera rezultata" description="Nezavisno bodovanje na serveru" %}
+      {% component "unfold/components/card.html" with title="Provjera rezultata" description="Tehnička provjera bodovanja na serveru" %}
         <ul class="flex flex-col gap-3">
           {% for v in validation %}
             <li class="flex justify-between"><span>{{ v.label }}</span><span class="font-semibold text-important">{{ v.value }}</span></li>
           {% endfor %}
         </ul>
-        <p class="text-subtle text-xs mt-4">„Nije nezavisno provjereno“ znači da za tu vježbu server još nema port bodovanja; čuvaju se klijentske metrike.</p>
+        <p class="text-subtle text-xs mt-4">„Nije nezavisno provjereno“ znači da server za tu vježbu još nema port bodovanja i čuva klijentske metrike. To ne znači da je rezultat neispravan.</p>
       {% endcomponent %}
     </div>
 
+    <div class="grid gap-4 xl:grid-cols-3">
+      <div class="xl:col-span-2">
+        {% component "unfold/components/card.html" with title="Rezultati po vježbi" description=range_days|stringformat:"d"|add:" dana" %}
+          {% if exercise_table.rows %}
+            <div style="height: {{ exercise_chart_height }}px">
+              {% component "unfold/components/chart/bar.html" with data=exercise_chart options=exercise_options height=exercise_chart_height %}{% endcomponent %}
+            </div>
+            <p class="text-subtle text-sm mt-3">Najčešće korišćena: <span class="font-semibold text-important">{{ most_used }}</span></p>
+          {% else %}
+            <p class="text-subtle text-sm">U ovom periodu nema rezultata.</p>
+          {% endif %}
+        {% endcomponent %}
+      </div>
+      <div class="flex flex-col gap-4">
+        {% component "unfold/components/card.html" with title="Fokus sesije" description=range_days|stringformat:"d"|add:" dana" %}
+          <ul class="flex flex-col gap-2">
+            {% for label, value in focus_stats %}
+              <li class="flex justify-between"><span>{{ label }}</span><span class="font-semibold text-important">{{ value }}</span></li>
+            {% endfor %}
+          </ul>
+        {% endcomponent %}
+        {% component "unfold/components/card.html" with title="Programi vježbanja" description="Započeti u periodu" %}
+          <ul class="flex flex-col gap-2">
+            {% for label, value in program_stats %}
+              <li class="flex justify-between"><span>{{ label }}</span><span class="font-semibold text-important">{{ value }}</span></li>
+            {% endfor %}
+          </ul>
+        {% endcomponent %}
+      </div>
+    </div>
+
     <div class="grid gap-4 xl:grid-cols-2">
-      {% component "unfold/components/card.html" with title="Rezultati po vježbi" %}
+      {% component "unfold/components/card.html" with title="Rezultati po vježbi (tabela)" %}
         {% component "unfold/components/table.html" with table=exercise_table card_included=1 %}{% endcomponent %}
       {% endcomponent %}
-      {% component "unfold/components/card.html" with title="Nedavne registracije" description=consenting|stringformat:"d"|add:" s pristankom za istraživanje" %}
+      {% component "unfold/components/card.html" with title="Nedavne registracije" description=consenting|stringformat:"d"|add:" korisnika s pristankom za istraživanje" %}
         <ul class="flex flex-col divide-y divide-base-200 dark:divide-base-800">
           {% for u in recent_users %}
-            <li class="flex justify-between py-2"><span>{{ u.0 }}</span><span class="text-subtle">{{ u.1 }}</span></li>
+            <li class="flex justify-between gap-3 py-2"><span class="truncate">{{ u.0 }}</span><span class="text-subtle shrink-0">{{ u.1 }}</span></li>
           {% empty %}
             <li class="py-2 text-subtle">Još nema korisnika.</li>
           {% endfor %}

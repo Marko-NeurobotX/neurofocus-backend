@@ -73,13 +73,21 @@ def test_result_list_filters(make_user, stored):
         assert c.get(f"/admin/exercises/exerciseresult/{q}").status_code == 200
 
 
-def test_csv_export_requires_permission(make_user, stored):
+def test_csv_export_requires_permission_and_consent(make_user, user, stored):
     data = {"action": "export_results_csv", "_selected_action": [str(stored.pk)]}
+
+    # Without recorded research consent nothing is exported, and the response says how much was left out.
     r = staff(make_user, "Istraživač").post("/admin/exercises/exerciseresult/", data)
     assert r.status_code == 200 and r["Content-Type"].startswith("text/csv")
+    assert r["X-Excluded-Without-Consent"] == "1"
+    assert len(b"".join(r.streaming_content).decode().strip().splitlines()) == 1  # header only
+
+    user.profile.research_consent = True
+    user.profile.save()
+    r = staff(make_user, "Istraživač").post("/admin/exercises/exerciseresult/", data)
     rows = b"".join(r.streaming_content).decode().strip().splitlines()
-    assert rows[0].startswith("id,user_id,exercise") and len(rows) == 2
-    assert "@" not in rows[1]  # pseudonymous: user id, not email
+    assert rows[0].startswith("participant,result_id,exercise") and len(rows) == 2
+    assert rows[1].startswith("p-") and "@" not in rows[1] and str(user.pk) not in rows[1]  # pseudonymous
 
     trials = staff(make_user, "Istraživač").post("/admin/exercises/exerciseresult/", {**data, "action": "export_trials_csv"})
     assert len(b"".join(trials.streaming_content).decode().strip().splitlines()) == 25

@@ -6,6 +6,107 @@ info:
     cookies; unsafe methods require the X-CSRFToken header. JSON field names follow
     the frontend contracts (camelCase, src/domain/types.ts).
 paths:
+  /api/v1/analytics/activity/:
+    get:
+      operationId: analytics_activity_retrieve
+      description: Exercise results, focus sessions and distraction logs per day (7d,
+        month) or ISO week (week), in the user's timezone. Counts only.
+      summary: Učestalost aktivnosti
+      parameters:
+      - in: query
+        name: range
+        schema:
+          type: string
+          enum:
+          - 7d
+          - month
+          - week
+      - in: query
+        name: tz
+        schema:
+          type: string
+        description: IANA timezone for day buckets; defaults to profile.timezone
+      tags:
+      - analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
   /api/v1/analytics/distractions/:
     get:
       operationId: analytics_distractions_retrieve
@@ -209,6 +310,99 @@ paths:
           - month
           - week
         description: 7 days, 30 days, or 12 ISO weeks
+      - in: query
+        name: tz
+        schema:
+          type: string
+        description: IANA timezone for day buckets; defaults to profile.timezone
+      tags:
+      - analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/analytics/overview/:
+    get:
+      operationId: analytics_overview_retrieve
+      description: Summary, this week's totals, programme progress, the last 7 days
+        of Digital Balance and the 5 latest results (no trials), in one request.
+      summary: Pregled za početnu stranu
+      parameters:
       - in: query
         name: tz
         schema:
@@ -2293,6 +2487,24 @@ paths:
                       message: Request was throttled. Expected available in 42 seconds.
                   summary: throttled
           description: Previše zahtjeva
+  /api/v1/me/state/:
+    get:
+      operationId: me_state_retrieve
+      description: 'What the app loads on start: profile, preferences, focus sessions,
+        distractions, programme runs and results with `trialCount` but without trials.
+        Use me/export/ for a complete download.'
+      summary: Radna kopija naloga (bez pokušaja)
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/State'
+          description: ''
   /api/v1/program-runs/:
     get:
       operationId: program_runs_list
@@ -3608,6 +3820,21 @@ components:
         * `choice` - choice
         * `detection` - detection
         * `recall` - recall
+    State:
+      type: object
+      properties:
+        trialsIncluded:
+          type: boolean
+        account:
+          type: object
+          additionalProperties: {}
+        data:
+          type: object
+          additionalProperties: {}
+      required:
+      - account
+      - data
+      - trialsIncluded
     StatusEnum:
       enum:
       - completed

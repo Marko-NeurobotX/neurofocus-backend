@@ -11,7 +11,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
-from .export import export_user_data
+from .export import export_user_data, user_state
 from .schema import ERROR_RESPONSES
 from .serializers import (
     DeleteAccountSerializer,
@@ -189,3 +189,14 @@ class ExportView(APIView):
         response = Response(export_user_data(request.user))
         response["Content-Disposition"] = 'attachment; filename="neurofocus-izvoz.json"'
         return response
+
+
+class StateView(APIView):
+    @extend_schema(
+        tags=["me"],
+        summary="Radna kopija naloga (bez pokušaja)",
+        description="What the app loads on start: profile, preferences, focus sessions, distractions, programme runs and results with `trialCount` but without trials. Use me/export/ for a complete download.",
+        responses={200: inline_serializer("State", fields={"trialsIncluded": serializers.BooleanField(), "account": serializers.DictField(), "data": serializers.DictField()})},
+    )
+    def get(self, request):
+        return Response(user_state(request.user))

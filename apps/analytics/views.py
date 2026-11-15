@@ -180,3 +180,30 @@ class ProgramAnalyticsView(APIView):
     @extend_schema(tags=["analytics"], summary="Napredak kroz programe", responses={200: OpenApiTypes.OBJECT, **ERROR_RESPONSES})
     def get(self, request):
         return Response(services.programs(request.user))
+
+
+class ActivityView(APIView):
+    @extend_schema(
+        tags=["analytics"],
+        summary="Učestalost aktivnosti",
+        description="Exercise results, focus sessions and distraction logs per day (7d, month) or ISO week (week), in the user's timezone. Counts only.",
+        parameters=[TZ, OpenApiParameter("range", str, enum=["7d", "month", "week"])],
+        responses={200: OpenApiTypes.OBJECT, **ERROR_RESPONSES},
+    )
+    def get(self, request):
+        r = request.query_params.get("range", "7d")
+        if r not in ("7d", "month", "week"):
+            raise serializers.ValidationError({"range": "one of 7d, month, week."})
+        return Response(services.activity(request.user, services.zone(request.query_params.get("tz"), request.user), r))
+
+
+class OverviewView(APIView):
+    @extend_schema(
+        tags=["analytics"],
+        summary="Pregled za početnu stranu",
+        description="Summary, this week's totals, programme progress, the last 7 days of Digital Balance and the 5 latest results (no trials), in one request.",
+        parameters=[TZ],
+        responses={200: OpenApiTypes.OBJECT, **ERROR_RESPONSES},
+    )
+    def get(self, request):
+        return Response(services.overview(request.user, services.zone(request.query_params.get("tz"), request.user)))

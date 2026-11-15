@@ -18,6 +18,7 @@ from .models import TRIGGER_ORIGIN, DistractionEvent, FocusSession
 
 # Direction of "better" per primary metric. Unknown metrics get no direction.
 LOWER_IS_BETTER = {"interference", "medianRt", "switchCost", "flankerEffect", "rtSd", "commissionErrors", "errors", "setSize"}
+MIN_COMPARABLE = 2
 HIGHER_IS_BETTER = {"accuracy", "dprime", "span", "maxN", "itemsCompleted", "correctPerMinute", "maxSpan", "itemAccuracy"}
 
 
@@ -115,6 +116,7 @@ def exercise_overview(user, exercise_id: str) -> dict:
                 "primaryMetric": metric,
                 "direction": d,
                 "count": len(rs),
+                "comparable": len(rs) >= MIN_COMPARABLE,
                 "latest": _point(rs[-1]),
                 "previous": _point(rs[-2]) if len(rs) > 1 else None,
                 "best": best,
@@ -133,8 +135,14 @@ def trend(user, config_key: str, task_version: int, limit: int = 100) -> dict:
     return {
         "configKey": config_key,
         "taskVersion": task_version,
+        "exerciseId": rs[-1].exercise_id if rs else None,
+        "level": rs[-1].level if rs else None,
         "primaryMetric": metric,
         "direction": direction(metric) if metric else None,
+        "count": len(rs),
+        # A trend needs at least two results with the same configuration and task version.
+        "minimumForTrend": MIN_COMPARABLE,
+        "comparable": len(rs) >= MIN_COMPARABLE,
         "points": [_point(r) for r in rs],
     }
 
@@ -213,4 +221,78 @@ def programs(user) -> dict:
             if active
             else None
         ),
+    }
+
+
+def _buckets(tz, range_: str):
+    """Day buckets (7d / month) or ISO-week buckets (week) ending today in the user's zone."""
+    today = timezone.now().astimezone(tz).date()
+    if range_ == "week":
+        n, step = 12, 7
+        start = today - timedelta(days=today.weekday()) - timedelta(weeks=n - 1)
+    else:
+        n, step = 30 if range_ == "month" else 7, 1
+        start = today - timedelta(days=n - 1)
+    keys = [start + timedelta(days=i * step) for i in range(n)]
+
+    def key(dt: datetime):
+        d = local_day(dt, tz)
+        return d - timedelta(days=d.weekday()) if step == 7 else d
+
+    return keys, key, datetime.combine(start, datetime.min.time(), tzinfo=tz), "week" if step == 7 else "day"
+
+
+def activity(user, tz, range_: str) -> dict:
+    """How often the user trained, focused and logged distractions, per day or week. Counts only."""
+    keys, key, since, bucket = _buckets(tz, range_)
+    rows = {k: {"exercises": 0, "focusSessions": 0, "focusedSeconds": 0, "urges": 0, "interruptions": 0} for k in keys}
+    for t in ExerciseResult.objects.filter(user=user, completed_at__gte=since).values_list("completed_at", flat=True):
+        if (k := key(t)) in rows:
+            rows[k]["exercises"] += 1
+    for t, secs in FocusSession.objects.filter(user=user, started_at__gte=since).values_list("started_at", "focused_seconds"):
+        if (k := key(t)) in rows:
+            rows[k]["focusSessions"] += 1
+            rows[k]["focusedSeconds"] += secs
+    for t, kind in DistractionEvent.objects.filter(user=user, at__gte=since).values_list("at", "kind"):
+        if (k := key(t)) in rows:
+            rows[k]["urges" if kind == "urge" else "interruptions"] += 1
+    buckets = [{"start": k.isoformat(), **v, "focusedMinutes": round(v["focusedSeconds"] / 60, 1)} for k, v in sorted(rows.items())]
+    return {
+        "range": range_,
+        "timezone": str(tz),
+        "bucket": bucket,
+        "buckets": buckets,
+        "totals": {
+            "exercises": sum(b["exercises"] for b in buckets),
+            "focusSessions": sum(b["focusSessions"] for b in buckets),
+            "focusedMinutes": round(sum(b["focusedSeconds"] for b in buckets) / 60, 1),
+            "activeBuckets": sum(1 for b in buckets if b["exercises"] or b["focusSessions"]),
+        },
+    }
+
+
+def recent_results(user, limit: int = 5) -> list[dict]:
+    rows = ExerciseResult.objects.filter(user=user).order_by("-completed_at")[:limit]
+    return [
+        {
+            **_point(r),
+            "exerciseId": r.exercise_id,
+            "configKey": r.config_key,
+            "taskVersion": r.task_version,
+            "level": r.level,
+            "primaryMetric": r.primary_metric,
+        }
+        for r in rows
+    ]
+
+
+def overview(user, tz) -> dict:
+    """Everything the signed-in dashboard needs, in one request and without trial data."""
+    week = activity(user, tz, "7d")
+    return {
+        "summary": summary(user, tz),
+        "week": week["totals"],
+        "programs": programs(user),
+        "balance": distractions(user, tz, 7),
+        "recentResults": recent_results(user),
     }
