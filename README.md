@@ -72,7 +72,7 @@ Migrating also seeds the 12 exercises and task version 1, and creates the staff 
 The tests use PostgreSQL. pytest-django creates `test_neurofocus`, so the database user needs the `CREATEDB` privilege.
 
 ```bash
-.venv/bin/pytest            # 374 tests
+.venv/bin/pytest            # 434 tests
 .venv/bin/pytest --create-db  # after changing migrations
 ```
 
@@ -93,7 +93,12 @@ The tests use PostgreSQL. pytest-django creates `test_neurofocus`, so the databa
 | `DJANGO_SECURE_COOKIES` | `not DEBUG` | `Secure` flag on session and CSRF cookies. Must be true in production. |
 | `POSTGRES_DB` / `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_HOST` / `POSTGRES_PORT` | `neurofocus` / empty / empty / empty / `5432` | |
 
-Secrets live only in `.env`, which is gitignored.
+| `DJANGO_CACHE` | `locmem` | `db` shares throttles and the reset cap across gunicorn workers (`manage.py createcachetable`). |
+| `NEUROFOCUS_FRONTEND_URL` | `http://localhost:3000` | Base of password-reset links. |
+| `DJANGO_EMAIL_*`, `DJANGO_DEFAULT_FROM_EMAIL` | none | SMTP for reset emails in production. With `DEBUG=true`, emails are written to `var/emails/` (gitignored) instead. |
+| `DJANGO_PASSWORD_RESET_TIMEOUT` | `3600` | Reset link lifetime in seconds. |
+
+Secrets live only in `.env`, which is gitignored. Production settings (HTTPS, HSTS, cache, email, the checks that refuse to start with an unsafe configuration), gunicorn, nginx and backups are documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), with a template in `.env.production.example`.
 
 ## Authentication: session cookies behind one origin
 
@@ -145,10 +150,13 @@ await fetch("/api/v1/auth/login/", {
 | POST | `auth/login/` | `{email, password}` → 200 and the `me` payload. Rotates the session. |
 | POST | `auth/logout/` | 204 |
 | POST | `auth/password/` | `{currentPassword, newPassword}` → 204. The session stays valid. |
+| POST | `auth/password-reset/` | `{email}` → always 202 with the same text, whether or not the account exists. Throttled per IP (5/hour) and silently capped per address (3/hour). Emails a link to `/account/reset?uid=…&token=…`. |
+| POST | `auth/password-reset/confirm/` | `{uid, token, newPassword}` → 204. The token expires after `PASSWORD_RESET_TIMEOUT` and stops working once the password changes (single use). 400 `{token}` for an invalid link, 400 `{newPassword}` for a password the validators reject. Throttled 10/hour per IP. |
 | GET | `me/` | `{id, email, isStaff, roles, dateJoined, profile, preferences}` |
 | DELETE | `me/` | `{password}` → 204. Deletes the account and all of its data. |
 | DELETE | `me/data/` | 204. Deletes every record and resets profile and preferences; the account and research consent stay (`repository.clearAll`). |
-| GET / PATCH | `me/profile/` | `{name, goals, onboardedAt, timezone, researchConsent}` |
+| GET / PATCH | `me/profile/` | `{name, goals, onboardedAt, timezone, researchConsent}`. `researchConsent` is true only for a valid consent to the current text version; PATCH true/false is kept for compatibility and is the same as granting the current version or withdrawing. |
+| GET / POST | `me/consent/` | GET: `{valid, version, at, needsReconfirmation, document: {version, title, body, publishedAt}, history: [{action, version, at, source}]}`. POST `{granted: true, version}` grants consent to that text version (409 if it is no longer current); `{granted: false}` withdraws. Every decision is appended to the history. |
 | GET / PATCH | `me/preferences/` | The frontend `Preferences` object (partial patch). |
 | GET | `me/export/` | Everything stored for this user, in the `AppData` shape, trials included (downloads). |
 | GET | `me/state/` | The app's working copy: like `me/export/` but results carry `trialCount` instead of trials. Loaded on every start. |
@@ -295,7 +303,9 @@ Without `EXPORT_GOLDEN`, that test is skipped.
 | App | Model | Notes |
 | --- | --- | --- |
 | accounts | `User` | UUID primary key, email login. |
-| accounts | `Profile` | Name, goals, onboarding, timezone, research consent, `staff_note` (never exposed through the API). |
+| accounts | `Profile` | Name, goals, onboarding, timezone, `staff_note` (never exposed through the API), and a mirror of the latest consent decision (`research_consent`, `_at`, `_version`). |
+| accounts | `ConsentDocument` | Versioned consent text in Montenegrin. Exactly one is current. Never deleted; only editable until someone has decided on it. |
+| accounts | `ConsentEvent` | Append-only history: granted, withdrawn or `legacy_unconfirmed`, with version, time and source (app, admin, migration). |
 | accounts | `Preferences` | |
 | exercises | `ExerciseDefinition` | Seeded. |
 | exercises | `ExerciseTaskVersion` | `server_scoring` flag. |
@@ -311,12 +321,16 @@ Every API queryset filters on `request.user`.
 ## Admin and roles
 
 - **Dashboard (`/admin/?range=7|14|30`).** Registered, active and new users; results in the period and in total; results per exercise (chart and table) and the most used exercise; verification statuses; focus statistics (sessions, hours, average length, share completed, interruptions per session); programme runs started, completed and abandoned, with completion rate; and a daily activity chart. The numbers come from `apps/analytics/dashboard.py:admin_stats()`, which is covered by tests. The charts pass explicit Chart.js options; Unfold's defaults drew 4 px overlapping bars without a legend.
-- **Filters.** Results filter by user (autocomplete), exercise, difficulty, task version, verification status, research consent and date. Focus sessions and distractions filter by user, type and date.
+- **Language.** The admin is in Montenegrin, including Unfold's own strings (`locale/sr_Latn`, which Unfold does not ship). Exercises are shown by name, not ID.
+- **Research card.** The dashboard shows the current consent version, users with valid consent, and users whose consent was for an older version.
+- **Filters.** Results filter by user (autocomplete), exercise, difficulty, task version, verification status, valid research consent and date. Focus sessions and distractions filter by user, type and date.
 - **Research exports (CSV).**
   - Available for results, trials, focus sessions and distractions.
-  - Include **only users who recorded research consent**, identified by an HMAC participant code (`p-…`).
+  - Include **only users with valid consent to the current text version**, identified by an HMAC participant code (`p-…`). Withdrawn, missing or outdated consent is excluded.
   - Never contain emails, names, notes or focus goals.
-  - The `X-Excluded-Without-Consent` response header reports how many selected records were left out.
+  - A banner above each exportable list says how many of the listed records are eligible and how many would be left out.
+  - The `X-Excluded-Without-Consent` header and a `-izostavljeno-N` filename suffix report what was left out.
+  - What pseudonymisation does and does not protect: [docs/RESEARCH_EXPORTS.md](docs/RESEARCH_EXPORTS.md).
 
 Sign in at `/admin/` or `/admin/login/`. Both land on the Unfold dashboard (`LOGIN_REDIRECT_URL = "admin:index"`).
 
@@ -328,8 +342,10 @@ Roles are created on every `migrate`:
 
 | Role | Can see | Cannot see |
 | --- | --- | --- |
-| **Istraživač** | Results and trials (`view_trial_details`), CSV export of results and trials (`export_results`; user UUIDs, never emails), focus sessions and distractions | Notes |
-| **Podrška** | Users, profiles and preferences, for account help | Behavioural data |
+| **Istraživač** | Results and trials (`view_trial_details`), CSV export (`export_results`; participant codes, never emails), focus sessions and distractions, consent texts | Notes, profiles, individual consent histories |
+| **Podrška** | Users, profiles and preferences, for account help; current consent status (read-only) | Behavioural data, consent history (`view_consentevent`, granted per person) |
+
+Consent is never changed in the admin. Only the user can grant or withdraw it. New consent texts are published by superusers.
 
 Sensitive data is gated separately:
 - **`accounts.view_sensitive_notes`** is granted per person. It reveals profile `staff_note`, distraction notes and free-text focus goals.
@@ -353,11 +369,7 @@ The frontend is wired up: HTTP repository, account screen, opt-in upload of loca
 3. **Production.**
    - gunicorn behind the reverse proxy
    - `collectstatic` (or WhiteNoise) for admin assets
-   - HTTPS with `DJANGO_SECURE_COOKIES=true`
-   - a shared cache for throttling (the database cache is enough; no Redis needed)
-   - email-based password reset
-   - backups
+   - Prepared, not deployed: settings, gunicorn, nginx, systemd units and `scripts/backup.sh` (see docs/DEPLOYMENT.md). Still to choose: host, domain, SMTP provider, and off-site backup storage.
 4. **Research governance.**
-   - Wording and versioning for the consent text (`research_consent`).
+   - Versioned consent and consent-gated pseudonymised exports are done. The consent text should be reviewed by whoever is responsible for the research (ethics approval, data controller).
    - A data-retention policy.
-   - Pseudonymised research export keyed to consenting users only.
