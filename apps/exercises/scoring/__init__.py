@@ -14,6 +14,7 @@ from . import (
     flanker,
     go_no_go,
     n_back,
+    pattern_recognition,
     recall,
     rule_shift,
     stroop,
@@ -55,6 +56,7 @@ SCORERS: dict[tuple[str, int], Scorer] = {
     ("sequence-recall", 1): Scorer(recall.check_sequence_recall_params, recall.check_trials, recall.score, recall.LEVELS),
     ("symbol-matching", 1): _from(symbol_matching),
     ("rule-shift", 1): _from(rule_shift),
+    ("pattern-recognition", 1): _from(pattern_recognition),
 }
 
 FLOAT_TOLERANCE = 1e-9

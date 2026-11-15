@@ -5,7 +5,7 @@ import pytest
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
-from apps.exercises.models import ExerciseResult, ExerciseTrial
+from apps.exercises.models import ExerciseResult, ExerciseTaskVersion, ExerciseTrial
 from apps.exercises.scoring import SCORERS
 
 pytestmark = pytest.mark.django_db
@@ -159,9 +159,11 @@ def test_tampered_metric_is_stored_as_mismatch(auth, stroop_payload):
     assert res.server_metrics["interference"] != -500  # …next to the server's own value
 
 
-def test_unported_exercise_is_unverified(auth):
+def test_task_version_without_a_server_port_is_unverified(auth):
+    # Every v1 exercise is ported; a newer task version is stored unverified until its scorer exists.
+    ExerciseTaskVersion.objects.create(exercise_id="pattern-recognition", version=2)
     p = {
-        "id": str(uuid.uuid4()), "schemaVersion": 3, "taskVersion": 1, "source": "user", "exerciseId": "pattern-recognition",
+        "id": str(uuid.uuid4()), "schemaVersion": 3, "taskVersion": 2, "source": "user", "exerciseId": "pattern-recognition",
         "sessionId": str(uuid.uuid4()), "difficulty": {"level": "beginner", "params": {"trials": 2}, "options": {}},
         "configKey": "pattern-recognition|default|beginner|-", "seed": 1, "startedAt": "2026-11-01T09:00:00.000Z",
         "completedAt": "2026-11-01T09:01:00.000Z", "durationMs": 60000, "interruptions": 0,
