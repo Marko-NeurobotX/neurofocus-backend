@@ -85,3 +85,56 @@ def check_choice_response(t: Trial, at: str, responses: list[str], deadline_ms: 
     if not t["scored"]:
         p.append(f"{at}.scored: every trial of this task is scored")
     return p
+
+
+def js_sum(xs) -> float:
+    """Left-to-right float addition like Array.reduce. (Python's sum() compensates since 3.12 and can differ in the last bit.)"""
+    total = 0
+    for x in xs:
+        total = total + x
+    return total
+
+
+def mean(xs: list[float]) -> float:
+    return js_sum(xs) / len(xs) if xs else 0
+
+
+def sd(xs: list[float]) -> float:
+    """Sample standard deviation, exactly as metrics.ts sd()."""
+    if len(xs) < 2:
+        return 0
+    m = mean(xs)
+    return math.sqrt(js_sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
+
+
+def detection_outcome(expected, response) -> str:
+    """engine.ts outcomeFor() for responseMode 'detection'."""
+    if expected is None:
+        return "false-alarm" if response is not None else "correct-rejection"
+    if response is None:
+        return "miss"
+    return "hit" if response == expected else "incorrect"
+
+
+def check_detection_response(t: Trial, at: str, responses: list[str], deadline_ms: int | None) -> list[str]:
+    """Internal consistency of one 'detection' (respond / withhold) trial as recordTrial() produces it."""
+    p: list[str] = []
+    resp = t["response"]
+    if resp is not None and resp not in responses:
+        p.append(f"{at}.response: must be one of {responses} or null")
+    want_correct = (resp is None) if t["expected"] is None else (resp == t["expected"])
+    if t["correct"] != want_correct:
+        p.append(f"{at}.correct: inconsistent with response and expected")
+    want = detection_outcome(t["expected"], resp)
+    if t["outcome"] != want:
+        p.append(f"{at}.outcome: expected {want!r}")
+    rt = t.get("rtMs")
+    if (resp is None) != (rt is None):
+        p.append(f"{at}.rtMs: must be null exactly when there is no response")
+    if rt is not None and deadline_ms and rt > deadline_ms + 250:
+        p.append(f"{at}.rtMs: exceeds the response window")
+    if bool(t.get("anticipation")) != (rt is not None and rt < ANTICIPATION_MS):
+        p.append(f"{at}.anticipation: must be set exactly when rtMs < {ANTICIPATION_MS}")
+    if t["responseMode"] != "detection":
+        p.append(f"{at}.responseMode: must be 'detection'")
+    return p

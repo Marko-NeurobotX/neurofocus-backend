@@ -21,7 +21,7 @@ LEVEL_PARAMS = {
 }
 
 
-def check_params(level: str, params: dict, options: dict) -> list[str]:
+def check_params(level: str, params: dict, options: dict, variant: str | None = None) -> list[str]:
     if level not in LEVEL_PARAMS:
         return [f"difficulty.level: unknown level {level!r}"]
     p = [f"difficulty.params.{k}: expected {v!r}, got {params.get(k)!r}" for k, v in LEVEL_PARAMS[level].items() if params.get(k) != v]

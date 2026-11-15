@@ -24,7 +24,7 @@ def expected_params(level: str, options: dict) -> dict:
     return {**LEVEL_PARAMS[level], "deadlineMs": 2000 if options.get("timed") else 0}
 
 
-def check_params(level: str, params: dict, options: dict) -> list[str]:
+def check_params(level: str, params: dict, options: dict, variant: str | None = None) -> list[str]:
     if level not in LEVEL_PARAMS:
         return [f"difficulty.level: unknown level {level!r}"]
     exp = expected_params(level, options)

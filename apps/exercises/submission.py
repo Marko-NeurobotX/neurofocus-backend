@@ -24,7 +24,7 @@ def semantic_problems(data: dict, raw: dict) -> list[str]:
     if scorer is None:
         return []
     d = data["difficulty"]
-    return scorer.check_params(d["level"], d["params"], d["options"]) + scorer.check_trials(raw["trials"], d["params"])
+    return scorer.check_params(d["level"], d["params"], d["options"], data.get("variant")) + scorer.check_trials(raw["trials"], d["params"])
 
 
 def store(user, data: dict, raw: dict) -> tuple[ExerciseResult, bool]:

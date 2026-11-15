@@ -9,13 +9,13 @@ Add an entry only together with golden fixtures exported from the frontend.
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import flanker, stroop
+from . import flanker, go_no_go, stroop
 from .common import trial_accuracy
 
 
 @dataclass(frozen=True)
 class Scorer:
-    check_params: Callable[[str, dict, dict], list[str]]
+    check_params: Callable[[str, dict, dict, str | None], list[str]]  # level, params, options, variant
     check_trials: Callable[[list[dict], dict], list[str]]
     score: Callable[[list[dict]], dict]
 
@@ -23,6 +23,7 @@ class Scorer:
 SCORERS: dict[tuple[str, int], Scorer] = {
     ("stroop", 1): Scorer(stroop.check_params, stroop.check_trials, stroop.score),
     ("flanker", 1): Scorer(flanker.check_params, flanker.check_trials, flanker.score),
+    ("go-no-go", 1): Scorer(go_no_go.check_params, go_no_go.check_trials, go_no_go.score),
 }
 
 FLOAT_TOLERANCE = 1e-9

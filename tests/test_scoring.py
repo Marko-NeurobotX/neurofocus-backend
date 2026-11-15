@@ -10,8 +10,9 @@ from pathlib import Path
 import pytest
 
 from apps.exercises.scoring import SCORERS, verify
-from apps.exercises.scoring.common import js_round, median
+from apps.exercises.scoring.common import js_round, js_sum, median, sd
 from apps.exercises.scoring.flanker import adaptive_step
+from apps.exercises.scoring.go_no_go import adaptive_go_probability
 
 FIXTURES = Path(__file__).parent / "fixtures"
 GOLDEN = {f.name.removesuffix("_golden.json"): json.loads(f.read_text())["results"] for f in sorted(FIXTURES.glob("*_golden.json"))}
@@ -30,7 +31,7 @@ def test_matches_frontend_exactly(exercise, r):
     assert out["primaryMetric"] == r["primaryMetric"]
     assert out["medianRtMs"] == r["medianRtMs"]
     d = r["difficulty"]
-    assert scorer.check_params(d["level"], d["params"], d["options"]) == []
+    assert scorer.check_params(d["level"], d["params"], d["options"], r.get("variant")) == []
     assert scorer.check_trials(r["trials"], d["params"]) == []
     assert verify(exercise, r["taskVersion"], r).status == "verified"
 
@@ -41,7 +42,7 @@ def test_fixtures_cover_the_edge_cases(exercise):
     trials = [t for r in rs for t in r["trials"]]
     assert any(t.get("anticipation") for t in trials)
     assert any(t["response"] is None for t in trials)
-    assert any(t["outcome"] == "incorrect" for t in trials)
+    assert any(t["outcome"] in ("incorrect", "miss", "false-alarm") for t in trials)  # errors of either response mode
     assert {r["difficulty"]["level"] for r in rs} == {"beginner", "intermediate", "advanced", "adaptive"}
 
 
@@ -69,6 +70,39 @@ def test_flanker_adaptive_rule():
     assert adaptive_step(block(14) + block(10)) == 0  # 67 % → wider
     assert adaptive_step(block(5)) == 0  # never below the widest spacing
     assert adaptive_step(block(15) * 6) == 4  # never past the closest
+
+
+def test_go_no_go_fixtures_cover_detection_outcomes_and_adaptation():
+    rs = GOLDEN["go-no-go"]
+    outcomes = {t["outcome"] for r in rs for t in r["trials"]}
+    assert outcomes == {"hit", "miss", "false-alarm", "correct-rejection"}
+    assert {r["variant"] for r in rs} == {"shapes", "letters"}
+    moves = set()
+    for r in rs:
+        if r["difficulty"]["level"] == "adaptive":
+            ps = [r["trials"][i]["level"] for i in range(0, 80, 20)]
+            moves |= {(b > a) - (b < a) for a, b in zip(ps, ps[1:])}
+    assert moves == {-1, 0, 1}
+
+
+def test_go_no_go_adaptive_rule():
+    def block(false_alarms, nogo=6):
+        return [{"condition": "nogo", "response": "go" if i < false_alarms else None} for i in range(nogo)] + [
+            {"condition": "go", "response": "go"} for _ in range(20 - nogo)
+        ]
+
+    assert adaptive_go_probability([], 0.7) == 0.7
+    assert adaptive_go_probability(block(0), 0.7) == 0.75  # ≤ 10 % commissions → more go trials
+    assert adaptive_go_probability(block(1), 0.7) == 0.7  # 17 % → stay
+    assert adaptive_go_probability(block(2), 0.7) == 0.65  # 33 % → fewer
+    assert adaptive_go_probability(block(0) * 6, 0.7) == 0.9  # capped
+    assert adaptive_go_probability(block(6) * 6, 0.7) == 0.6  # floored
+
+
+def test_sums_left_to_right_like_javascript():
+    xs = [0.1] * 10 + [1e16, 1.0, -1e16]
+    assert js_sum(xs) != sum(xs)  # Python 3.12+ sum() is compensated; JS reduce is not
+    assert sd([400, 500, 600]) == 100.0 and sd([5]) == 0
 
 
 @pytest.mark.parametrize("xs,expected", [([], 0), ([1, 2], 2), ([2, 3], 3), ([1, 2, 3, 4], 3), ([10.5], 11), ([3, 1, 2], 2)])
