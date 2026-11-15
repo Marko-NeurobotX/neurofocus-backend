@@ -150,7 +150,8 @@ await fetch("/api/v1/auth/login/", {
 | DELETE | `me/data/` | 204. Deletes every record and resets profile and preferences; the account and research consent stay (`repository.clearAll`). |
 | GET / PATCH | `me/profile/` | `{name, goals, onboardedAt, timezone, researchConsent}` |
 | GET / PATCH | `me/preferences/` | The frontend `Preferences` object (partial patch). |
-| GET | `me/export/` | Everything stored for this user, in the `AppData` shape. |
+| GET | `me/export/` | Everything stored for this user, in the `AppData` shape, trials included (downloads). |
+| GET | `me/state/` | The app's working copy: like `me/export/` but results carry `trialCount` instead of trials. Loaded on every start. |
 
 ### Exercises and results
 
@@ -179,9 +180,11 @@ All analytics are scoped to the signed-in user.
 | --- | --- | --- |
 | GET | `analytics/summary/?tz=` | Counts, focused minutes, active days, streak, validation counts, per-exercise counts. |
 | GET | `analytics/exercises/{id}/` | One group per `(configKey, taskVersion)`: count, latest and previous result, best value (direction-aware), median of the last 5. |
-| GET | `analytics/trend/?config_key=&task_version=&limit=` | The raw series inside one configuration. |
+| GET | `analytics/trend/?config_key=&task_version=&limit=` | The raw series inside one configuration, with `count`, `comparable` and `minimumForTrend` (2). |
 | GET | `analytics/focus/?range=7d\|month\|week&tz=` | Day or ISO-week buckets in the user's timezone. |
 | GET | `analytics/distractions/?days=&tz=` | Counts by trigger and origin, hour, weekday, and urge outcomes. Notes are never included. |
+| GET | `analytics/activity/?range=7d\|month\|week&tz=` | Exercises, focus sessions, focused minutes, urges and interruptions per day or ISO week (session frequency), with totals. |
+| GET | `analytics/overview/?tz=` | Dashboard in one request: summary, this week's totals, programme progress, 7-day Digital Balance, 5 latest results (no trials). |
 | GET | `analytics/programs/` | Runs started, completed, abandoned and active per programme, plus the active run's progress. |
 
 ### Errors
@@ -306,6 +309,14 @@ Without `EXPORT_GOLDEN`, that test is skipped.
 Every API queryset filters on `request.user`.
 
 ## Admin and roles
+
+- **Dashboard (`/admin/?range=7|14|30`).** Registered, active and new users; results in the period and in total; results per exercise (chart and table) and the most used exercise; verification statuses; focus statistics (sessions, hours, average length, share completed, interruptions per session); programme runs started, completed and abandoned, with completion rate; and a daily activity chart. The numbers come from `apps/analytics/dashboard.py:admin_stats()`, which is covered by tests. The charts pass explicit Chart.js options; Unfold's defaults drew 4 px overlapping bars without a legend.
+- **Filters.** Results filter by user (autocomplete), exercise, difficulty, task version, verification status, research consent and date. Focus sessions and distractions filter by user, type and date.
+- **Research exports (CSV).**
+  - Available for results, trials, focus sessions and distractions.
+  - Include **only users who recorded research consent**, identified by an HMAC participant code (`p-…`).
+  - Never contain emails, names, notes or focus goals.
+  - The `X-Excluded-Without-Consent` response header reports how many selected records were left out.
 
 Sign in at `/admin/` or `/admin/login/`. Both land on the Unfold dashboard (`LOGIN_REDIRECT_URL = "admin:index"`).
 
