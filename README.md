@@ -1,0 +1,319 @@
+# NeuroFocus backend
+
+Django + DRF API, PostgreSQL storage and a Django Unfold admin for the
+[NeuroFocus](../neurofocus) frontend. The JSON shapes follow the frontend
+contracts in `src/domain/types.ts` (schema-3 `ExerciseResult`, `TrialRecord`,
+`FocusSession`, `DistractionEvent`, `ProgramRun`, `Profile`, `Preferences`).
+
+NeuroFocus is not a medical tool. The API stores what the user did and
+aggregates it. It produces no composite "brain score", no diagnosis and no
+improvement percentages, and it compares results only within one
+`configKey` + `taskVersion`.
+
+**Milestone 1 status:**
+- Stroop works end to end: submission, validation, server re-scoring and analytics.
+- The other 11 exercises are stored and returned with `validation.status = "unverified"`.
+
+## Stack
+
+- Python 3.14 and Django 6.0 (Python 3.12+ works)
+- Django REST Framework 3.18 and drf-spectacular 0.30 (OpenAPI 3)
+- PostgreSQL 16+ (developed on 18)
+- django-unfold for the admin
+- pytest and pytest-django
+
+There is no Redis, Celery, GraphQL or external AI service.
+
+## Install and run
+
+```bash
+cd neurofocus-backend
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+cp .env.example .env          # then set DJANGO_SECRET_KEY
+```
+
+### Database
+
+You have two options.
+
+**Local PostgreSQL** (for example Homebrew, over the Unix socket): leave
+`POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_HOST` empty in `.env`, then create the database:
+
+```bash
+createdb neurofocus
+```
+
+**Docker Compose:** start the container and use the commented Docker values in `.env.example`:
+
+```bash
+docker compose up -d db
+```
+
+### Migrate, create an admin, run
+
+Migrating also seeds the 12 exercises and task version 1, and creates the staff roles.
+
+```bash
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py createsuperuser
+.venv/bin/python manage.py runserver 8000
+```
+
+| URL | What |
+| --- | --- |
+| http://localhost:8000/admin/ | Unfold admin and overview dashboard |
+| http://localhost:8000/api/docs/ | Swagger UI |
+| http://localhost:8000/api/redoc/ | ReDoc |
+| http://localhost:8000/api/schema/ | OpenAPI YAML (a snapshot is committed as `schema.yml`) |
+
+### Tests
+
+The tests use PostgreSQL. pytest-django creates `test_neurofocus`, so the database user needs the `CREATEDB` privilege.
+
+```bash
+.venv/bin/pytest            # 121 tests
+.venv/bin/pytest --create-db  # after changing migrations
+```
+
+### Regenerate the OpenAPI snapshot
+
+```bash
+.venv/bin/python manage.py spectacular --file schema.yml --validate --fail-on-warn
+```
+
+## Environment variables
+
+| Variable | Default | Notes |
+| --- | --- | --- |
+| `DJANGO_SECRET_KEY` | none | Required when `DJANGO_DEBUG=false`. |
+| `DJANGO_DEBUG` | `false` | |
+| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Comma-separated. |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | none | Include the Next.js origin, e.g. `http://localhost:3000`. |
+| `DJANGO_SECURE_COOKIES` | `not DEBUG` | `Secure` flag on session and CSRF cookies. Must be true in production. |
+| `POSTGRES_DB` / `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_HOST` / `POSTGRES_PORT` | `neurofocus` / empty / empty / empty / `5432` | |
+
+Secrets live only in `.env`, which is gitignored.
+
+## Authentication: session cookies behind one origin
+
+- **No tokens.** The browser holds an HttpOnly `sessionid` cookie (`SameSite=Lax`, `Secure` in production, 14 days). Nothing goes into `localStorage`.
+- **CSRF.** Every unsafe method (POST, PUT, PATCH, DELETE) needs the `X-CSRFToken` header, and that includes login and registration.
+  - The `csrftoken` cookie is readable by JavaScript on purpose.
+  - Django rotates it on login, so read it again after logging in.
+- **Same origin.** Next.js and Django should appear on one origin, so the cookies are first-party and need no CORS.
+  - In development, Next.js proxies `/api/*` to Django.
+  - In production, a reverse proxy (nginx, Caddy) routes `/api/` and `/admin/` to Django and everything else to Next.js.
+
+### Next.js development proxy
+
+This is documented only. The frontend has not been changed yet.
+
+```ts
+// next.config.ts
+const nextConfig = {
+  skipTrailingSlashRedirect: true, // Django URLs end in "/"
+  async rewrites() {
+    return [{ source: "/api/:path*/", destination: "http://127.0.0.1:8000/api/:path*/" }];
+  },
+};
+```
+
+### Client flow
+
+```ts
+const csrf = () => document.cookie.match(/(?:^|; )csrftoken=([^;]+)/)?.[1] ?? "";
+
+await fetch("/api/v1/auth/csrf/", { credentials: "same-origin" }); // sets csrftoken
+await fetch("/api/v1/auth/login/", {
+  method: "POST",
+  credentials: "same-origin",
+  headers: { "Content-Type": "application/json", "X-CSRFToken": csrf() },
+  body: JSON.stringify({ email, password }),
+});
+// later calls: same headers; read csrf() again after login
+```
+
+## API: `/api/v1/`
+
+### Auth and account
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `auth/csrf/` | Set the CSRF cookie. Returns `{csrfToken}`. |
+| POST | `auth/register/` | `{email, password, name?}` → 201 and the `me` payload; also logs the user in. |
+| POST | `auth/login/` | `{email, password}` → 200 and the `me` payload. Rotates the session. |
+| POST | `auth/logout/` | 204 |
+| POST | `auth/password/` | `{currentPassword, newPassword}` → 204. The session stays valid. |
+| GET | `me/` | `{id, email, isStaff, roles, dateJoined, profile, preferences}` |
+| DELETE | `me/` | `{password}` → 204. Deletes the account and all of its data. |
+| GET / PATCH | `me/profile/` | `{name, goals, onboardedAt, timezone, researchConsent}` |
+| GET / PATCH | `me/preferences/` | The frontend `Preferences` object (partial patch). |
+| GET | `me/export/` | Everything stored for this user, in the `AppData` shape. |
+
+### Exercises and results
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `exercises/` | The 12 exercises, each with `taskVersion` and `serverScoring`. |
+| POST | `exercise-results/` | Submit one schema-3 `ExerciseResult` (see below). |
+| GET | `exercise-results/` | List, without trials. Filters: `exercise`, `config_key`, `level`, `task_version`, `validation`, `from`, `to`, `page`, `page_size` (max 200). |
+| GET | `exercise-results/{id}/` | One result with its trials, in exactly the `TrialRecord` shape. |
+| GET | `program-runs/` | List |
+| GET / PUT | `program-runs/{id}/` | Upsert by client UUID (`saveProgramRun`). |
+
+### Focus and distractions
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET / POST | `focus-sessions/` | POST `{session, interruptions[]}`; both are stored in one transaction (`addSession`). |
+| GET / POST | `distractions/` | POST takes a list (`addDistractions`); ids already stored are skipped. |
+| DELETE | `distractions/{id}/` | `deleteDistraction` |
+
+### Analytics
+
+All analytics are scoped to the signed-in user.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `analytics/summary/?tz=` | Counts, focused minutes, active days, streak, validation counts, per-exercise counts. |
+| GET | `analytics/exercises/{id}/` | One group per `(configKey, taskVersion)`: count, latest and previous result, best value (direction-aware), median of the last 5. |
+| GET | `analytics/trend/?config_key=&task_version=&limit=` | The raw series inside one configuration. |
+| GET | `analytics/focus/?range=7d\|month\|week&tz=` | Day or ISO-week buckets in the user's timezone. |
+| GET | `analytics/distractions/?days=&tz=` | Counts by trigger and origin, hour, weekday, and urge outcomes. Notes are never included. |
+| GET | `analytics/programs/` | Runs started, completed, abandoned and active per programme, plus the active run's progress. |
+
+### Errors
+
+Every error has the same shape, which maps directly onto the frontend `PersistError` codes:
+
+```json
+{"error": {"code": "validation", "message": "Neispravni podaci.", "fields": {"trials": ["trials[3].outcome: expected 'timeout'"]}}}
+```
+
+| Status | `code` |
+| --- | --- |
+| 400 | `validation` |
+| 403 | `unauthorized` (not signed in), `csrf` or `forbidden` |
+| 404 | `not_found` (also returned for other users' ids) |
+| 409 | `conflict` |
+| 429 | `throttled` |
+
+Throttles:
+- `auth`: 10 per minute per IP, for login and register
+- `submit`: 120 per hour per user, for result submission
+
+### Result submission
+
+The client UUID `id` is the idempotency key:
+
+| Request | Response |
+| --- | --- |
+| New `id` | **201** |
+| Same `id` and a byte-identical body (a retry) | **200** with the stored result |
+| Same `id` with a different body, or another user's `id` | **409** |
+
+Validation happens in layers:
+
+1. **Contract.** A port of `validateExerciseResult()`:
+   - schema 3, UUIDs, ISO-UTC timestamps, time order
+   - `configKey` consistent with exercise, variant and level
+   - a known `taskVersion`
+   - outcome valid for `responseMode`
+   - `accuracy` equals correct ÷ scored trials
+   - primary metric present
+   - `source` must be `"user"`, because demo fixtures never become stored data
+2. **Exercise semantics.** Only for exercises with a ported scorer, currently Stroop v1:
+   - params must match the level
+   - trial count must be right
+   - `expected` must be the ink colour
+   - the condition must follow from word and ink
+   - `correct`, `outcome`, `rtMs` and `anticipation` must agree with the response
+   - Contradictions return **400**.
+3. **Re-scoring.** The server recomputes every metric with an exact port of the frontend scoring (JavaScript `Math.round` semantics) and records `validation.status`:
+
+| Status | Meaning |
+| --- | --- |
+| `verified` | The server's metrics equal the client's. |
+| `mismatch` | The trials are consistent but the metrics differ. The result is stored with both `metrics` (client) and `server_metrics`, and the differences are listed in `validation.notes`. |
+| `unverified` | No server scorer exists for this exercise and version yet. The server makes no claim about the metrics. |
+
+The result and all of its trials are written in one transaction, with the trials bulk-inserted.
+
+### Golden fixtures
+
+`tests/fixtures/stroop_golden.json` is produced by the frontend's own engine:
+- 24 complete sessions: 4 levels × untimed/timed × 3 seeds
+- they include anticipations, timeouts, errors and adaptive levels
+
+The backend must reproduce every metric exactly. To regenerate the file, run this from the frontend repository:
+
+```bash
+EXPORT_GOLDEN=../neurofocus-backend/tests/fixtures/stroop_golden.json npx vitest run tests/export-golden-fixtures.test.ts
+```
+
+Without `EXPORT_GOLDEN`, that test is skipped.
+
+## Data model
+
+| App | Model | Notes |
+| --- | --- | --- |
+| accounts | `User` | UUID primary key, email login. |
+| accounts | `Profile` | Name, goals, onboarding, timezone, research consent, `staff_note` (never exposed through the API). |
+| accounts | `Preferences` | |
+| exercises | `ExerciseDefinition` | Seeded. |
+| exercises | `ExerciseTaskVersion` | `server_scoring` flag. |
+| exercises | `ExerciseConfiguration` | Unique `config_key`. |
+| exercises | `ExerciseResult` | Client UUID primary key, `metrics` and `server_metrics`, `validation_status`, `payload_sha256`, indexes on user/exercise/time and user/config/version. |
+| exercises | `ExerciseTrial` | One row per `TrialRecord`, unique on `(result, index)`. |
+| exercises | `ProgramRun` | |
+| analytics | `FocusSession` | |
+| analytics | `DistractionEvent` | FK to its focus session for interruptions. |
+
+Every API queryset filters on `request.user`.
+
+## Admin and roles
+
+- **Dashboard.** User count, new registrations, active users in the last 7 days, results and focus sessions, a 14-day activity chart, validation status counts, results per exercise, and recent registrations.
+- **Results.** Filters by exercise, level, task version, validation status and date range, plus a date hierarchy and search.
+- **Read-only data.** Results, trials, focus sessions and distractions are read-only in the admin.
+
+Roles are created on every `migrate`:
+
+| Role | Can see | Cannot see |
+| --- | --- | --- |
+| **Istraživač** | Results and trials (`view_trial_details`), CSV export of results and trials (`export_results`; user UUIDs, never emails), focus sessions and distractions | Notes |
+| **Podrška** | Users, profiles and preferences, for account help | Behavioural data |
+
+Sensitive data is gated separately:
+- **`accounts.view_sensitive_notes`** is granted per person. It reveals profile `staff_note`, distraction notes and free-text focus goals.
+- **Trial details** (the inline and the request context) need `view_trial_details`.
+
+## Remaining integration tasks
+
+1. **Frontend HTTP adapter.**
+   - Implement `src/data/adapters/http.ts` against these endpoints, using `credentials: "same-origin"`, the CSRF header and the status → `PersistError` mapping above.
+   - Map `addSession` → `POST focus-sessions/`, `addDistractions` → `POST distractions/`, `saveProgramRun` → `PUT program-runs/{id}/`, and `load` → `GET me/export/` (or the individual lists).
+2. **Next.js proxy and auth UI.** Add the rewrites above, plus login, registration, logout and account-deletion screens, and a signed-in/out state in the app shell.
+3. **Local → server import.**
+   - Upload existing `localStorage` records once after sign-in. Client UUIDs make retries safe.
+   - Migrated v2 Stroop results are accepted, including `"XXXX"` neutral labels.
+   - Results for other exercises go in as `unverified`.
+   - Demo records stay local.
+4. **Port the remaining 11 scorers, one at a time.** For each exercise:
+   - extend the fixture exporter
+   - add `check_params`, `check_trials` and `score`
+   - register it in `apps/exercises/scoring/__init__.py`
+   - flip `server_scoring` in a data migration
+   - make its golden tests pass
+5. **Production.**
+   - gunicorn behind the reverse proxy
+   - `collectstatic` (or WhiteNoise) for admin assets
+   - HTTPS with `DJANGO_SECURE_COOKIES=true`
+   - a shared cache for throttling (the database cache is enough; no Redis needed)
+   - email-based password reset
+   - backups
+6. **Research governance.**
+   - Wording and versioning for the consent text (`research_consent`).
+   - A data-retention policy.
+   - Pseudonymised research export keyed to consenting users only.

@@ -1,0 +1,5 @@
+Django==6.0.10
+djangorestframework==3.18.3
+drf-spectacular==0.30.0
+django-unfold==0.110.1
+psycopg[binary]==3.3.9

@@ -1,0 +1,18 @@
+# Local PostgreSQL for development. Usage: docker compose up -d
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: neurofocus
+      POSTGRES_USER: neurofocus
+      POSTGRES_PASSWORD: neurofocus
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neurofocus"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:

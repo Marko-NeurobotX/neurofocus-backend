@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+{% load i18n unfold %}
+
+{% block breadcrumbs %}{% endblock %}
+{% block title %}Pregled · NeuroFocus{% endblock %}
+
+{% block content %}
+{% component "unfold/components/container.html" %}
+  <div class="flex flex-col gap-6">
+    <p class="text-subtle text-sm">Pregled sačuvanih zapisa. Brojevi su prebrojani zapisi, ne ocjene sposobnosti. Ovo nije medicinski alat.</p>
+
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      {% for k in kpis %}
+        {% component "unfold/components/card.html" with title=k.title footer=k.footer %}
+          <div class="text-3xl font-semibold text-important">{{ k.value }}</div>
+        {% endcomponent %}
+      {% endfor %}
+    </div>
+
+    <div class="grid gap-4 xl:grid-cols-3">
+      <div class="xl:col-span-2">
+        {% component "unfold/components/card.html" with title="Aktivnost, posljednjih 14 dana" %}
+          {% component "unfold/components/chart/bar.html" with data=activity_chart height=280 %}{% endcomponent %}
+        {% endcomponent %}
+      </div>
+      {% component "unfold/components/card.html" with title="Provjera rezultata" description="Nezavisno bodovanje na serveru" %}
+        <ul class="flex flex-col gap-3">
+          {% for v in validation %}
+            <li class="flex justify-between"><span>{{ v.label }}</span><span class="font-semibold text-important">{{ v.value }}</span></li>
+          {% endfor %}
+        </ul>
+        <p class="text-subtle text-xs mt-4">„Nije nezavisno provjereno“ znači da za tu vježbu server još nema port bodovanja; čuvaju se klijentske metrike.</p>
+      {% endcomponent %}
+    </div>
+
+    <div class="grid gap-4 xl:grid-cols-2">
+      {% component "unfold/components/card.html" with title="Rezultati po vježbi" %}
+        {% component "unfold/components/table.html" with table=exercise_table card_included=1 %}{% endcomponent %}
+      {% endcomponent %}
+      {% component "unfold/components/card.html" with title="Nedavne registracije" description=consenting|stringformat:"d"|add:" s pristankom za istraživanje" %}
+        <ul class="flex flex-col divide-y divide-base-200 dark:divide-base-800">
+          {% for u in recent_users %}
+            <li class="flex justify-between py-2"><span>{{ u.0 }}</span><span class="text-subtle">{{ u.1 }}</span></li>
+          {% empty %}
+            <li class="py-2 text-subtle">Još nema korisnika.</li>
+          {% endfor %}
+        </ul>
+      {% endcomponent %}
+    </div>
+  </div>
+{% endcomponent %}
+{% endblock %}

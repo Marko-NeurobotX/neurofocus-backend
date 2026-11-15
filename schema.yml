@@ -1,0 +1,3746 @@
+openapi: 3.0.3
+info:
+  title: NeuroFocus API
+  version: 1.0.0
+  description: REST API for the NeuroFocus frontend. Authentication uses Django session
+    cookies; unsafe methods require the X-CSRFToken header. JSON field names follow
+    the frontend contracts (camelCase, src/domain/types.ts).
+paths:
+  /api/v1/analytics/distractions/:
+    get:
+      operationId: analytics_distractions_retrieve
+      summary: Obrasci ometanja
+      parameters:
+      - in: query
+        name: days
+        schema:
+          type: integer
+        description: window, default 30, max 365
+      - in: query
+        name: tz
+        schema:
+          type: string
+        description: IANA timezone for day buckets; defaults to profile.timezone
+      tags:
+      - analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/analytics/exercises/{exercise_id}/:
+    get:
+      operationId: analytics_exercises_retrieve
+      description: Groups by (configKey, taskVersion). Values are compared only inside
+        a group; no cross-configuration or cross-user comparison.
+      summary: Rezultati jedne vježbe po konfiguraciji
+      parameters:
+      - in: path
+        name: exercise_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/analytics/focus/:
+    get:
+      operationId: analytics_focus_retrieve
+      summary: Fokus po danima/sedmicama
+      parameters:
+      - in: query
+        name: range
+        schema:
+          type: string
+          enum:
+          - 7d
+          - month
+          - week
+        description: 7 days, 30 days, or 12 ISO weeks
+      - in: query
+        name: tz
+        schema:
+          type: string
+        description: IANA timezone for day buckets; defaults to profile.timezone
+      tags:
+      - analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/analytics/programs/:
+    get:
+      operationId: analytics_programs_retrieve
+      summary: Napredak kroz programe
+      tags:
+      - analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/analytics/summary/:
+    get:
+      operationId: analytics_summary_retrieve
+      summary: Sažetak
+      parameters:
+      - in: query
+        name: tz
+        schema:
+          type: string
+        description: IANA timezone for day buckets; defaults to profile.timezone
+      tags:
+      - analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/analytics/trend/:
+    get:
+      operationId: analytics_trend_retrieve
+      summary: Niz rezultata unutar jedne konfiguracije
+      parameters:
+      - in: query
+        name: config_key
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: limit
+        schema:
+          type: integer
+        description: default 100, max 500
+      - in: query
+        name: task_version
+        schema:
+          type: integer
+        required: true
+      tags:
+      - analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/auth/csrf/:
+    get:
+      operationId: auth_csrf_retrieve
+      description: Sets the `csrftoken` cookie. Call once before the first POST; send
+        it back as `X-CSRFToken`.
+      summary: CSRF kolačić
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Csrf'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: |-
+        DRF only checks CSRF for already-authenticated session requests. Login and
+        registration must be protected too (login CSRF), so check them explicitly.
+      summary: Prijava
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      summary: Odjava
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/password/:
+    post:
+      operationId: auth_password_create
+      summary: Promjena lozinke
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordChangeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordChangeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordChangeRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      description: |-
+        DRF only checks CSRF for already-authenticated session requests. Login and
+        registration must be protected too (login CSRF), so check them explicitly.
+      summary: Registracija
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/distractions/:
+    get:
+      operationId: distractions_list
+      summary: Moja ometanja
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - distractions
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDistractionList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+    post:
+      operationId: distractions_create
+      description: repository.addDistractions(events). Body is a list. Ids already
+        stored for this user are skipped (idempotent).
+      summary: Dodaj ometanja (batch)
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - distractions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/DistractionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/DistractionRequest'
+          multipart/form-data:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/DistractionRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDistractionList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/distractions/{id}/:
+    delete:
+      operationId: distractions_destroy
+      summary: Obriši ometanje
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9a-fA-F-]{36}$
+        required: true
+      tags:
+      - distractions
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/exercise-results/:
+    get:
+      operationId: exercise_results_list
+      description: Every queryset is scoped to request.user; other users' ids return
+        404.
+      summary: Moji rezultati
+      parameters:
+      - in: query
+        name: config_key
+        schema:
+          type: string
+        description: exact configKey; compare results only within one
+      - in: query
+        name: exercise
+        schema:
+          type: string
+        description: exercise id, e.g. `stroop`
+      - in: query
+        name: from
+        schema:
+          type: string
+          format: date-time
+        description: completedAt ≥ (ISO-8601)
+      - in: query
+        name: level
+        schema:
+          type: string
+          enum:
+          - adaptive
+          - advanced
+          - beginner
+          - intermediate
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+        description: default 50, max 200
+      - in: query
+        name: task_version
+        schema:
+          type: integer
+      - in: query
+        name: to
+        schema:
+          type: string
+          format: date-time
+        description: completedAt < (ISO-8601)
+      - in: query
+        name: validation
+        schema:
+          type: string
+          enum:
+          - mismatch
+          - unverified
+          - verified
+      tags:
+      - exercise-results
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedExerciseResultList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+    post:
+      operationId: exercise_results_create
+      description: |-
+        Body is a schema-3 `ExerciseResult` exactly as the frontend stores it. The client UUID `id` is the idempotency key:
+
+        - new id → **201** with the stored result
+        - same id, byte-identical payload → **200** with the stored result (safe retry)
+        - same id, different payload or another user's id → **409** `conflict`
+
+        Result and trials are written in one transaction. For exercises with a ported scorer (currently **Stroop v1**), trials are checked for internal consistency (400 on contradictions) and metrics are recomputed; `validation.status` is `verified` or `mismatch`. All other exercises are stored as `unverified`.
+      summary: Pošalji završen rezultat
+      tags:
+      - exercise-results
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExerciseResultInputRequest'
+            examples:
+              Stroop(skraćeno):
+                value:
+                  id: 6f1c2a0e-8a43-4d1b-9a55-0c1f3e2b7d10
+                  schemaVersion: 3
+                  taskVersion: 1
+                  source: user
+                  exerciseId: stroop
+                  sessionId: 0b7e8f0c-1e2d-4c3b-8a9f-112233445566
+                  difficulty:
+                    level: beginner
+                    params:
+                      colors: 3
+                      trials: 24
+                      blocks: 1
+                      deadlineMs: 0
+                      adaptive: false
+                    options: {}
+                  configKey: stroop|default|beginner|-
+                  seed: 123456
+                  startedAt: '2026-11-15T09:00:00.000Z'
+                  completedAt: '2026-11-15T09:02:31.420Z'
+                  durationMs: 151420
+                  interruptions: 0
+                  trials:
+                  - index: 0
+                    block: 0
+                    condition: incongruent
+                    stimulus: word=blue;ink=red
+                    stimulusData:
+                      word: blue
+                      ink: red
+                      colors: 3
+                    responseMode: choice
+                    scored: true
+                    expected: red
+                    response: red
+                    correct: true
+                    rtMs: 712
+                    outcome: correct
+                    input: keyboard
+                  - … 23 more trials …
+                  metrics:
+                    accuracy: 0.958
+                    rtCongruent: 590
+                    rtNeutral: 615
+                    rtIncongruent: 702
+                    interference: 87
+                    facilitation: 25
+                    errorsIncongruent: 1
+                    timeouts: 0
+                  primaryMetric: interference
+                  accuracy: 0.958
+                  medianRtMs: 640
+                summary: Stroop (skraćeno)
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExerciseResultInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExerciseResultInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExerciseResult'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExerciseResult'
+          description: Idempotent retry; result already stored.
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/exercise-results/{id}/:
+    get:
+      operationId: exercise_results_retrieve
+      description: Every queryset is scoped to request.user; other users' ids return
+        404.
+      summary: Jedan rezultat s pokušajima
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9a-fA-F-]{36}$
+        required: true
+      tags:
+      - exercise-results
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExerciseResultDetail'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/exercises/:
+    get:
+      operationId: exercises_list
+      description: The 12 exercises with their current task version and whether the
+        server verifies their scoring.
+      summary: Katalog vježbi
+      tags:
+      - exercises
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ExerciseDefinition'
+          description: ''
+  /api/v1/focus-sessions/:
+    get:
+      operationId: focus_sessions_list
+      summary: Moje fokus sesije
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - focus-sessions
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFocusSessionList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+    post:
+      operationId: focus_sessions_create
+      description: repository.addSession(session, interruptions). One transaction.
+        Retrying the same session id returns 200 with the stored session.
+      summary: Sačuvaj fokus sesiju s prekidima
+      tags:
+      - focus-sessions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FocusSessionCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FocusSessionCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FocusSessionCreateRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FocusSession'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FocusSession'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/me/:
+    get:
+      operationId: me_retrieve
+      summary: Trenutni korisnik
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+    delete:
+      operationId: me_destroy
+      description: Permanently deletes the account and every record it owns (results,
+        trials, focus sessions, distractions, programmes). Requires the current password.
+      summary: Obriši nalog
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/me/export/:
+    get:
+      operationId: me_export_retrieve
+      description: Everything stored for the signed-in user, in the frontend `AppData`
+        shape (+ account). Served as a JSON download.
+      summary: Izvoz svih mojih podataka
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Export'
+          description: ''
+  /api/v1/me/preferences/:
+    get:
+      operationId: me_preferences_retrieve
+      summary: Podešavanja
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preferences'
+          description: ''
+    patch:
+      operationId: me_preferences_partial_update
+      summary: Izmijeni podešavanja (patch)
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPreferencesRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPreferencesRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPreferencesRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preferences'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/me/profile/:
+    get:
+      operationId: me_profile_retrieve
+      summary: Profil
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+          description: ''
+    patch:
+      operationId: me_profile_partial_update
+      summary: Izmijeni profil
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/program-runs/:
+    get:
+      operationId: program_runs_list
+      summary: Moji programi
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - program-runs
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProgramRunList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+  /api/v1/program-runs/{id}/:
+    get:
+      operationId: program_runs_retrieve
+      summary: Jedan program
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9a-fA-F-]{36}$
+        required: true
+      tags:
+      - program-runs
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgramRun'
+          description: ''
+    put:
+      operationId: program_runs_update
+      description: PUT with the client UUID creates or replaces the run (repository.saveProgramRun).
+        201 on create, 200 on update.
+      summary: Sačuvaj program (upsert)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^[0-9a-fA-F-]{36}$
+        required: true
+      tags:
+      - program-runs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgramRunRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProgramRunRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProgramRunRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgramRun'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgramRun'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Validation:
+                  value:
+                    error:
+                      code: validation
+                      message: Neispravni podaci.
+                      fields:
+                        trials:
+                        - 'trials[3].outcome: expected ''timeout'''
+                  summary: validation
+          description: Neispravni podaci
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Unauthorized:
+                  value:
+                    error:
+                      code: unauthorized
+                      message: Authentication credentials were not provided.
+                  summary: unauthorized
+          description: Nije prijavljen, nema dozvolu ili nedostaje CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                NotFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No ExerciseResult matches the given query.
+                  summary: not_found
+          description: Ne postoji ili ne pripada korisniku
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Conflict:
+                  value:
+                    error:
+                      code: conflict
+                      message: A record with this id already exists with different
+                        content.
+                  summary: conflict
+          description: Isti id, drugačiji sadržaj
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                Throttled:
+                  value:
+                    error:
+                      code: throttled
+                      message: Request was throttled. Expected available in 42 seconds.
+                  summary: throttled
+          description: Previše zahtjeva
+components:
+  schemas:
+    BlankEnum:
+      enum:
+      - ''
+    CategoryEnum:
+      enum:
+      - attention
+      - memory
+      - control
+      - speed
+      type: string
+      description: |-
+        * `attention` - Pažnja
+        * `memory` - Radna memorija
+        * `control` - Kontrola i fleksibilnost
+        * `speed` - Brzina obrade
+    CodeEnum:
+      enum:
+      - validation
+      - unauthorized
+      - forbidden
+      - csrf
+      - not_found
+      - conflict
+      - throttled
+      - too_large
+      - error
+      type: string
+      description: |-
+        * `validation` - validation
+        * `unauthorized` - unauthorized
+        * `forbidden` - forbidden
+        * `csrf` - csrf
+        * `not_found` - not_found
+        * `conflict` - conflict
+        * `throttled` - throttled
+        * `too_large` - too_large
+        * `error` - error
+    ContextRequest:
+      type: object
+      properties:
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 64
+        tzOffsetMinutes:
+          type: integer
+          maximum: 840
+          minimum: -840
+        locale:
+          type: string
+          minLength: 1
+          maxLength: 35
+        inputMethod:
+          $ref: '#/components/schemas/InputMethodEnum'
+        viewport:
+          $ref: '#/components/schemas/ViewportRequest'
+        devicePixelRatio:
+          type: number
+          format: double
+          minimum: 0
+        reducedMotion:
+          type: boolean
+        userAgent:
+          type: string
+          maxLength: 400
+        appVersion:
+          type: string
+          minLength: 1
+          maxLength: 40
+      required:
+      - appVersion
+      - devicePixelRatio
+      - inputMethod
+      - locale
+      - reducedMotion
+      - timezone
+      - tzOffsetMinutes
+      - userAgent
+      - viewport
+    Csrf:
+      type: object
+      properties:
+        csrfToken:
+          type: string
+      required:
+      - csrfToken
+    DifficultyRequest:
+      type: object
+      properties:
+        level:
+          $ref: '#/components/schemas/LevelEnum'
+        params:
+          type: object
+          additionalProperties: {}
+        options:
+          type: object
+          additionalProperties: {}
+      required:
+      - level
+      - options
+      - params
+    Distraction:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        at:
+          type: string
+          format: date-time
+        trigger:
+          $ref: '#/components/schemas/TriggerEnum'
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        sessionId:
+          type: string
+          format: uuid
+          nullable: true
+        offsetSeconds:
+          type: integer
+          minimum: 0
+          nullable: true
+        outcome:
+          oneOf:
+          - $ref: '#/components/schemas/DistractionOutcomeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        intensity:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+        note:
+          type: string
+          maxLength: 500
+      required:
+      - at
+      - id
+      - kind
+      - trigger
+    DistractionOutcomeEnum:
+      enum:
+      - resisted
+      - gave-in
+      type: string
+      description: |-
+        * `resisted` - resisted
+        * `gave-in` - gave-in
+    DistractionRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        source:
+          allOf:
+          - $ref: '#/components/schemas/RecordSourceEnum'
+          writeOnly: true
+          default: user
+        at:
+          type: string
+          format: date-time
+        trigger:
+          $ref: '#/components/schemas/TriggerEnum'
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        sessionId:
+          type: string
+          format: uuid
+          nullable: true
+        offsetSeconds:
+          type: integer
+          minimum: 0
+          nullable: true
+        outcome:
+          oneOf:
+          - $ref: '#/components/schemas/DistractionOutcomeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        intensity:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+        note:
+          type: string
+          maxLength: 500
+      required:
+      - at
+      - id
+      - kind
+      - trigger
+    Error:
+      type: object
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorBody'
+      required:
+      - error
+    ErrorBody:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/CodeEnum'
+        message:
+          type: string
+        fields:
+          type: object
+          additionalProperties: {}
+          description: Per-field messages for code=validation.
+      required:
+      - code
+      - message
+    EvidenceEnum:
+      enum:
+      - established
+      - inspired
+      - exploratory
+      type: string
+      description: |-
+        * `established` - Utemeljen postupak
+        * `inspired` - Inspirisan postupkom
+        * `exploratory` - Istraživački
+    ExerciseDefinition:
+      type: object
+      properties:
+        id:
+          type: string
+          maxLength: 40
+          pattern: ^[-a-zA-Z0-9_]+$
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        evidence:
+          $ref: '#/components/schemas/EvidenceEnum'
+        minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        levels: {}
+        variants: {}
+        taskVersion:
+          type: integer
+          nullable: true
+          readOnly: true
+        serverScoring:
+          type: boolean
+          readOnly: true
+      required:
+      - category
+      - evidence
+      - id
+      - minutes
+      - serverScoring
+      - taskVersion
+    ExerciseResult:
+      type: object
+      description: 'Read shape: the frontend ExerciseResult plus server-side verification
+        fields.'
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        schemaVersion:
+          type: integer
+        taskVersion:
+          type: integer
+        source:
+          type: string
+          readOnly: true
+        exerciseId:
+          type: string
+        sessionId:
+          type: string
+          format: uuid
+        variant:
+          type: string
+          maxLength: 40
+        difficulty:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        configKey:
+          type: string
+        seed:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        startedAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+        durationMs:
+          type: integer
+        interruptions:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        trialCount:
+          type: integer
+        metrics: {}
+        primaryMetric:
+          type: string
+        accuracy:
+          type: number
+          format: double
+        medianRtMs:
+          type: integer
+          nullable: true
+        context:
+          nullable: true
+        validation:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        receivedAt:
+          type: string
+          format: date-time
+      required:
+      - accuracy
+      - completedAt
+      - configKey
+      - difficulty
+      - durationMs
+      - exerciseId
+      - id
+      - medianRtMs
+      - primaryMetric
+      - receivedAt
+      - schemaVersion
+      - seed
+      - sessionId
+      - source
+      - startedAt
+      - taskVersion
+      - trialCount
+      - validation
+    ExerciseResultDetail:
+      type: object
+      description: 'Read shape: the frontend ExerciseResult plus server-side verification
+        fields.'
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        schemaVersion:
+          type: integer
+        taskVersion:
+          type: integer
+        source:
+          type: string
+          readOnly: true
+        exerciseId:
+          type: string
+        sessionId:
+          type: string
+          format: uuid
+        variant:
+          type: string
+          maxLength: 40
+        difficulty:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        configKey:
+          type: string
+        seed:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        startedAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+        durationMs:
+          type: integer
+        interruptions:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        trialCount:
+          type: integer
+        metrics: {}
+        primaryMetric:
+          type: string
+        accuracy:
+          type: number
+          format: double
+        medianRtMs:
+          type: integer
+          nullable: true
+        context:
+          nullable: true
+        validation:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        receivedAt:
+          type: string
+          format: date-time
+        trials:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrialOutput'
+          readOnly: true
+      required:
+      - accuracy
+      - completedAt
+      - configKey
+      - difficulty
+      - durationMs
+      - exerciseId
+      - id
+      - medianRtMs
+      - primaryMetric
+      - receivedAt
+      - schemaVersion
+      - seed
+      - sessionId
+      - source
+      - startedAt
+      - taskVersion
+      - trialCount
+      - trials
+      - validation
+    ExerciseResultInputRequest:
+      type: object
+      description: |-
+        POST body: a schema-3 ExerciseResult exactly as the frontend stores it.
+        Mirrors validateExerciseResult() in src/data/validate.ts, plus stricter checks.
+      properties:
+        id:
+          type: string
+          format: uuid
+        schemaVersion:
+          type: integer
+        taskVersion:
+          type: integer
+          minimum: 1
+        source:
+          type: string
+          minLength: 1
+        exerciseId:
+          type: string
+          minLength: 1
+        sessionId:
+          type: string
+          format: uuid
+        variant:
+          type: string
+          minLength: 1
+          maxLength: 40
+        difficulty:
+          $ref: '#/components/schemas/DifficultyRequest'
+        configKey:
+          type: string
+          minLength: 1
+          maxLength: 200
+        seed:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        startedAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+        durationMs:
+          type: integer
+          maximum: 21600000
+          minimum: 0
+        interruptions:
+          type: integer
+          maximum: 1000
+          minimum: 0
+        trials:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrialRequest'
+        metrics:
+          type: object
+          additionalProperties:
+            type: number
+            format: double
+        primaryMetric:
+          type: string
+          minLength: 1
+          maxLength: 40
+        accuracy:
+          type: number
+          format: double
+          maximum: 1
+          minimum: 0
+        medianRtMs:
+          type: integer
+          minimum: 0
+        context:
+          $ref: '#/components/schemas/ContextRequest'
+      required:
+      - accuracy
+      - completedAt
+      - configKey
+      - difficulty
+      - durationMs
+      - exerciseId
+      - id
+      - interruptions
+      - metrics
+      - primaryMetric
+      - schemaVersion
+      - seed
+      - sessionId
+      - source
+      - startedAt
+      - taskVersion
+      - trials
+    Export:
+      type: object
+      properties:
+        account:
+          type: object
+          additionalProperties: {}
+        data:
+          type: object
+          additionalProperties: {}
+      required:
+      - account
+      - data
+    FocusSession:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        goal:
+          type: string
+          maxLength: 200
+        plannedMinutes:
+          type: integer
+          maximum: 240
+          minimum: 1
+        startedAt:
+          type: string
+          format: date-time
+        endedAt:
+          type: string
+          format: date-time
+        focusedSeconds:
+          type: integer
+          maximum: 21600
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        rating:
+          oneOf:
+          - $ref: '#/components/schemas/RatingEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+      required:
+      - endedAt
+      - focusedSeconds
+      - id
+      - plannedMinutes
+      - startedAt
+      - status
+    FocusSessionCreateRequest:
+      type: object
+      description: 'repository.addSession(session, interruptions): both are stored
+        in one transaction.'
+      properties:
+        session:
+          $ref: '#/components/schemas/FocusSessionRequest'
+        interruptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/DistractionRequest'
+      required:
+      - session
+    FocusSessionRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        source:
+          allOf:
+          - $ref: '#/components/schemas/RecordSourceEnum'
+          writeOnly: true
+          default: user
+        goal:
+          type: string
+          maxLength: 200
+        plannedMinutes:
+          type: integer
+          maximum: 240
+          minimum: 1
+        startedAt:
+          type: string
+          format: date-time
+        endedAt:
+          type: string
+          format: date-time
+        focusedSeconds:
+          type: integer
+          maximum: 21600
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        rating:
+          oneOf:
+          - $ref: '#/components/schemas/RatingEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+      required:
+      - endedAt
+      - focusedSeconds
+      - id
+      - plannedMinutes
+      - startedAt
+      - status
+    GoalsEnum:
+      enum:
+      - study
+      - deep-work
+      - less-scrolling
+      - attention-practice
+      - better-breaks
+      type: string
+      description: |-
+        * `study` - study
+        * `deep-work` - deep-work
+        * `less-scrolling` - less-scrolling
+        * `attention-practice` - attention-practice
+        * `better-breaks` - better-breaks
+    InputEnum:
+      enum:
+      - keyboard
+      - mouse
+      - touch
+      - pen
+      type: string
+      description: |-
+        * `keyboard` - keyboard
+        * `mouse` - mouse
+        * `touch` - touch
+        * `pen` - pen
+    InputMethodEnum:
+      enum:
+      - keyboard
+      - mouse
+      - touch
+      - pen
+      - mixed
+      - none
+      type: string
+      description: |-
+        * `keyboard` - keyboard
+        * `mouse` - mouse
+        * `touch` - touch
+        * `pen` - pen
+        * `mixed` - mixed
+        * `none` - none
+    KindEnum:
+      enum:
+      - interruption
+      - urge
+      type: string
+      description: |-
+        * `interruption` - Prekid u fokusu
+        * `urge` - Poriv
+    LevelEnum:
+      enum:
+      - beginner
+      - intermediate
+      - advanced
+      - adaptive
+      type: string
+      description: |-
+        * `beginner` - Početni
+        * `intermediate` - Srednji
+        * `advanced` - Napredni
+        * `adaptive` - Prilagodljivi
+    LocaleEnum:
+      enum:
+      - me
+      - en
+      type: string
+      description: |-
+        * `me` - me
+        * `en` - en
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - email
+      - password
+    Me:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        isStaff:
+          type: boolean
+          readOnly: true
+        roles:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        dateJoined:
+          type: string
+          format: date-time
+          readOnly: true
+        profile:
+          allOf:
+          - $ref: '#/components/schemas/Profile'
+          readOnly: true
+        preferences:
+          allOf:
+          - $ref: '#/components/schemas/Preferences'
+          readOnly: true
+      required:
+      - dateJoined
+      - email
+      - id
+      - isStaff
+      - preferences
+      - profile
+      - roles
+    MotionEnum:
+      enum:
+      - system
+      - reduce
+      - full
+      type: string
+      description: |-
+        * `system` - system
+        * `reduce` - reduce
+        * `full` - full
+    PaginatedDistractionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Distraction'
+    PaginatedExerciseResultList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExerciseResult'
+    PaginatedFocusSessionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FocusSession'
+    PaginatedProgramRunList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProgramRun'
+    PasswordChangeRequest:
+      type: object
+      properties:
+        currentPassword:
+          type: string
+          writeOnly: true
+          minLength: 1
+        newPassword:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+      required:
+      - currentPassword
+      - newPassword
+    PatchedPreferencesRequest:
+      type: object
+      properties:
+        theme:
+          $ref: '#/components/schemas/ThemeEnum'
+        motion:
+          $ref: '#/components/schemas/MotionEnum'
+        textSize:
+          $ref: '#/components/schemas/TextSizeEnum'
+        highContrast:
+          type: boolean
+        locale:
+          $ref: '#/components/schemas/LocaleEnum'
+        showDemoData:
+          type: boolean
+        defaultFocusMinutes:
+          type: integer
+          maximum: 120
+          minimum: 5
+        stimulusPatterns:
+          type: boolean
+    PatchedProfileRequest:
+      type: object
+      description: Frontend Profile plus server-side timezone and research consent.
+        staff_note is never exposed.
+      properties:
+        name:
+          type: string
+          maxLength: 40
+        goals:
+          type: array
+          items:
+            $ref: '#/components/schemas/GoalsEnum'
+          maxItems: 5
+        onboardedAt:
+          type: string
+          format: date-time
+          nullable: true
+        timezone:
+          type: string
+          minLength: 1
+          description: IANA zona za grupisanje po danima.
+          maxLength: 64
+        researchConsent:
+          type: boolean
+    Preferences:
+      type: object
+      properties:
+        theme:
+          $ref: '#/components/schemas/ThemeEnum'
+        motion:
+          $ref: '#/components/schemas/MotionEnum'
+        textSize:
+          $ref: '#/components/schemas/TextSizeEnum'
+        highContrast:
+          type: boolean
+        locale:
+          $ref: '#/components/schemas/LocaleEnum'
+        showDemoData:
+          type: boolean
+        defaultFocusMinutes:
+          type: integer
+          maximum: 120
+          minimum: 5
+        stimulusPatterns:
+          type: boolean
+    Profile:
+      type: object
+      description: Frontend Profile plus server-side timezone and research consent.
+        staff_note is never exposed.
+      properties:
+        name:
+          type: string
+          maxLength: 40
+        goals:
+          type: array
+          items:
+            $ref: '#/components/schemas/GoalsEnum'
+          maxItems: 5
+        onboardedAt:
+          type: string
+          format: date-time
+          nullable: true
+        timezone:
+          type: string
+          description: IANA zona za grupisanje po danima.
+          maxLength: 64
+        researchConsent:
+          type: boolean
+    ProgramIdEnum:
+      enum:
+      - daily-focus
+      - memory-control
+      - deep-work-prep
+      - balanced
+      type: string
+      description: |-
+        * `daily-focus` - Daily Focus
+        * `memory-control` - Memory Control
+        * `deep-work-prep` - Deep Work Prep
+        * `balanced` - Balanced
+    ProgramRun:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        programId:
+          $ref: '#/components/schemas/ProgramIdEnum'
+        startedAt:
+          type: string
+          format: date-time
+        steps:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          maxItems: 12
+        completed:
+          type: array
+          items:
+            type: string
+            nullable: true
+            maxLength: 64
+          maxItems: 12
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+        abandonedAt:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - completed
+      - id
+      - programId
+      - startedAt
+      - steps
+    ProgramRunRequest:
+      type: object
+      properties:
+        programId:
+          $ref: '#/components/schemas/ProgramIdEnum'
+        startedAt:
+          type: string
+          format: date-time
+        steps:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          maxItems: 12
+        completed:
+          type: array
+          items:
+            type: string
+            nullable: true
+            minLength: 1
+            maxLength: 64
+          maxItems: 12
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+        abandonedAt:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - completed
+      - programId
+      - startedAt
+      - steps
+    RatingEnum:
+      enum:
+      - hard
+      - okay
+      - good
+      type: string
+      description: |-
+        * `hard` - hard
+        * `okay` - okay
+        * `good` - good
+    RecordSourceEnum:
+      enum:
+      - user
+      type: string
+      description: '* `user` - user'
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+        name:
+          type: string
+          maxLength: 40
+      required:
+      - email
+      - password
+    ResponseModeEnum:
+      enum:
+      - choice
+      - detection
+      - recall
+      type: string
+      description: |-
+        * `choice` - choice
+        * `detection` - detection
+        * `recall` - recall
+    StatusEnum:
+      enum:
+      - completed
+      - ended-early
+      type: string
+      description: |-
+        * `completed` - Završena
+        * `ended-early` - Završena ranije
+    TextSizeEnum:
+      enum:
+      - default
+      - large
+      type: string
+      description: |-
+        * `default` - default
+        * `large` - large
+    ThemeEnum:
+      enum:
+      - light
+      - dark
+      - system
+      type: string
+      description: |-
+        * `light` - light
+        * `dark` - dark
+        * `system` - system
+    TrialOutcomeEnum:
+      enum:
+      - correct
+      - correct-rejection
+      - false-alarm
+      - hit
+      - incorrect
+      - miss
+      - timeout
+      type: string
+      description: |-
+        * `correct` - correct
+        * `correct-rejection` - correct-rejection
+        * `false-alarm` - false-alarm
+        * `hit` - hit
+        * `incorrect` - incorrect
+        * `miss` - miss
+        * `timeout` - timeout
+    TrialOutput:
+      type: object
+      properties:
+        index:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        block:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        condition:
+          type: string
+          maxLength: 40
+        stimulus:
+          type: string
+          maxLength: 200
+        stimulusData: {}
+        responseMode:
+          type: string
+        scored:
+          type: boolean
+        expected:
+          type: string
+          nullable: true
+          maxLength: 80
+        response:
+          type: string
+          nullable: true
+          maxLength: 80
+        correct:
+          type: boolean
+        rtMs:
+          type: integer
+        outcome:
+          type: string
+          maxLength: 20
+        anticipation:
+          type: boolean
+        level:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+        input:
+          type: string
+          maxLength: 10
+      required:
+      - condition
+      - correct
+      - index
+      - outcome
+      - responseMode
+      - rtMs
+      - stimulus
+      - stimulusData
+    TrialRequest:
+      type: object
+      properties:
+        index:
+          type: integer
+          minimum: 0
+        block:
+          type: integer
+          minimum: 0
+        condition:
+          type: string
+          minLength: 1
+          maxLength: 40
+        stimulus:
+          type: string
+          maxLength: 200
+        stimulusData:
+          type: object
+          additionalProperties: {}
+        responseMode:
+          $ref: '#/components/schemas/ResponseModeEnum'
+        scored:
+          type: boolean
+        expected:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 80
+        response:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 80
+        correct:
+          type: boolean
+        rtMs:
+          type: integer
+          maximum: 600000
+          minimum: 0
+          nullable: true
+        outcome:
+          $ref: '#/components/schemas/TrialOutcomeEnum'
+        anticipation:
+          type: boolean
+        level:
+          type: integer
+        input:
+          $ref: '#/components/schemas/InputEnum'
+      required:
+      - block
+      - condition
+      - correct
+      - expected
+      - index
+      - outcome
+      - response
+      - responseMode
+      - rtMs
+      - scored
+      - stimulus
+    TriggerEnum:
+      enum:
+      - notification
+      - phone-urge
+      - social
+      - thought
+      - person
+      - noise
+      - boredom
+      - fatigue
+      - stress
+      - avoidance
+      type: string
+      description: |-
+        * `notification` - notification
+        * `phone-urge` - phone-urge
+        * `social` - social
+        * `thought` - thought
+        * `person` - person
+        * `noise` - noise
+        * `boredom` - boredom
+        * `fatigue` - fatigue
+        * `stress` - stress
+        * `avoidance` - avoidance
+    ViewportRequest:
+      type: object
+      properties:
+        width:
+          type: integer
+          minimum: 0
+        height:
+          type: integer
+          minimum: 0
+      required:
+      - height
+      - width
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+tags:
+- name: auth
+  description: Session login/registration. `GET /auth/csrf/` first, then send `X-CSRFToken`
+    on every POST/PUT/PATCH/DELETE.
+- name: me
+  description: Profile, preferences, data export and account deletion.
+- name: exercises
+  description: Exercise catalogue.
+- name: exercise-results
+  description: Schema-3 results. Client UUID = idempotency key.
+- name: program-runs
+  description: Programme runs (upsert by id).
+- name: focus-sessions
+  description: Focus timer sessions with their interruptions.
+- name: distractions
+  description: Interruptions and urges.
+- name: analytics
+  description: Per-user aggregates of stored records. No composite scores.
