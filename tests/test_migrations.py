@@ -13,7 +13,7 @@ def test_no_missing_migrations():
 def test_seeded_reference_data_matches_frontend():
     assert ExerciseDefinition.objects.count() == 12
     assert ExerciseTaskVersion.objects.filter(version=1).count() == 12
-    assert list(ExerciseTaskVersion.objects.filter(server_scoring=True).values_list("exercise_id", flat=True).order_by("exercise_id")) == ["flanker", "go-no-go", "stroop", "sustained-attention", "task-switching"]
+    assert list(ExerciseTaskVersion.objects.filter(server_scoring=True).values_list("exercise_id", flat=True).order_by("exercise_id")) == ["flanker", "go-no-go", "stroop", "sustained-attention", "task-switching", "visual-search"]
     assert ExerciseDefinition.objects.get(pk="rule-shift").levels == ["beginner", "intermediate", "advanced"]
 
 

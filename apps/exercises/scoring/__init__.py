@@ -9,7 +9,7 @@ Add an entry only together with golden fixtures exported from the frontend.
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import flanker, go_no_go, stroop, sustained_attention, task_switching
+from . import flanker, go_no_go, stroop, sustained_attention, task_switching, visual_search
 from .common import trial_accuracy
 
 
@@ -32,6 +32,7 @@ SCORERS: dict[tuple[str, int], Scorer] = {
     ("go-no-go", 1): _from(go_no_go),
     ("sustained-attention", 1): _from(sustained_attention),
     ("task-switching", 1): _from(task_switching),
+    ("visual-search", 1): _from(visual_search),
 }
 
 FLOAT_TOLERANCE = 1e-9

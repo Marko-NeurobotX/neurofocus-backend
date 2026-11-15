@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from apps.exercises.scoring import SCORERS, verify
-from apps.exercises.scoring.common import js_round, js_sum, median, sd
+from apps.exercises.scoring.common import anticipation_consistent, js_round, js_sum, median, sd, slope
 from apps.exercises.scoring.flanker import adaptive_step
 from apps.exercises.scoring.go_no_go import adaptive_go_probability
 from apps.exercises.scoring.task_switching import CSI_STEPS, adaptive_csi_step
@@ -128,6 +128,38 @@ def test_sart_fixtures_cover_conditional_pre_error_metrics():
     for r in rs:
         digits = [t["stimulusData"]["digit"] for t in r["trials"]]
         assert digits.count(3) == len(digits) // 9
+
+
+def test_visual_search_fixtures_cover_every_primary_metric_and_both_directions():
+    rs = GOLDEN["visual-search"]
+    assert {r["primaryMetric"] for r in rs} == {"slopeFeature", "slopeConjunction", "rtPresent"}
+    moves = set()
+    for r in rs:
+        if r["difficulty"]["level"] == "adaptive":
+            sizes = [r["trials"][i]["level"] for i in range(0, 48, 8)]
+            moves |= {(b > a) - (b < a) for a, b in zip(sizes, sizes[1:])}
+    assert moves == {-1, 0, 1}
+
+
+def test_slope_matches_metrics_ts():
+    assert slope([4, 8, 16], [500, 600, 800]) == 25.0
+    assert slope([8, 8], [500, 700]) == 0  # no spread in x
+    assert slope([4], [500]) == 0
+    assert slope([4, 8], [600, 500]) == -25.0
+
+
+@pytest.mark.parametrize(
+    "rt,flag,ok",
+    [
+        (149, True, True), (149, False, False),
+        (150, True, True), (150, False, True),  # raw 149.5–149.99 rounds to 150 but was flagged
+        (151, False, True), (151, True, False),
+        (None, False, True), (None, True, False),
+    ],
+)
+def test_anticipation_flag_allows_the_rounding_boundary(rt, flag, ok):
+    t = {"rtMs": rt, **({"anticipation": True} if flag else {})}
+    assert anticipation_consistent(t) is ok
 
 
 def test_sums_left_to_right_like_javascript():

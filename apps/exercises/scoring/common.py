@@ -50,6 +50,20 @@ def trial_accuracy(records: list[Trial]) -> float:
     return sum(1 for r in scored if r["correct"]) / len(scored) if scored else 0
 
 
+def anticipation_consistent(t: Trial) -> bool:
+    """
+    recordTrial() flags an anticipation from the *raw* RT (< 150 ms) and stores the RT
+    rounded. A raw 149.6 ms is stored as 150 with the flag set, so at exactly 150 either is valid.
+    """
+    rt = t.get("rtMs")
+    flagged = bool(t.get("anticipation"))
+    if rt is None:
+        return not flagged
+    if rt == ANTICIPATION_MS:
+        return True
+    return flagged == (rt < ANTICIPATION_MS)
+
+
 def step_rule(acc: float, up: float, down: float) -> int:
     """Block-wise step rule shared by every adaptive level (metrics.ts stepRule)."""
     if acc >= up:
@@ -78,8 +92,8 @@ def check_choice_response(t: Trial, at: str, responses: list[str], deadline_ms: 
         p.append(f"{at}.rtMs: must be null exactly when there is no response")
     if rt is not None and deadline_ms and rt > deadline_ms + 250:
         p.append(f"{at}.rtMs: exceeds the response deadline")
-    if bool(t.get("anticipation")) != (rt is not None and rt < ANTICIPATION_MS):
-        p.append(f"{at}.anticipation: must be set exactly when rtMs < {ANTICIPATION_MS}")
+    if not anticipation_consistent(t):
+        p.append(f"{at}.anticipation: must be set exactly when the response came faster than {ANTICIPATION_MS} ms")
     if t["responseMode"] != "choice":
         p.append(f"{at}.responseMode: must be 'choice'")
     if not t["scored"]:
@@ -133,8 +147,21 @@ def check_detection_response(t: Trial, at: str, responses: list[str], deadline_m
         p.append(f"{at}.rtMs: must be null exactly when there is no response")
     if rt is not None and deadline_ms and rt > deadline_ms + 250:
         p.append(f"{at}.rtMs: exceeds the response window")
-    if bool(t.get("anticipation")) != (rt is not None and rt < ANTICIPATION_MS):
-        p.append(f"{at}.anticipation: must be set exactly when rtMs < {ANTICIPATION_MS}")
+    if not anticipation_consistent(t):
+        p.append(f"{at}.anticipation: must be set exactly when the response came faster than {ANTICIPATION_MS} ms")
     if t["responseMode"] != "detection":
         p.append(f"{at}.responseMode: must be 'detection'")
     return p
+
+
+def slope(xs: list[float], ys: list[float]) -> float:
+    """Ordinary least-squares slope of y on x, rounded to 0.1 (metrics.ts slope)."""
+    if len(xs) < 2:
+        return 0
+    mx, my = mean(xs), mean(ys)
+    num = 0
+    den = 0
+    for x, y in zip(xs, ys):
+        num = num + (x - mx) * (y - my)
+        den = den + (x - mx) ** 2
+    return 0 if den == 0 else js_round(num / den * 10) / 10

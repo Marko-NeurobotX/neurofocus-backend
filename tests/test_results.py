@@ -160,9 +160,9 @@ def test_tampered_metric_is_stored_as_mismatch(auth, stroop_payload):
 
 def test_unported_exercise_is_unverified(auth):
     p = {
-        "id": str(uuid.uuid4()), "schemaVersion": 3, "taskVersion": 1, "source": "user", "exerciseId": "visual-search",
+        "id": str(uuid.uuid4()), "schemaVersion": 3, "taskVersion": 1, "source": "user", "exerciseId": "pattern-recognition",
         "sessionId": str(uuid.uuid4()), "difficulty": {"level": "beginner", "params": {"trials": 2}, "options": {}},
-        "configKey": "visual-search|default|beginner|-", "seed": 1, "startedAt": "2026-11-01T09:00:00.000Z",
+        "configKey": "pattern-recognition|default|beginner|-", "seed": 1, "startedAt": "2026-11-01T09:00:00.000Z",
         "completedAt": "2026-11-01T09:01:00.000Z", "durationMs": 60000, "interruptions": 0,
         "trials": [
             {"index": 0, "block": 0, "condition": "congruent", "stimulus": "<<<<<", "responseMode": "choice", "scored": True,
@@ -235,5 +235,5 @@ def test_exercise_catalogue(client, db):
     assert len(r.data) == 12
     by_id = {e["id"]: e for e in r.data}
     assert by_id["stroop"]["serverScoring"] is True and by_id["flanker"]["serverScoring"] is True
-    assert sum(e["serverScoring"] for e in r.data) == 5
+    assert sum(e["serverScoring"] for e in r.data) == 6
     assert by_id["n-back"]["variants"] == ["position", "symbol"]
