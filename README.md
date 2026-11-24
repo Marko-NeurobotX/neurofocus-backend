@@ -70,7 +70,7 @@ Migrating also seeds the 12 exercises and task version 1, and creates the staff 
 The tests use PostgreSQL. pytest-django creates `test_neurofocus`, so the database user needs the `CREATEDB` privilege.
 
 ```bash
-.venv/bin/pytest            # 939 tests
+.venv/bin/pytest            # 943 tests
 .venv/bin/pytest --create-db  # after changing migrations
 ```
 
@@ -339,6 +339,20 @@ Without `EXPORT_GOLDEN`, that test is skipped.
 | analytics | `DistractionEvent` | FK to its focus session for interruptions. |
 
 Every API queryset filters on `request.user`.
+
+## Synthetic demo dataset
+
+For demonstrations and screenshots only: 50 **synthetic** accounts (`demo-NN@demo.neurofocus.test`, named "Demo NN", with a staff note saying so) with exercise results, focus sessions and distractions over four weeks.
+
+- **Generation.** The frontend's `tests/export-demo-dataset.test.ts` generates every session with the app's own exercise engines; only the answers are simulated.
+- **Loading.** `seed_demo` sends every result through the same validation and server re-scoring as the API.
+- **Sign-in.** Demo accounts can sign in only when `DEMO_PASSWORD` is set while loading.
+- **Removal.** `--remove` deletes only accounts on the demo domain.
+
+```bash
+.venv/bin/python manage.py seed_demo --file var/demo/demo_dataset.json --reset
+.venv/bin/python manage.py seed_demo --remove
+```
 
 ## Admin and roles
 
