@@ -1,0 +1,38 @@
+# NeuroFocus backend only (the frontend runs on Vercel and proxies /api/* here).
+# Serves /api, /admin and /static over HTTPS. Replace api.example.org and paths.
+# See docs/VERCEL_I_VLASTITI_SERVER.md.
+
+upstream neurofocus_django { server 127.0.0.1:8000; }
+
+server {
+    listen 80;
+    server_name api.example.org;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name api.example.org;
+
+    ssl_certificate     /etc/letsencrypt/live/api.example.org/fullchain.pem;   # free, e.g. Let's Encrypt (certbot)
+    ssl_certificate_key /etc/letsencrypt/live/api.example.org/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    add_header Strict-Transport-Security "max-age=2592000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy same-origin always;
+
+    client_max_body_size 5m;   # largest exercise result with all trials is far below this
+
+    # Overwrite (never append) forwarding headers: Django trusts X-Forwarded-Proto.
+    proxy_set_header Host              $host;
+    proxy_set_header X-Forwarded-For   $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    location /api/    { proxy_pass http://neurofocus_django; }
+    location /admin/  { proxy_pass http://neurofocus_django; }
+    location /static/ { alias /srv/neurofocus-backend/staticfiles/; expires 30d; access_log off; }
+    location = /      { return 302 /admin/; }
+    location /        { return 404; }
+}

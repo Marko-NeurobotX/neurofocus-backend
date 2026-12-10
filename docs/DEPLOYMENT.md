@@ -2,6 +2,8 @@
 
 This document covers configuration only; nothing here has been deployed. Everything below is free software.
 
+Frontend on Vercel and only the backend on your own server: see [VERCEL_I_VLASTITI_SERVER.md](VERCEL_I_VLASTITI_SERVER.md) (step by step, in Montenegrin).
+
 ## Shape
 
 ```

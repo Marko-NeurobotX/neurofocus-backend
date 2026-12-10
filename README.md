@@ -70,7 +70,7 @@ Migrating also seeds the 12 exercises and task version 1, and creates the staff 
 The tests use PostgreSQL. pytest-django creates `test_neurofocus`, so the database user needs the `CREATEDB` privilege.
 
 ```bash
-.venv/bin/pytest            # 943 tests
+.venv/bin/pytest            # 947 tests
 .venv/bin/pytest --create-db  # after changing migrations
 ```
 
