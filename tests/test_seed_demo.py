@@ -66,3 +66,25 @@ def test_refuses_files_that_are_not_marked_demo_data(tmp_path, email, synthetic,
     with pytest.raises(CommandError, match=needle):
         call_command("seed_demo", file=str(dataset(tmp_path, email=email, synthetic=synthetic)))
     assert not ExerciseResult.objects.exists()
+
+
+def test_loads_a_gzipped_file(tmp_path):
+    import gzip
+
+    plain = dataset(tmp_path)
+    packed = tmp_path / "demo.json.gz"
+    packed.write_bytes(gzip.compress(plain.read_bytes()))
+    call_command("seed_demo", file=str(packed))
+    assert ExerciseResult.objects.filter(user__email="demo-01@demo.neurofocus.test").count() == 2
+
+
+def test_the_bundled_dataset_is_synthetic_and_demo_only():
+    import gzip
+
+    from apps.accounts.management.commands.seed_demo import DEFAULT_FILE, DOMAIN
+
+    data = json.loads(gzip.decompress(DEFAULT_FILE.read_bytes()))
+    assert data["synthetic"] is True
+    assert len(data["users"]) == 50
+    assert all(u["email"].endswith(f"@{DOMAIN}") for u in data["users"])
+    assert "password" not in json.dumps(data).lower()

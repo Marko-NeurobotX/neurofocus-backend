@@ -12,7 +12,13 @@ Profesor (pregledač) ──HTTPS──▶ https://<projekat>.vercel.app   (Next
                                  PostgreSQL
 ```
 
-Pregledač razgovara samo sa Vercel adresom. Vercel prosljeđuje `/api/*` vašem serveru, pa su sesijski kolačići „first-party“ i ne treba CORS. Admin panel profesori otvaraju direktno na adresi servera.
+Pregledač razgovara samo sa Vercel adresom. Vercel prosljeđuje `/api/*` vašem serveru, pa su sesijski kolačići „first-party“ i ne treba CORS.
+
+Admin panel je dostupan na dva načina:
+- direktno na adresi servera;
+- **preko Vercela**, na `https://<projekat>.vercel.app/admin/`: Vercel prosljeđuje i `/admin/` i `/static/`. Ovo je korisno kada neka mreža blokira domen servera. Na primjer, Crnogorski Telekom je 11. 12. 2026. preusmjeravao `*.unitix.me` na `block.telekom.net`; preko Vercela korisnik nikad ne kontaktira taj domen direktno.
+
+Admin i aplikacija na istoj Vercel adresi dijele isti sesijski kolačić: prijava u admin odjavljuje korisnika aplikacije u tom pregledaču. Za admin koristite poseban prozor (privatni) ili drugi pregledač.
 
 Šta je u kodu već pripremljeno za ovaj raspored:
 - **Bez keširanja:** svi `/api/` odgovori šalju `Cache-Control: no-store, private` (`config/middleware.py`). Vercel kešira odgovore spoljnog proksija ako ga zaglavlja ne spriječe, pa je ovo obavezno da korisnik nikad ne dobije tuđi odgovor iz keša.
@@ -80,7 +86,9 @@ Pretpostavka: Linux server sa javnim imenom (npr. `api.example.org`), Python 3.1
 ## 2. Frontend na Vercelu
 
 1. Na Vercelu: **Add New → Project →** uvezite repozitorijum frontenda sa GitHuba. Framework se prepoznaje sam (Next.js).
-2. **Environment Variables:** `NEUROFOCUS_API_ORIGIN = https://api.example.org` (bez kose crte na kraju; ako je dodate, uklanja se automatski).
+2. **Environment Variables:**
+   - `NEUROFOCUS_API_ORIGIN = https://api.example.org` (bez kose crte na kraju; ako je dodate, uklanja se automatski)
+   - `NEUROFOCUS_ADMIN_ORIGIN = https://admin.example.org`: samo ako admin radi na drugom hostu nego API; bez nje se koristi API adresa
 3. **Deploy.** Proksi se čita pri buildu: ako kasnije promijenite varijablu, pokrenite novi deploy (Deployments → Redeploy).
 4. Upišite dobijenu **produkcionu** adresu (`https://<projekat>.vercel.app`) u `DJANGO_CSRF_TRUSTED_ORIGINS` i `NEUROFOCUS_FRONTEND_URL` na serveru, pa restartujte servis:
    ```bash
@@ -97,19 +105,11 @@ Nalog i lozinke za profesore su posebni, nikad vaši lični, i nikad u repozitor
    .venv/bin/python manage.py createsuperuser
    ```
    Npr. `profesor-admin@<vaš domen>` sa novom jakom lozinkom. Superuser vidi i može da mijenja sve; ako želite da profesori samo gledaju, napravite običan staff nalog i dodijelite mu grupe „Istraživač“ i „Podrška“.
-2. **Sintetički demo podaci** (50 naloga sa istorijom), da dashboard i analitika ne budu prazni:
-   - Na svom računaru, u frontend repozitorijumu, napravite svjež skup sa današnjim datumima:
-     ```bash
-     EXPORT_DEMO=../neurofocus-backend/var/demo/demo_dataset.json npx vitest run tests/export-demo-dataset.test.ts
-     ```
-   - Prebacite fajl na server:
-     ```bash
-     scp ../neurofocus-backend/var/demo/demo_dataset.json <server>:/srv/neurofocus-backend/var/demo/
-     ```
-   - Na serveru ga učitajte sa **novom** lozinkom (ne onom sa vašeg računara):
-     ```bash
-     DEMO_PASSWORD='<nova lozinka>' .venv/bin/python manage.py seed_demo --file var/demo/demo_dataset.json --reset
-     ```
+2. **Sintetički demo podaci** (50 naloga sa istorijom), da dashboard i analitika ne budu prazni. Skup je u repozitorijumu (`demo/demo_dataset.json.gz`), pa na serveru posle `git pull` treba samo (sa **novom** lozinkom, ne onom sa vašeg računara):
+   ```bash
+   DEMO_PASSWORD='<nova lozinka>' .venv/bin/python manage.py seed_demo --reset
+   ```
+   Za svjež skup sa današnjim datumima: u frontend repozitorijumu pokrenite `EXPORT_DEMO=../neurofocus-backend/demo/demo_dataset.json npx vitest run tests/export-demo-dataset.test.ts`, pa `gzip -9 -f` taj fajl, commitujte i povucite na server.
    - Korisnički nalog za profesore je npr. `demo-01@demo.neurofocus.test` (svih 50 demo naloga ima istu lozinku). Profesori mogu i da se registruju sami.
 3. Adresu aplikacije, adresu admina i oba naloga pošaljite samo profesorima (u predaji ili mailom).
 
@@ -118,7 +118,7 @@ Nalog i lozinke za profesore su posebni, nikad vaši lični, i nikad u repozitor
 - [ ] `https://<projekat>.vercel.app` se otvara; prijava demo nalogom radi; kontrolna tabla prikazuje podatke.
 - [ ] Odrađena kratka vježba se čuva i ima oznaku „Provjereno na serveru“.
 - [ ] Registracija novog naloga radi.
-- [ ] `https://api.example.org/admin/` se otvara sa stilom (CSS), i prijava admin nalogom za profesore radi.
+- [ ] `https://<projekat>.vercel.app/admin/` (i direktno `https://api.example.org/admin/`) se otvara sa stilom (CSS), i prijava admin nalogom za profesore radi.
 - [ ] U alatima za programere (Network) odgovori `/api/v1/…` imaju `cache-control: … no-store …`.
 - [ ] Repozitorijumi na GitHubu ne sadrže `.env` ni `var/`.
 

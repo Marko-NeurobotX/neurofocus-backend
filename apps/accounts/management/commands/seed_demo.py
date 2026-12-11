@@ -8,6 +8,7 @@ verification status is the server's own. Accounts are recognisable everywhere: t
 e-mail domain demo.neurofocus.test, the name "Demo NN" and a staff note saying the
 account is synthetic.
 
+    .venv/bin/python manage.py seed_demo --reset            # uses demo/demo_dataset.json.gz from the repository
     .venv/bin/python manage.py seed_demo --file var/demo/demo_dataset.json --reset
     .venv/bin/python manage.py seed_demo --remove
 
@@ -15,6 +16,7 @@ Demo accounts get a usable password only when DEMO_PASSWORD is set in the enviro
 otherwise nobody can sign in to them. The password is never printed.
 """
 
+import gzip
 import json
 import os
 from datetime import datetime
@@ -30,6 +32,7 @@ from apps.exercises.serializers import ExerciseResultInputSerializer
 from apps.exercises.submission import semantic_problems, store
 
 DOMAIN = "demo.neurofocus.test"
+DEFAULT_FILE = Path(__file__).resolve().parents[4] / "demo" / "demo_dataset.json.gz"
 NOTE = "SINTETIČKI DEMO NALOG: generisan za demonstraciju i prezentaciju. Nije stvarna osoba ni stvarni podaci."
 
 
@@ -41,7 +44,7 @@ class Command(BaseCommand):
     help = "Učitava ili uklanja sintetički demo skup (50 simuliranih naloga, domen demo.neurofocus.test)."
 
     def add_arguments(self, parser):
-        parser.add_argument("--file", help="JSON from EXPORT_DEMO (tests/export-demo-dataset.test.ts)")
+        parser.add_argument("--file", help=f"JSON (or .json.gz) from EXPORT_DEMO; default {DEFAULT_FILE.relative_to(DEFAULT_FILE.parents[1])}")
         parser.add_argument("--reset", action="store_true", help="remove existing demo accounts first")
         parser.add_argument("--remove", action="store_true", help="only remove demo accounts and stop")
 
@@ -53,9 +56,11 @@ class Command(BaseCommand):
             self.stdout.write(f"Uklonjeno demo naloga: {n}")
             if opts["remove"]:
                 return
-        if not opts["file"]:
-            raise CommandError("--file is required")
-        data = json.loads(Path(opts["file"]).read_text())
+        path = Path(opts["file"]) if opts["file"] else DEFAULT_FILE
+        if not path.exists():
+            raise CommandError(f"{path} does not exist")
+        raw = gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()
+        data = json.loads(raw)
         if not data.get("synthetic"):
             raise CommandError("the file is not marked synthetic")
         password = os.environ.get("DEMO_PASSWORD")
